@@ -28,7 +28,7 @@ import {
   formatRgb,
   NOTATION_NAMES,
   parseColor,
-} from './color';
+} from '@/color/color';
 
 type Syntax = 'spaces' | 'commas';
 

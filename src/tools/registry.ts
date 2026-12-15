@@ -46,6 +46,7 @@ import { romanNumeralConverter } from './roman-numeral-converter';
 import { rsaKeyPairGenerator } from './rsa-key-pair-generator';
 import { safelinkDecoder } from './safelink-decoder';
 import { slugify } from './slugify';
+import { svgPlaceholderGenerator } from './svg-placeholder-generator';
 import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
 import { textEncryption } from './text-encryption';
@@ -118,6 +119,7 @@ const registered: readonly Tool[] = [
   rsaKeyPairGenerator,
   safelinkDecoder,
   slugify,
+  svgPlaceholderGenerator,
   temperatureConverter,
   textDiff,
   textEncryption,
