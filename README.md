@@ -9,6 +9,8 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 | Tool | Category | What it does |
 | --- | --- | --- |
 | YAML viewer | Development | Checks YAML 1.2 (or 1.1, for yes/no booleans and older octal) as you type, with every document in a stream, anchors, aliases and merge keys, and reprints it with a 2- or 4-space indent, keeping comments and numbers as written (large integers keep every digit), optionally with flow style expanded; shows errors with their line and column, warns about repeated keys and aliases that would expand into a huge document, and lets you explore its structure level by level |
+| PDF signature checker | Crypto | Picks a PDF from Files and checks each digital signature in it on the device: whether the signed bytes still match (SHA-1 to SHA-512), whether the signature value is valid for the signer's certificate (RSA PKCS #1 v1.5 and PSS, ECDSA P-256, P-384 and P-521), and whether changes were added after signing; shows the signer, claimed time, reason, location and the certificates included. It does not check trust or revocation. Files up to 20 MB |
+| JSON diff | Web | Compares two JSON documents as data, at any depth and whatever their key order or number format, matching array items by position or by content, and copies the differences as a JSON Patch (RFC 6902) or as text |
 | JSON to CSV | Development | Converts a JSON array of objects, a single object or an array of arrays to RFC 4180 CSV as you type, with nested objects flattened to dotted column names or kept as JSON text, a comma, semicolon or tab delimiter, CRLF or LF line endings, every digit of large numbers kept, a preview table and a warning (and optional escape) for values spreadsheets would read as formulas; also reads CSV back into a JSON array of objects |
 | BIP39 generator | Crypto | Generates BIP39 recovery phrases of 12 to 24 words from a secure random source, on the device, converts entropy in hex to a phrase and back, checks a typed phrase (unknown words with the closest list entry, word count and checksum) and derives the 512-bit seed with an optional passphrase, using the bundled English word list |
 | RSA key pair generator | Crypto | Generates a 2048-, 3072- or 4096-bit RSA key pair on the device from its secure random source (e = 65537, Miller-Rabin primes), as a PKCS #8 private key and SubjectPublicKeyInfo public key in PEM, an OpenSSH public key line with an editable comment, and its SHA-256 fingerprint as `ssh-keygen -l` prints it; the key is never stored |
@@ -89,13 +91,14 @@ src/
   csv/          Shared RFC 4180 CSV writer and reader
   date/         Shared calendar arithmetic and time zones
   decimal/      Shared exact decimal numbers
+  diff/         Shared Myers diff of two sequences, used by the text diff and JSON diff
   encoding/     Shared byte encodings: Base64, Base32, UTF-8, percent-encoding
   favorites/    Favorite tools, saved on the device
   json/         Shared JSON parser and printer that keep numbers as written
   network/      Shared IPv4 and IPv6 address parsing and formatting, CIDR block arithmetic and MAC addresses
   qr/           Shared QR code encoder and PNG writer
   text/         Shared word splitting, used by the case converter and slugify
-  theme/        Light and dark color roles
+  theme/        Light and dark color roles, and the colors of added and removed lines
   tools/        One folder per tool, plus the registry
   yaml/         Shared YAML parsing, printing and alias limits, wrapping the yaml package
 ```
@@ -127,6 +130,8 @@ The password strength analyser bundles the 3,000 most common passwords from the 
 The bcrypt tool uses [bcrypt.js](https://github.com/dcodeIO/bcrypt.js) by Daniel Wirtz and contributors, released under the BSD-3-Clause license.
 
 The BIP39 generator bundles the English word list of [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) from the [Bitcoin Improvement Proposals](https://github.com/bitcoin/bips) repository, released under the MIT license, and uses @noble/hashes for its checksum and seed.
+
+The PDF signature checker uses [@noble/curves](https://github.com/paulmillr/noble-curves) by Paul Miller for ECDSA, audited pure-JavaScript cryptography released under the MIT license.
 
 The text encryption tool uses [@noble/ciphers](https://github.com/paulmillr/noble-ciphers) and [@noble/hashes](https://github.com/paulmillr/noble-hashes) by Paul Miller, audited pure-JavaScript cryptography released under the MIT license.
 

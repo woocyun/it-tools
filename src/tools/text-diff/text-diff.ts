@@ -1,4 +1,4 @@
-import { diff, type DiffOp } from './myers';
+import { diff, type DiffOp } from '@/diff/myers';
 
 export type DiffOptions = {
   /** Treat lines as equal when they differ only in spaces and tabs. */

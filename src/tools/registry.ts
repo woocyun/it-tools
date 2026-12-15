@@ -18,6 +18,7 @@ import { ipv4AddressConverter } from './ipv4-address-converter';
 import { ipv4RangeExpander } from './ipv4-range-expander';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { ipv6UlaGenerator } from './ipv6-ula-generator';
+import { jsonDiff } from './json-diff';
 import { jsonFormatter } from './json-formatter';
 import { jsonToCsv } from './json-to-csv';
 import { jwtParser } from './jwt-parser';
@@ -25,6 +26,7 @@ import { macAddressGenerator } from './mac-address-generator';
 import { macAddressLookup } from './mac-address-lookup';
 import { otpCodeGenerator } from './otp-code-generator';
 import { passwordStrengthAnalyser } from './password-strength-analyser';
+import { pdfSignatureChecker } from './pdf-signature-checker';
 import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
 import { randomPortGenerator } from './random-port-generator';
@@ -66,6 +68,7 @@ const registered: readonly Tool[] = [
   ipv4RangeExpander,
   ipv4SubnetCalculator,
   ipv6UlaGenerator,
+  jsonDiff,
   jsonFormatter,
   jsonToCsv,
   jwtParser,
@@ -73,6 +76,7 @@ const registered: readonly Tool[] = [
   macAddressLookup,
   otpCodeGenerator,
   passwordStrengthAnalyser,
+  pdfSignatureChecker,
   percentageCalculator,
   qrCodeGenerator,
   randomPortGenerator,
