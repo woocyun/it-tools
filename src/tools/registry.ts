@@ -19,6 +19,7 @@ import { ipv6UlaGenerator } from './ipv6-ula-generator';
 import { jsonFormatter } from './json-formatter';
 import { jwtParser } from './jwt-parser';
 import { macAddressGenerator } from './mac-address-generator';
+import { macAddressLookup } from './mac-address-lookup';
 import { otpCodeGenerator } from './otp-code-generator';
 import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
@@ -58,6 +59,7 @@ const registered: readonly Tool[] = [
   jsonFormatter,
   jwtParser,
   macAddressGenerator,
+  macAddressLookup,
   otpCodeGenerator,
   percentageCalculator,
   qrCodeGenerator,

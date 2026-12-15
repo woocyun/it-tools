@@ -2,10 +2,12 @@ import { bytesToHex } from '@/encoding/utf8';
 
 import {
   formatMac,
+  formatMacDigits,
   isLocallyAdministeredMac,
   isMulticastMac,
   modifiedEui64,
   parseMac,
+  parseMacDigits,
   parseMacPrefix,
 } from './mac';
 
@@ -133,5 +135,54 @@ describe('isMulticastMac and isLocallyAdministeredMac', () => {
     expect(isLocallyAdministeredMac(Uint8Array.of(0x02))).toBe(true);
     expect(isLocallyAdministeredMac(Uint8Array.of(0x01))).toBe(false);
     expect(isMulticastMac(new Uint8Array(0))).toBe(false);
+  });
+});
+
+describe('parseMacDigits', () => {
+  it.each([
+    ['00:00:5e:00:53:01', '00005e005301'],
+    ['00-00-5E-00-53-01', '00005e005301'],
+    ['00 00 5e 00 53 01', '00005e005301'],
+    ['0000.5e00.5301', '00005e005301'],
+    ['00005E005301', '00005e005301'],
+    ['0:0:5e:0:53:1', '00005e005301'],
+    ['00:00:5e:ef:10:00:00:01', '00005eef10000001'],
+    ['0000.5eef.1000.0001', '00005eef10000001'],
+  ])('reads a whole address %j', (text, hex) => {
+    expect(parseMacDigits(text)).toBe(hex);
+  });
+
+  it.each([
+    ['', ''],
+    ['  ', ''],
+    ['0', '0'],
+    ['00:00:5e', '00005e'],
+    ['00:00:5e:', '00005e'],
+    ['00:00:5e:0', '00005e0'],
+    ['00:00:5e:0:', '00005e00'],
+    ['0:0:5e', '00005e'],
+    ['0000.5e', '00005e'],
+    ['0000.', '0000'],
+    ['00005e0', '00005e0'],
+  ])('reads the start of an address %j', (text, hex) => {
+    expect(parseMacDigits(text)).toBe(hex);
+  });
+
+  it.each(['00:00-5e', '00:005e', '000:00:5e', '00::5e', '0000.5e00.5301.0000.0', '00005e00530100010', 'mac', '0x00'])(
+    'rejects %j',
+    (text) => {
+      expect(parseMacDigits(text)).toBeNull();
+    },
+  );
+});
+
+describe('formatMacDigits', () => {
+  it('writes each style', () => {
+    expect(formatMacDigits('00005e005301')).toBe('00:00:5e:00:53:01');
+    expect(formatMacDigits('00005e005301', '-', true)).toBe('00-00-5E-00-53-01');
+    expect(formatMacDigits('00005E005301', '.')).toBe('0000.5e00.5301');
+    expect(formatMacDigits('00005E005301', '')).toBe('00005e005301');
+    expect(formatMacDigits('00005e0', '-', true)).toBe('00-00-5E-0');
+    expect(formatMacDigits('00005e0', '.')).toBe('0000.5e0');
   });
 });

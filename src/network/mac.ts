@@ -88,3 +88,47 @@ export function isMulticastMac(bytes: Uint8Array): boolean {
 export function isLocallyAdministeredMac(bytes: Uint8Array): boolean {
   return bytes.length > 0 && (bytes[0] & 0x02) === 0x02;
 }
+
+/** The most hex digits in a MAC address or an EUI-64. */
+const MAX_DIGITS = 16;
+
+/**
+ * Reads a MAC address, an EUI-64 or the start of one, as typed so far, and returns its hex digits in lowercase, or
+ * `null` if it is not one. Unlike `parseMacPrefix`, it takes any number of digits, odd ones too. Takes the same forms
+ * as `parseMac`, with any of `:`, `-` or a space between pairs, plus:
+ * - groups of one digit, as macOS writes them (`0:0:5e:0:53:1`). A one-digit group stands for a byte with a leading
+ *   zero, except the last group of an unfinished address (fewer than 6 groups, no separator after it), which is
+ *   taken as a single digit still being typed;
+ * - unfinished input: fewer groups or digits, and a separator at the end.
+ * An empty text gives `''`.
+ */
+export function parseMacDigits(text: string): string | null {
+  const trimmed = text.trim();
+  if (/^[0-9a-f]{0,16}$/i.test(trimmed)) return trimmed.toLowerCase();
+
+  if (/^[0-9a-f]{4}(\.[0-9a-f]{4}){0,2}(\.[0-9a-f]{0,4})?$/i.test(trimmed)) {
+    return trimmed.replace(/\./g, '').toLowerCase();
+  }
+
+  const separator = /[:\- ]/.exec(trimmed)?.[0];
+  if (!separator) return null;
+  const groups = trimmed.split(separator);
+  const finished = groups[groups.length - 1] === '';
+  if (finished) groups.pop();
+  if (groups.length > MAX_DIGITS / 2 || !groups.every((group) => /^[0-9a-f]{1,2}$/i.test(group))) return null;
+  const complete = finished || groups.length === 6 || groups.length === 8;
+  return groups
+    .map((group, index) => (group.length === 1 && (complete || index < groups.length - 1) ? `0${group}` : group))
+    .join('')
+    .toLowerCase();
+}
+
+/**
+ * Writes hex digits, such as those from `parseMacDigits`, like `formatMac` writes bytes: in pairs separated by `:` or
+ * `-`, in groups of four separated by `.`, or with no separator. A last, odd digit is written on its own.
+ */
+export function formatMacDigits(hex: string, separator: MacSeparator = ':', upperCase = false): string {
+  const groups = hex.match(separator === '.' ? /.{1,4}/g : /.{1,2}/g) ?? [];
+  const text = groups.join(separator);
+  return upperCase ? text.toUpperCase() : text.toLowerCase();
+}
