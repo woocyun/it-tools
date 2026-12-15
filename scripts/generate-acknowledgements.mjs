@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LICENCES = join(ROOT, 'scripts/licences');
 const OUTPUT = join(ROOT, 'src/acknowledgements/acknowledgement-table.ts');
-const LICENCE_FILE = /^(licen[cs]e|copying)(\.(md|txt))?$/i;
+const LICENCE_FILE = /^(licen[cs]e|copying)(-[a-z0-9.]+)?(\.(md|txt))?$/i;
 
 const args = process.argv.slice(2);
 let mapPath;

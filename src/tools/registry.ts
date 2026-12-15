@@ -25,6 +25,7 @@ import { jsonToXml } from './json-to-xml';
 import { jwtParser } from './jwt-parser';
 import { macAddressGenerator } from './mac-address-generator';
 import { macAddressLookup } from './mac-address-lookup';
+import { markdownToHtml } from './markdown-to-html';
 import { otpCodeGenerator } from './otp-code-generator';
 import { passwordStrengthAnalyser } from './password-strength-analyser';
 import { pdfSignatureChecker } from './pdf-signature-checker';
@@ -77,6 +78,7 @@ const registered: readonly Tool[] = [
   jwtParser,
   macAddressGenerator,
   macAddressLookup,
+  markdownToHtml,
   otpCodeGenerator,
   passwordStrengthAnalyser,
   pdfSignatureChecker,
