@@ -28,6 +28,7 @@ import { qrCodeGenerator } from './qr-code-generator';
 import { randomPortGenerator } from './random-port-generator';
 import { regexTester } from './regex-tester';
 import { romanNumeralConverter } from './roman-numeral-converter';
+import { rsaKeyPairGenerator } from './rsa-key-pair-generator';
 import { slugify } from './slugify';
 import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
@@ -72,6 +73,7 @@ const registered: readonly Tool[] = [
   randomPortGenerator,
   regexTester,
   romanNumeralConverter,
+  rsaKeyPairGenerator,
   slugify,
   temperatureConverter,
   textDiff,

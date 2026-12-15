@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| RSA key pair generator | Crypto | Generates a 2048-, 3072- or 4096-bit RSA key pair on the device from its secure random source (e = 65537, Miller-Rabin primes), as a PKCS #8 private key and SubjectPublicKeyInfo public key in PEM, an OpenSSH public key line with an editable comment, and its SHA-256 fingerprint as `ssh-keygen -l` prints it; the key is never stored |
 | Text encryption | Crypto | Encrypts text with a passphrase and decrypts it again, on the device: AES-256-GCM with a key from PBKDF2-HMAC-SHA-256 and a random salt and nonce, in one self-describing Base64 string that detects a wrong passphrase or any change, and optionally the unauthenticated format of `openssl enc -aes-256-cbc -pbkdf2` |
 | Bcrypt | Crypto | Hashes a password with bcrypt on the device, at a cost factor from 4 to 16 with a random 16-byte salt from a secure source, timing each hash, and checks a password against a $2a$, $2b$ or $2y$ hash, warning when the password is longer than the 72 bytes bcrypt reads |
 | Password strength analyser | Crypto | Estimates how many guesses a password would take, on the device, from its length, character classes and common patterns: a bundled list of the 3,000 most common passwords (also with look-alike symbols or backwards), repeats, sequences, keyboard rows, years and dates, with the time to crack at three attack speeds and the weaknesses found |
