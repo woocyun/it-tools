@@ -18,6 +18,7 @@ export const LICENCE_TEXTS: readonly string[] = [
   "MIT License\n\nCopyright (c) 2019 Th3rd Wave\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
   "The MIT License (MIT)\n\nCopyright (c) 2018 Software Mansion <swmansion.com>\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
   "Copyright (c) Squirrel Chat et al., All rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this\n   list of conditions and the following disclaimer.\n2. Redistributions in binary form must reproduce the above copyright notice,\n   this list of conditions and the following disclaimer in the\n   documentation and/or other materials provided with the distribution.\n3. Neither the name of the copyright holder nor the names of its contributors\n   may be used to endorse or promote products derived from this software without\n   specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.",
+  "The MIT License (MIT)\n\nCopyright (c) 2016-2020 ZeroTurnaround LLC\nCopyright (c) 2020-2021 George Leslie-Waksman and other contributors\nCopyright (c) 2021-Present inferrinizzard and other contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
   "MIT License\n\nCopyright (c) Project Nayuki\nCopyright (c) 2023 Anthony Fu <https://github.com/antfu>\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
   "Copyright Eemeli Aro <eemeli@gmail.com>\n\nPermission to use, copy, modify, and/or distribute this software for any purpose\nwith or without fee is hereby granted, provided that the above copyright notice\nand this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH\nREGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND\nFITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,\nINDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS\nOF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER\nTORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF\nTHIS SOFTWARE.",
   "MIT License\n\nCopyright (c) 2013-present, Facebook, Inc.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
@@ -43,6 +44,7 @@ export const LICENCE_TEXTS: readonly string[] = [
   "Copyright Mathias Bynens <https://mathiasbynens.be/>\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n\"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE\nLIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION\nWITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
   "Copyright (c) Felix Böhm\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\nRedistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\nRedistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\nTHIS IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS,\nEVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.",
   "Copyright (c) 2015 Vitaly Puzrin.\n\nPermission is hereby granted, free of charge, to any person\nobtaining a copy of this software and associated documentation\nfiles (the \"Software\"), to deal in the Software without\nrestriction, including without limitation the rights to use,\ncopy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the\nSoftware is furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES\nOF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT\nHOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nWHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR\nOTHER DEALINGS IN THE SOFTWARE.",
+  "The MIT License (MIT)\n\nCopyright (c) 2014, 2015, 2016, 2017, 2018, 2019 Kartik Chandra, Tim Radvan\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
   "MIT License\n\nCopyright (c) 2018 Daniel Miessler\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
   "Copyright © WHATWG (Apple, Google, Mozilla, Microsoft).\n\nRedistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.\n\n3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.",
   "MIT License\n\nCopyright (c) 2013 Marek Palatinus, Pavol Rusnak, Aaron Voisine, Sean Bowe\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and\nassociated documentation files (the \"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the\nfollowing conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial\nportions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT\nLIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO\nEVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER\nIN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE\nUSE OR OTHER DEALINGS IN THE SOFTWARE.",
@@ -69,7 +71,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "url": "https://github.com/danielmiessler/SecLists",
     "usedFor": "Password strength analyser",
     "note": "The 3,000 most common passwords from xato-net-10-million-passwords-10000.txt.",
-    "text": 36
+    "text": 38
   },
   {
     "id": "data:whatwg-entities",
@@ -81,7 +83,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "url": "https://html.spec.whatwg.org/entities.json",
     "usedFor": "HTML entities",
     "note": "From the WHATWG HTML Living Standard, which is licensed under CC BY 4.0; portions incorporated into source code, such as this table, are licensed under the BSD 3-Clause License instead.",
-    "text": 37
+    "text": 39
   },
   {
     "id": "data:ieee-mac",
@@ -105,7 +107,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "url": "https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt",
     "usedFor": "BIP39 generator",
     "note": "The 2,048 words of BIP39 from the Bitcoin Improvement Proposals repository. BIP39 states its licence as MIT without a copyright line; the MIT text here names the BIP's authors.",
-    "text": 38
+    "text": 40
   },
   {
     "id": "data:iana-media-types",
@@ -129,7 +131,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "url": "https://github.com/jshttp/mime-db",
     "usedFor": "MIME types",
     "note": "File name extensions for media types, and common types that are not registered, compiled by mime-db from the IANA registry and the mime.types files of Apache and nginx.",
-    "text": 39
+    "text": 41
   },
   {
     "id": "package:@babel/runtime@7.29.19",
@@ -138,7 +140,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "7.29.19",
     "licence": "MIT",
     "url": "https://babel.dev/docs/en/next/babel-runtime",
-    "text": 30
+    "text": 31
   },
   {
     "id": "package:@expo/cli@58.1.25",
@@ -210,7 +212,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "1.1.7",
     "licence": "MIT",
     "url": "https://radix-ui.com/primitives",
-    "text": 29
+    "text": 30
   },
   {
     "id": "package:@radix-ui/react-slot@1.5.3",
@@ -219,7 +221,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "1.5.3",
     "licence": "MIT",
     "url": "https://radix-ui.com/primitives",
-    "text": 29
+    "text": 30
   },
   {
     "id": "package:@radix-ui/utils@0.0.5",
@@ -228,7 +230,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "0.0.5",
     "licence": "MIT",
     "url": "https://radix-ui.com/primitives",
-    "text": 29
+    "text": 30
   },
   {
     "id": "package:@react-native-async-storage/async-storage@2.2.0",
@@ -296,7 +298,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "1.4.0",
     "licence": "ISC",
     "url": "https://github.com/ungap/structured-clone#readme",
-    "text": 21
+    "text": 22
   },
   {
     "id": "package:base64-js@1.5.1",
@@ -305,7 +307,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "1.5.1",
     "licence": "MIT",
     "url": "https://github.com/beatgammit/base64-js",
-    "text": 18
+    "text": 19
   },
   {
     "id": "package:bcryptjs@3.0.3",
@@ -323,7 +325,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "8.1.0",
     "licence": "BSD-2-Clause",
     "url": "https://github.com/fb55/entities",
-    "text": 34
+    "text": 35
   },
   {
     "id": "package:escape-string-regexp@4.0.0",
@@ -332,7 +334,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "4.0.0",
     "licence": "MIT",
     "url": "https://github.com/sindresorhus/escape-string-regexp",
-    "text": 31
+    "text": 32
   },
   {
     "id": "package:expo@58.1.3",
@@ -504,7 +506,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "0.0.6",
     "licence": "MIT",
     "url": "https://github.com/facebook/flow",
-    "text": 23
+    "text": 24
   },
   {
     "id": "package:invariant@2.2.4",
@@ -513,7 +515,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "2.2.4",
     "licence": "MIT",
     "url": "https://github.com/zertosh/invariant",
-    "text": 13
+    "text": 14
   },
   {
     "id": "package:linkify-it@6.1.2",
@@ -522,7 +524,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "6.1.2",
     "licence": "MIT",
     "url": "https://github.com/markdown-it/linkify-it",
-    "text": 35
+    "text": 36
   },
   {
     "id": "package:markdown-it@15.1.0",
@@ -540,7 +542,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "2.1.0",
     "licence": "MIT",
     "url": "https://github.com/markdown-it/mdurl",
-    "text": 32
+    "text": 33
   },
   {
     "id": "package:memoize-one@5.2.1",
@@ -549,7 +551,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "5.2.1",
     "licence": "MIT",
     "url": "https://github.com/alexreardon/memoize-one",
-    "text": 22
+    "text": 23
   },
   {
     "id": "package:metro-runtime@0.88.2",
@@ -568,7 +570,16 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "3.3.20",
     "licence": "MIT",
     "url": "https://github.com/ai/nanoid",
-    "text": 25
+    "text": 26
+  },
+  {
+    "id": "package:nearley@2.20.1",
+    "kind": "package",
+    "name": "nearley",
+    "version": "2.20.1",
+    "licence": "MIT",
+    "url": "https://github.com/hardmath123/nearley",
+    "text": 37
   },
   {
     "id": "package:nullthrows@1.1.1",
@@ -577,7 +588,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "1.1.1",
     "licence": "MIT",
     "url": "https://github.com/zertosh/nullthrows",
-    "text": 15
+    "text": 16
   },
   {
     "id": "package:promise@8.3.0",
@@ -586,7 +597,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "8.3.0",
     "licence": "MIT",
     "url": "https://github.com/then/promise",
-    "text": 16
+    "text": 17
   },
   {
     "id": "package:punycode.js@2.3.1",
@@ -595,7 +606,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "2.3.1",
     "licence": "MIT",
     "url": "https://mths.be/punycode",
-    "text": 33
+    "text": 34
   },
   {
     "id": "package:react@19.3.0",
@@ -613,7 +624,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "3.2.4",
     "licence": "MIT",
     "url": "https://github.com/FormidableLabs/react-fast-compare",
-    "text": 24
+    "text": 25
   },
   {
     "id": "package:react-freeze@1.0.4",
@@ -622,7 +633,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "1.0.4",
     "licence": "MIT",
     "url": "https://github.com/software-mansion/react-freeze",
-    "text": 27
+    "text": 28
   },
   {
     "id": "package:react-native@0.88.2",
@@ -667,7 +678,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "0.13.11",
     "licence": "MIT",
     "url": "https://github.com/facebook/regenerator/tree/main/packages/runtime",
-    "text": 17
+    "text": 18
   },
   {
     "id": "package:scheduler@0.28.0",
@@ -688,13 +699,22 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "text": 10
   },
   {
+    "id": "package:sql-formatter@15.10.1",
+    "kind": "package",
+    "name": "sql-formatter",
+    "version": "15.10.1",
+    "licence": "MIT",
+    "url": "https://github.com/sql-formatter-org/sql-formatter",
+    "text": 11
+  },
+  {
     "id": "package:stacktrace-parser@0.1.11",
     "kind": "package",
     "name": "stacktrace-parser",
     "version": "0.1.11",
     "licence": "MIT",
     "url": "https://github.com/errwischt/stacktrace-parser",
-    "text": 14
+    "text": 15
   },
   {
     "id": "package:standard-navigation@0.0.5",
@@ -704,7 +724,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "licence": "MIT",
     "url": "https://github.com/react-navigation/standard-navigation#readme",
     "note": "The package does not ship its licence; this is LICENSE from its repository, https://github.com/react-navigation/standard-navigation.",
-    "text": 26
+    "text": 27
   },
   {
     "id": "package:uc.micro@3.0.0",
@@ -713,7 +733,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "3.0.0",
     "licence": "MIT",
     "url": "https://github.com/markdown-it/uc.micro",
-    "text": 33
+    "text": 34
   },
   {
     "id": "package:uqr@0.1.3",
@@ -722,7 +742,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "0.1.3",
     "licence": "MIT",
     "url": "https://github.com/unjs/uqr#readme",
-    "text": 11
+    "text": 12
   },
   {
     "id": "package:warn-once@0.1.1",
@@ -731,7 +751,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "0.1.1",
     "licence": "MIT",
     "url": "https://github.com/satya164/warn-once",
-    "text": 28
+    "text": 29
   },
   {
     "id": "package:whatwg-fetch@3.6.20",
@@ -740,7 +760,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "3.6.20",
     "licence": "MIT",
     "url": "https://github.com/github/fetch",
-    "text": 19
+    "text": 20
   },
   {
     "id": "package:whatwg-url-minimum@0.2.0",
@@ -749,7 +769,7 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "0.2.0",
     "licence": "MIT",
     "url": "https://github.com/expo/whatwg-url-minimum",
-    "text": 20
+    "text": 21
   },
   {
     "id": "package:yaml@2.9.1",
@@ -758,6 +778,6 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "2.9.1",
     "licence": "ISC",
     "url": "https://eemeli.org/yaml/",
-    "text": 12
+    "text": 13
   }
 ];

@@ -1,0 +1,35 @@
+import type { Tool } from '../types';
+import { SqlPrettifyScreen } from './screen';
+
+export const sqlPrettify: Tool = {
+  id: 'sql-prettify',
+  name: 'SQL prettify',
+  category: 'development',
+  summary: 'Format and minify SQL queries',
+  keywords: [
+    'sql',
+    'format',
+    'formatter',
+    'prettify',
+    'pretty print',
+    'beautify',
+    'minify',
+    'query',
+    'indent',
+    'keywords',
+    'database',
+    'postgresql',
+    'postgres',
+    'mysql',
+    'mariadb',
+    'sqlite',
+    'sql server',
+    't-sql',
+    'tsql',
+    'bigquery',
+    'oracle',
+    'pl/sql',
+  ],
+  icon: 'cylinder.split.1x2',
+  Screen: SqlPrettifyScreen,
+};
