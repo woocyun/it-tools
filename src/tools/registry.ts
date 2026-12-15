@@ -11,6 +11,7 @@ import { chronometer } from './chronometer';
 import { colorConverter } from './color-converter';
 import { crontabGenerator } from './crontab-generator';
 import { dateTimeConverter } from './date-time-converter';
+import { deviceInformation } from './device-information';
 import { emailNormalizer } from './email-normalizer';
 import { etaCalculator } from './eta-calculator';
 import { gitCheatsheet } from './git-cheatsheet';
@@ -89,6 +90,7 @@ const registered: readonly Tool[] = [
   colorConverter,
   crontabGenerator,
   dateTimeConverter,
+  deviceInformation,
   emailNormalizer,
   etaCalculator,
   gitCheatsheet,
