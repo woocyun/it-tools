@@ -32,7 +32,7 @@ const INDENTS = [
 const MAPPING =
   'Keys become elements and arrays repeat them. Keys starting with @ become attributes and #text holds an ' +
   "element's text. null and {} become empty elements like <a/>, \"\" becomes <a></a>. Numbers keep every digit. " +
-  'In keys that are not XML names, other characters become _.';
+  'Characters a name cannot have become _.';
 
 export function JsonToXmlScreen() {
   const colors = useTheme();
