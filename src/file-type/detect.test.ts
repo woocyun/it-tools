@@ -39,9 +39,9 @@ describe('typeFromContent', () => {
     ['FLAC', bytes('fLaC', [0, 0, 0, 34]), 'audio/flac'],
     ['Ogg', bytes('OggS', [0, 2]), 'audio/ogg'],
     ['MIDI', bytes('MThd', [0, 0, 0, 6]), 'audio/midi'],
-    ['AIFF', bytes('FORM', [0, 0, 0, 0], 'AIFF'), 'audio/aiff'],
+    ['AIFF', bytes('FORM', [0, 0, 0, 0], 'AIFF'), 'audio/x-aiff'],
     ['WebM', bytes([0x1a, 0x45, 0xdf, 0xa3, 0x9f, 0x42, 0x82, 0x84], 'webm'), 'video/webm'],
-    ['Matroska', bytes([0x1a, 0x45, 0xdf, 0xa3, 0x9f, 0x42, 0x82, 0x88], 'matroska'), 'video/x-matroska'],
+    ['Matroska', bytes([0x1a, 0x45, 0xdf, 0xa3, 0x9f, 0x42, 0x82, 0x88], 'matroska'), 'video/matroska'],
     ['WOFF2', bytes('wOF2', [0, 1, 0, 0]), 'font/woff2'],
     ['TrueType', bytes([0, 1, 0, 0, 0, 0x0f, 0, 0x80]), 'font/ttf'],
     ['OpenType', bytes('OTTO', [0, 0x0c]), 'font/otf'],
@@ -114,6 +114,9 @@ describe('typeFromMime', () => {
     expect(typeFromMime('image/png')?.extension).toBe('png');
     expect(typeFromMime('Text/Plain; charset=utf-8')?.extension).toBe('txt');
     expect(typeFromMime('application/x-unknown')).toBeNull();
+    expect(typeFromMime('video/x-matroska')?.extension).toBe('mkv');
+    expect(typeFromMime('audio/aiff')?.extension).toBe('aiff');
+    expect(typeFromMime('image/x-icon')?.extension).toBe('ico');
     expect(typeFromMime('')).toBeNull();
   });
 });
