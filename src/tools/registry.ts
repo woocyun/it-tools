@@ -2,6 +2,7 @@ import { base64Text } from './base64-text';
 import { categories } from './categories';
 import { hashText } from './hash-text';
 import { hmacGenerator } from './hmac-generator';
+import { ibanValidator } from './iban-validator';
 import { integerBaseConverter } from './integer-base-converter';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { jsonFormatter } from './json-formatter';
@@ -19,6 +20,7 @@ const registered: readonly Tool[] = [
   base64Text,
   hashText,
   hmacGenerator,
+  ibanValidator,
   integerBaseConverter,
   ipv4SubnetCalculator,
   jsonFormatter,

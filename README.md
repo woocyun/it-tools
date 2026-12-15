@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| IBAN validator | Data | Checks the country, length, structure and check digits of an IBAN, and shows its bank, branch and account parts |
 | JSON formatter | Development | Pretty-prints or minifies JSON, with sorted keys if wanted, and shows where invalid JSON goes wrong |
 | Percentage calculator | Math | Works out a percentage of a number, one number as a percentage of another, and the percentage change between two numbers |
 | Text statistics | Text | Counts the characters, words, sentences, lines, paragraphs and UTF-8 bytes of text |
