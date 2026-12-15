@@ -38,6 +38,7 @@ import { macAddressGenerator } from './mac-address-generator';
 import { macAddressLookup } from './mac-address-lookup';
 import { markdownToHtml } from './markdown-to-html';
 import { mathEvaluator } from './math-evaluator';
+import { metaTagGenerator } from './meta-tag-generator';
 import { mimeTypes } from './mime-types';
 import { otpCodeGenerator } from './otp-code-generator';
 import { passwordStrengthAnalyser } from './password-strength-analyser';
@@ -117,6 +118,7 @@ const registered: readonly Tool[] = [
   macAddressLookup,
   markdownToHtml,
   mathEvaluator,
+  metaTagGenerator,
   mimeTypes,
   otpCodeGenerator,
   passwordStrengthAnalyser,
