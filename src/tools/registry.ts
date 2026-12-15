@@ -21,6 +21,7 @@ import { ipv6UlaGenerator } from './ipv6-ula-generator';
 import { jsonDiff } from './json-diff';
 import { jsonFormatter } from './json-formatter';
 import { jsonToCsv } from './json-to-csv';
+import { jsonToToml } from './json-to-toml';
 import { jsonToXml } from './json-to-xml';
 import { jsonToYaml } from './json-to-yaml';
 import { jwtParser } from './jwt-parser';
@@ -78,6 +79,7 @@ const registered: readonly Tool[] = [
   jsonDiff,
   jsonFormatter,
   jsonToCsv,
+  jsonToToml,
   jsonToXml,
   jsonToYaml,
   jwtParser,
