@@ -12,7 +12,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView, type WebViewMessageEvent, type WebViewNavigation } from 'react-native-webview';
 
 import { Button } from '@/components/button';
@@ -26,6 +26,8 @@ import {
   buildSections,
   type DeviceKind,
   type DeviceSnapshot,
+  type HermesProperties,
+  hermesVersion,
   summaryText,
 } from './device-information';
 
@@ -75,13 +77,12 @@ const SYSTEM: DeviceSnapshot['system'] = {
   osBuild: Device.osBuildId,
 };
 
-type HermesRuntime = { getRuntimeProperties?: () => Record<string, string | undefined> };
+type HermesRuntime = { getRuntimeProperties?: () => HermesProperties };
 
 function jsEngine(): Pick<DeviceSnapshot['app'], 'jsEngine' | 'jsEngineVersion'> {
   const hermes = (globalThis as { HermesInternal?: HermesRuntime | null }).HermesInternal;
   if (!hermes) return { jsEngine: 'JavaScriptCore', jsEngineVersion: null };
-  const properties = hermes.getRuntimeProperties?.() ?? {};
-  return { jsEngine: 'Hermes', jsEngineVersion: properties['OSS Release Version'] ?? null };
+  return { jsEngine: 'Hermes', jsEngineVersion: hermesVersion(hermes.getRuntimeProperties?.() ?? {}) };
 }
 
 const IN_EXPO_GO = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
@@ -174,7 +175,10 @@ function useUtcOffsetMinutes(): number {
 
 export function DeviceInformationScreen() {
   const { width, height, scale, fontScale } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
+  // The insets the screen's own view sees include the tab bar, so the window's are preferred.
+  // The app is portrait only, so they do not change while it runs.
+  const viewInsets = useSafeAreaInsets();
+  const insets = initialWindowMetrics?.insets ?? viewInsets;
   const colorScheme = useColorScheme();
   const locales = useLocales();
   const [calendar] = useCalendars();

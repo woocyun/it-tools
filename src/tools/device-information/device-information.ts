@@ -214,6 +214,25 @@ function joinPresent(parts: (string | null | undefined)[], separator = ' '): str
   return present.length > 0 ? present.join(separator) : null;
 }
 
+/** What Hermes reports about itself through `HermesInternal.getRuntimeProperties()`. */
+export type HermesProperties = Record<string, string | number | boolean | undefined>;
+
+/**
+ * Hermes's version as it reports it, such as `for RN 0.81.0 (Static Hermes, bytecode 99)`,
+ * or null when it reports nothing useful.
+ */
+export function hermesVersion(properties: HermesProperties): string | null {
+  const release = properties['OSS Release Version'];
+  const bytecode = properties['Bytecode Version'];
+  const details = [
+    properties['Static Hermes'] === true ? 'Static Hermes' : null,
+    typeof bytecode === 'number' || typeof bytecode === 'string' ? `bytecode ${bytecode}` : null,
+  ].filter(Boolean);
+  const version = typeof release === 'string' && release !== '' ? release : null;
+  if (details.length === 0) return version;
+  return version ? `${version} (${details.join(', ')})` : details.join(', ');
+}
+
 /** The orientation the screen's current size implies. */
 export function orientation(width: number, height: number): string {
   if (width === height) return 'Square';
@@ -360,6 +379,7 @@ export function buildSections(snapshot: DeviceSnapshot): InfoSection[] {
           key: 'js-engine',
           label: 'JavaScript engine',
           value: joinPresent([app.jsEngine, app.jsEngineVersion]) ?? NOT_AVAILABLE,
+          long: app.jsEngineVersion !== null,
         },
       ],
     },

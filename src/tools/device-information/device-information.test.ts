@@ -4,6 +4,7 @@ import {
   type DeviceSnapshot,
   formatMemory,
   formatUtcOffset,
+  hermesVersion,
   NOT_AVAILABLE,
   orientation,
   summaryText,
@@ -135,6 +136,22 @@ describe('formatMemory', () => {
   it('writes binary gigabytes', () => {
     expect(formatMemory(8 * 2 ** 30)).toBe('8.0 GiB');
     expect(formatMemory(5_905_580_032)).toBe('5.5 GiB');
+  });
+});
+
+describe('hermesVersion', () => {
+  it('gives the release, kind and bytecode version Hermes reports', () => {
+    expect(
+      hermesVersion({
+        'Bytecode Version': 99,
+        'Static Hermes': true,
+        'OSS Release Version': 'for RN 0.88.2',
+        GC: 'hades (concurrent)',
+      }),
+    ).toBe('for RN 0.88.2 (Static Hermes, bytecode 99)');
+    expect(hermesVersion({ 'OSS Release Version': '0.12.0', 'Static Hermes': false })).toBe('0.12.0');
+    expect(hermesVersion({ 'Bytecode Version': 96 })).toBe('bytecode 96');
+    expect(hermesVersion({})).toBeNull();
   });
 });
 
