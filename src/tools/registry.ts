@@ -22,6 +22,7 @@ import { macAddressGenerator } from './mac-address-generator';
 import { otpCodeGenerator } from './otp-code-generator';
 import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
+import { randomPortGenerator } from './random-port-generator';
 import { regexTester } from './regex-tester';
 import { romanNumeralConverter } from './roman-numeral-converter';
 import { slugify } from './slugify';
@@ -61,6 +62,7 @@ const registered: readonly Tool[] = [
   otpCodeGenerator,
   percentageCalculator,
   qrCodeGenerator,
+  randomPortGenerator,
   regexTester,
   romanNumeralConverter,
   slugify,
