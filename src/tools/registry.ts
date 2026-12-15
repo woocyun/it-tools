@@ -8,6 +8,7 @@ import { romanNumeralConverter } from './roman-numeral-converter';
 import { tokenGenerator } from './token-generator';
 import type { Category, CategoryId, Tool } from './types';
 import { ulidGenerator } from './ulid-generator';
+import { urlEncoder } from './url-encoder';
 import { uuidGenerator } from './uuid-generator';
 
 /** Every tool in the app. To add one, create its folder and list it here. */
@@ -20,6 +21,7 @@ const registered: readonly Tool[] = [
   romanNumeralConverter,
   tokenGenerator,
   ulidGenerator,
+  urlEncoder,
   uuidGenerator,
 ];
 

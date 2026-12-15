@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| URL encoder | Web | Percent-encodes text for use in a URL, as one component or as a whole URL, and decodes it back |
 | Roman numeral converter | Converter | Converts whole numbers from 1 to 3,999 to Roman numerals and back, and shows the numeral one decimal place at a time |
 | Integer base converter | Converter | Converts whole numbers of any size between binary, octal, decimal, hexadecimal and any other base from 2 to 36 |
 | HMAC generator | Crypto | Shows the HMAC of a message under a secret key, with MD5 or a SHA hash function, in hex or Base64 |
