@@ -1,6 +1,7 @@
 import { base64Text } from './base64-text';
 import { caseConverter } from './case-converter';
 import { categories } from './categories';
+import { chmodCalculator } from './chmod-calculator';
 import { colorConverter } from './color-converter';
 import { dateTimeConverter } from './date-time-converter';
 import { hashText } from './hash-text';
@@ -29,6 +30,7 @@ import { uuidGenerator } from './uuid-generator';
 const registered: readonly Tool[] = [
   base64Text,
   caseConverter,
+  chmodCalculator,
   colorConverter,
   dateTimeConverter,
   hashText,
