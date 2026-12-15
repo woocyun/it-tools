@@ -9,9 +9,7 @@ import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { useCopy } from '@/components/use-copy';
 import { ValueRow } from '@/components/value-row';
-import { monoFont, useTheme } from '@/theme';
-
-import { EXPO_ALGORITHMS } from './expo-algorithms';
+import { EXPO_ALGORITHMS } from '@/crypto/device';
 import {
   DIGEST_ENCODINGS,
   formatDigest,
@@ -19,7 +17,8 @@ import {
   type DigestEncoding,
   type DigestHex,
   type HashResult,
-} from './hash';
+} from '@/crypto/hash';
+import { monoFont, useTheme } from '@/theme';
 
 const digestHex: DigestHex = (algorithm, text) =>
   Crypto.digestStringAsync(EXPO_ALGORITHMS[algorithm], text, {

@@ -9,6 +9,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 | Tool | Category | What it does |
 | --- | --- | --- |
 | Basic auth generator | Web | Builds the Authorization header for HTTP Basic authentication from a username and password, encoded as UTF-8, with a curl example, and reads the username and password back from a header |
+| OTP code generator | Web | Generates and checks TOTP and HOTP one-time passwords from a Base32 secret, as authenticator apps do, with SHA-1, SHA-256 or SHA-512, 6 or 8 digits and a countdown, and reads and writes otpauth:// links, with a QR code to scan |
 | Slugify | Web | Turns text into a URL-safe slug, with accents removed, a choice of separator and case, other scripts kept or dropped, and an optional maximum length that keeps whole words |
 | Wi-Fi QR code generator | Images and videos | Makes a QR code that joins a Wi-Fi network, for WPA, WEP or open networks, hidden or not, and copies it as an image or text |
 | HTML entities | Web | Escapes text for HTML, only the characters that must be escaped or every character outside ASCII as named, decimal or hexadecimal references, and decodes every named and numeric character reference in the HTML Standard |
@@ -71,9 +72,10 @@ Pull requests run the typecheck, lint and tests in GitHub Actions.
 src/
   app/          Screens and navigation (Expo Router, file-based)
   components/   Shared UI: sections, rows, controls
+  crypto/       Shared hashing, HMAC and secure randomness
   date/         Shared calendar arithmetic and time zones
   decimal/      Shared exact decimal numbers
-  encoding/     Shared byte encodings: Base64, UTF-8, percent-encoding
+  encoding/     Shared byte encodings: Base64, Base32, UTF-8, percent-encoding
   favorites/    Favorite tools, saved on the device
   json/         Shared JSON parser and printer that keep numbers as written
   qr/           Shared QR code encoder and PNG writer
