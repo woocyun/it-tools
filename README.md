@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| JSON to CSV | Development | Converts a JSON array of objects, a single object or an array of arrays to RFC 4180 CSV as you type, with nested objects flattened to dotted column names or kept as JSON text, a comma, semicolon or tab delimiter, CRLF or LF line endings, every digit of large numbers kept, a preview table and a warning (and optional escape) for values spreadsheets would read as formulas; also reads CSV back into a JSON array of objects |
 | RSA key pair generator | Crypto | Generates a 2048-, 3072- or 4096-bit RSA key pair on the device from its secure random source (e = 65537, Miller-Rabin primes), as a PKCS #8 private key and SubjectPublicKeyInfo public key in PEM, an OpenSSH public key line with an editable comment, and its SHA-256 fingerprint as `ssh-keygen -l` prints it; the key is never stored |
 | Text encryption | Crypto | Encrypts text with a passphrase and decrypts it again, on the device: AES-256-GCM with a key from PBKDF2-HMAC-SHA-256 and a random salt and nonce, in one self-describing Base64 string that detects a wrong passphrase or any change, and optionally the unauthenticated format of `openssl enc -aes-256-cbc -pbkdf2` |
 | Bcrypt | Crypto | Hashes a password with bcrypt on the device, at a cost factor from 4 to 16 with a random 16-byte salt from a secure source, timing each hash, and checks a password against a $2a$, $2b$ or $2y$ hash, warning when the password is longer than the 72 bytes bcrypt reads |
@@ -83,6 +84,7 @@ src/
   app/          Screens and navigation (Expo Router, file-based)
   components/   Shared UI: sections, rows, controls
   crypto/       Shared hashing, HMAC and secure randomness
+  csv/          Shared RFC 4180 CSV writer and reader
   date/         Shared calendar arithmetic and time zones
   decimal/      Shared exact decimal numbers
   encoding/     Shared byte encodings: Base64, Base32, UTF-8, percent-encoding
