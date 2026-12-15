@@ -23,7 +23,7 @@ export function convertJsonToToml(input: string, options: TomlPrintOptions): Con
 const NOTES: Record<TomlNote, string> = {
   null: 'TOML has no null, so keys whose value is null were left out.',
   'big-number':
-    'Numbers TOML cannot hold, integers beyond 64 bits and numbers too large for a float, were written as strings with the same digits.',
+    'Integers beyond 64 bits and numbers too large for a float were written as strings with the same digits, as TOML cannot hold them as numbers.',
 };
 
 export function describeNote(note: TomlNote): string {
