@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Chmod calculator | Development | Works out Unix file permissions from read, write, execute and special-bit toggles, or from an octal or ls -l mode, and shows the octal and symbolic forms, the chmod commands and what the mode allows |
 | HTTP status codes | Web | Lists every HTTP response status code in the IANA registry, plus a few common unofficial ones, with what each means and where it is defined, searchable by number or words |
 | Color converter | Converter | Converts a color between hex, RGB, HSL, HWB, OKLCH, OKLab, CMYK and CSS color names, detecting the notation typed, with a swatch, sliders and its WCAG contrast on white and black |
 | URL parser | Web | Splits a URL into its scheme, credentials, host, port, path, query parameters and fragment, as browsers read it |
