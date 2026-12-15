@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Text encryption | Crypto | Encrypts text with a passphrase and decrypts it again, on the device: AES-256-GCM with a key from PBKDF2-HMAC-SHA-256 and a random salt and nonce, in one self-describing Base64 string that detects a wrong passphrase or any change, and optionally the unauthenticated format of `openssl enc -aes-256-cbc -pbkdf2` |
 | Bcrypt | Crypto | Hashes a password with bcrypt on the device, at a cost factor from 4 to 16 with a random 16-byte salt from a secure source, timing each hash, and checks a password against a $2a$, $2b$ or $2y$ hash, warning when the password is longer than the 72 bytes bcrypt reads |
 | Password strength analyser | Crypto | Estimates how many guesses a password would take, on the device, from its length, character classes and common patterns: a bundled list of the 3,000 most common passwords (also with look-alike symbols or backwards), repeats, sequences, keyboard rows, years and dates, with the time to crack at three attack speeds and the weaknesses found |
 | Random port generator | Development | Picks up to 20 different random TCP or UDP ports from a secure random source, in the user ports, the dynamic ports or a custom range, skipping ports that popular services and development tools use by default |
@@ -118,6 +119,8 @@ The idea and the catalogue of tools are inspired by [IT Tools](https://github.co
 The password strength analyser bundles the 3,000 most common passwords from the `xato-net-10-million-passwords-10000.txt` list of [SecLists](https://github.com/danielmiessler/SecLists) by Daniel Miessler, released under the MIT license.
 
 The bcrypt tool uses [bcrypt.js](https://github.com/dcodeIO/bcrypt.js) by Daniel Wirtz and contributors, released under the BSD-3-Clause license.
+
+The text encryption tool uses [@noble/ciphers](https://github.com/paulmillr/noble-ciphers) and [@noble/hashes](https://github.com/paulmillr/noble-hashes) by Paul Miller, audited pure-JavaScript cryptography released under the MIT license.
 
 ## License
 
