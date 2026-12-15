@@ -1,6 +1,7 @@
 import { base64Text } from './base64-text';
 import { caseConverter } from './case-converter';
 import { categories } from './categories';
+import { dateTimeConverter } from './date-time-converter';
 import { hashText } from './hash-text';
 import { hmacGenerator } from './hmac-generator';
 import { ibanValidator } from './iban-validator';
@@ -23,6 +24,7 @@ import { uuidGenerator } from './uuid-generator';
 const registered: readonly Tool[] = [
   base64Text,
   caseConverter,
+  dateTimeConverter,
   hashText,
   hmacGenerator,
   ibanValidator,
