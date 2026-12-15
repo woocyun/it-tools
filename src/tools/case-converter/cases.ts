@@ -1,4 +1,4 @@
-import { splitWords } from './words';
+import { splitWords } from '@/text/words';
 
 export type CaseId =
   | 'lower'

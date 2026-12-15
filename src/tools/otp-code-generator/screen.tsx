@@ -1,8 +1,9 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
+import { QrCodeBox, qrImageBase64 } from '@/components/qr-code-box';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
@@ -10,6 +11,7 @@ import { SegmentedControl } from '@/components/segmented-control';
 import { useCopy } from '@/components/use-copy';
 import { ValueRow } from '@/components/value-row';
 import { deviceDigestBytes, deviceRandomBytes } from '@/crypto/device';
+import { encodeQr } from '@/qr/qr';
 import { monoFont, useTheme } from '@/theme';
 
 import {
@@ -58,7 +60,7 @@ export function OtpCodeGeneratorScreen() {
   const [account, setAccount] = useState('');
   const [checkText, setCheckText] = useState('');
   const [computed, setComputed] = useState<Computed | null>(null);
-  const { copiedKey, copy } = useCopy();
+  const { copiedKey, copy, copyImage } = useCopy();
 
   const secret = parseSecret(secretText);
   const period = parsePeriod(periodText);
@@ -155,6 +157,9 @@ export function OtpCodeGeneratorScreen() {
           account,
         })
       : null;
+  const qr = useMemo(() => (uri === null ? null : encodeQr(uri, 'M')), [uri]);
+  const qrCode = qr?.ok ? qr.code : null;
+  const qrError = qr && !qr.ok ? `The link is ${qr.length} bytes, more than a QR code holds (${qr.limit}).` : null;
 
   return (
     <Screen>
@@ -268,6 +273,29 @@ export function OtpCodeGeneratorScreen() {
           <ValueRow value={uri} copied={copiedKey === 'uri'} onCopy={() => copy('uri', uri)} />
         ) : null}
       </Section>
+
+      <Section title="QR code" footer="Scan it with an authenticator app to add the account.">
+        <QrCodeBox
+          code={qrCode}
+          accessibilityLabel="QR code of the otpauth:// link"
+          placeholder="The QR code appears here once the secret is valid."
+          error={qrError}
+        />
+      </Section>
+
+      <View style={styles.actions}>
+        <Button
+          variant="secondary"
+          title={copiedKey === 'uri' ? 'Copied' : 'Copy link'}
+          disabled={uri === null}
+          onPress={() => uri !== null && copy('uri', uri)}
+        />
+        <Button
+          title={copiedKey === 'qr' ? 'Copied' : 'Copy image'}
+          disabled={qrCode === null}
+          onPress={() => qrCode && copyImage('qr', qrImageBase64(qrCode))}
+        />
+      </View>
     </Screen>
   );
 }

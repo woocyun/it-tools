@@ -7,6 +7,7 @@ import { crontabGenerator } from './crontab-generator';
 import { dateTimeConverter } from './date-time-converter';
 import { hashText } from './hash-text';
 import { hmacGenerator } from './hmac-generator';
+import { htmlEntities } from './html-entities';
 import { httpStatusCodes } from './http-status-codes';
 import { ibanValidator } from './iban-validator';
 import { integerBaseConverter } from './integer-base-converter';
@@ -18,6 +19,7 @@ import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
 import { regexTester } from './regex-tester';
 import { romanNumeralConverter } from './roman-numeral-converter';
+import { slugify } from './slugify';
 import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
 import { textStatistics } from './text-statistics';
@@ -27,6 +29,7 @@ import { ulidGenerator } from './ulid-generator';
 import { urlEncoder } from './url-encoder';
 import { urlParser } from './url-parser';
 import { uuidGenerator } from './uuid-generator';
+import { wifiQrCodeGenerator } from './wifi-qr-code-generator';
 
 /** Every tool in the app. To add one, create its folder and list it here. */
 const registered: readonly Tool[] = [
@@ -38,6 +41,7 @@ const registered: readonly Tool[] = [
   dateTimeConverter,
   hashText,
   hmacGenerator,
+  htmlEntities,
   httpStatusCodes,
   ibanValidator,
   integerBaseConverter,
@@ -49,6 +53,7 @@ const registered: readonly Tool[] = [
   qrCodeGenerator,
   regexTester,
   romanNumeralConverter,
+  slugify,
   temperatureConverter,
   textDiff,
   textStatistics,
@@ -57,6 +62,7 @@ const registered: readonly Tool[] = [
   urlEncoder,
   urlParser,
   uuidGenerator,
+  wifiQrCodeGenerator,
 ];
 
 export const tools: readonly Tool[] = [...registered].sort((a, b) => a.name.localeCompare(b.name));
