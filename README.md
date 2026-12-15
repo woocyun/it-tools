@@ -9,6 +9,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 | Tool | Category | What it does |
 | --- | --- | --- |
 | Case converter | Converter | Writes text in camelCase, PascalCase, snake_case, kebab-case, Title Case and other letter cases at once, splitting words at spaces, punctuation and changes of case |
+| JWT parser | Web | Decodes the header and claims of a JSON Web Token, shows its times as dates and whether it has expired, and does not verify the signature |
 | IBAN validator | Data | Checks the country, length, structure and check digits of an IBAN, and shows its bank, branch and account parts |
 | Temperature converter | Measurement | Converts a temperature between Celsius, Fahrenheit, Kelvin, Rankine and four historical scales |
 | QR code generator | Images and videos | Makes a QR code for text or a URL, with a choice of error correction level, and copies it as an image |
@@ -61,6 +62,7 @@ src/
   decimal/      Shared exact decimal numbers
   encoding/     Shared byte encodings: Base64, UTF-8
   favorites/    Favorite tools, saved on the device
+  json/         Shared JSON parser and printer that keep numbers as written
   theme/        Light and dark color roles
   tools/        One folder per tool, plus the registry
 ```

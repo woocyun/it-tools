@@ -7,6 +7,7 @@ import { ibanValidator } from './iban-validator';
 import { integerBaseConverter } from './integer-base-converter';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { jsonFormatter } from './json-formatter';
+import { jwtParser } from './jwt-parser';
 import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
 import { romanNumeralConverter } from './roman-numeral-converter';
@@ -28,6 +29,7 @@ const registered: readonly Tool[] = [
   integerBaseConverter,
   ipv4SubnetCalculator,
   jsonFormatter,
+  jwtParser,
   percentageCalculator,
   qrCodeGenerator,
   romanNumeralConverter,
