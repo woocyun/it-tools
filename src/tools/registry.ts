@@ -11,6 +11,7 @@ import { chronometer } from './chronometer';
 import { colorConverter } from './color-converter';
 import { crontabGenerator } from './crontab-generator';
 import { dateTimeConverter } from './date-time-converter';
+import { deviceInformation } from './device-information';
 import { dockerRunToCompose } from './docker-run-to-compose';
 import { emailNormalizer } from './email-normalizer';
 import { etaCalculator } from './eta-calculator';
@@ -93,6 +94,7 @@ const registered: readonly Tool[] = [
   colorConverter,
   crontabGenerator,
   dateTimeConverter,
+  deviceInformation,
   dockerRunToCompose,
   emailNormalizer,
   etaCalculator,
