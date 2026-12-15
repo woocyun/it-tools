@@ -19,6 +19,7 @@ import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
 import { regexTester } from './regex-tester';
 import { romanNumeralConverter } from './roman-numeral-converter';
+import { slugify } from './slugify';
 import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
 import { textStatistics } from './text-statistics';
@@ -52,6 +53,7 @@ const registered: readonly Tool[] = [
   qrCodeGenerator,
   regexTester,
   romanNumeralConverter,
+  slugify,
   temperatureConverter,
   textDiff,
   textStatistics,
