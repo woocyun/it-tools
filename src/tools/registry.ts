@@ -40,6 +40,7 @@ import { markdownToHtml } from './markdown-to-html';
 import { mathEvaluator } from './math-evaluator';
 import { metaTagGenerator } from './meta-tag-generator';
 import { mimeTypes } from './mime-types';
+import { numeronymGenerator } from './numeronym-generator';
 import { otpCodeGenerator } from './otp-code-generator';
 import { passwordStrengthAnalyser } from './password-strength-analyser';
 import { pdfSignatureChecker } from './pdf-signature-checker';
@@ -120,6 +121,7 @@ const registered: readonly Tool[] = [
   mathEvaluator,
   metaTagGenerator,
   mimeTypes,
+  numeronymGenerator,
   otpCodeGenerator,
   passwordStrengthAnalyser,
   pdfSignatureChecker,
