@@ -10,11 +10,10 @@ import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
 import { ValueRow } from '@/components/value-row';
+import { parseJson } from '@/json/parse';
+import { preview } from '@/json/preview';
+import { printJson, type Indent } from '@/json/print';
 import { monoFont, useTheme } from '@/theme';
-
-import { parseJson } from './parse';
-import { preview } from './preview';
-import { printJson, type Indent } from './print';
 
 type Style = 'pretty' | 'minified';
 

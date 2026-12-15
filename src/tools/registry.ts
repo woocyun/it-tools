@@ -1,13 +1,17 @@
 import { base64Text } from './base64-text';
+import { caseConverter } from './case-converter';
 import { categories } from './categories';
+import { dateTimeConverter } from './date-time-converter';
 import { hashText } from './hash-text';
 import { hmacGenerator } from './hmac-generator';
 import { ibanValidator } from './iban-validator';
 import { integerBaseConverter } from './integer-base-converter';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { jsonFormatter } from './json-formatter';
+import { jwtParser } from './jwt-parser';
 import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
+import { regexTester } from './regex-tester';
 import { romanNumeralConverter } from './roman-numeral-converter';
 import { temperatureConverter } from './temperature-converter';
 import { textStatistics } from './text-statistics';
@@ -21,14 +25,18 @@ import { uuidGenerator } from './uuid-generator';
 /** Every tool in the app. To add one, create its folder and list it here. */
 const registered: readonly Tool[] = [
   base64Text,
+  caseConverter,
+  dateTimeConverter,
   hashText,
   hmacGenerator,
   ibanValidator,
   integerBaseConverter,
   ipv4SubnetCalculator,
   jsonFormatter,
+  jwtParser,
   percentageCalculator,
   qrCodeGenerator,
+  regexTester,
   romanNumeralConverter,
   temperatureConverter,
   textStatistics,
