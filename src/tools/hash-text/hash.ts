@@ -16,6 +16,13 @@ export const DIGEST_BYTES: Record<HashAlgorithm, number> = {
 
 export type DigestEncoding = 'hex' | 'hex-upper' | 'base64';
 
+/** Encodings in the order they are offered, each with the label shown for it. */
+export const DIGEST_ENCODINGS: readonly { value: DigestEncoding; label: string }[] = [
+  { value: 'hex', label: 'hex' },
+  { value: 'hex-upper', label: 'HEX' },
+  { value: 'base64', label: 'Base64' },
+];
+
 /** Hashes the UTF-8 bytes of `text` and returns the digest as hexadecimal. */
 export type DigestHex = (algorithm: HashAlgorithm, text: string) => Promise<string>;
 
