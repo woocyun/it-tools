@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| RSA key pair generator | Crypto | Generates a 2048-, 3072- or 4096-bit RSA key pair on the device from its secure random source (e = 65537, Miller-Rabin primes), as a PKCS #8 private key and SubjectPublicKeyInfo public key in PEM, an OpenSSH public key line with an editable comment, and its SHA-256 fingerprint as `ssh-keygen -l` prints it; the key is never stored |
 | Password strength analyser | Crypto | Estimates how many guesses a password would take, on the device, from its length, character classes and common patterns: a bundled list of the 3,000 most common passwords (also with look-alike symbols or backwards), repeats, sequences, keyboard rows, years and dates, with the time to crack at three attack speeds and the weaknesses found |
 | Random port generator | Development | Picks up to 20 different random TCP or UDP ports from a secure random source, in the user ports, the dynamic ports or a custom range, skipping ports that popular services and development tools use by default |
 | MAC address lookup | Network | Finds the organization a MAC address or its first octets were assigned to, offline, in the IEEE's MA-L (OUI), MA-M and MA-S registries, matching the longest prefix, explains the first octet's unicast/multicast and global/local bits, and writes the address with colons, hyphens, Cisco dots or plain hex |
