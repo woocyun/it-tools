@@ -8,6 +8,7 @@ import { chmodCalculator } from './chmod-calculator';
 import { colorConverter } from './color-converter';
 import { crontabGenerator } from './crontab-generator';
 import { dateTimeConverter } from './date-time-converter';
+import { etaCalculator } from './eta-calculator';
 import { gitCheatsheet } from './git-cheatsheet';
 import { hashText } from './hash-text';
 import { hmacGenerator } from './hmac-generator';
@@ -76,6 +77,7 @@ const registered: readonly Tool[] = [
   colorConverter,
   crontabGenerator,
   dateTimeConverter,
+  etaCalculator,
   gitCheatsheet,
   hashText,
   hmacGenerator,

@@ -1,18 +1,15 @@
-import { MAX_MS, MIN_MS, MS_PER_DAY } from '@/date/calendar';
+import { MAX_MS, MIN_MS } from '@/date/calendar';
 import {
   calendarFacts,
   formatExcel,
   formatHttp,
-  formatIsoLocal,
-  formatIsoUtc,
-  formatReadable,
-  formatRelative,
   formatUnixMilliseconds,
   formatUnixSeconds,
   type InputFormatId,
   parseDateTime,
 } from './date-time';
-import { fixedZone, type TimeZone, utc } from '@/date/zone';
+import { formatReadable } from '@/date/format';
+import { fixedZone, type TimeZone } from '@/date/zone';
 
 /** A zone like central Europe's in 2024: UTC+1, and UTC+2 from 31 March to 27 October, changing at 01:00 UTC. */
 const SPRING = Date.UTC(2024, 2, 31, 1);
@@ -22,7 +19,6 @@ const europe: TimeZone = {
   offsetAt: (ms) => (ms >= SPRING && ms < AUTUMN ? 7200 : 3600),
 };
 const newYork = fixedZone(-5 * 3600, 'America/Test');
-const kathmandu = fixedZone(5 * 3600 + 45 * 60);
 
 /** 2024-03-10T14:05:09Z, a Sunday. */
 const EXAMPLE = Date.UTC(2024, 2, 10, 14, 5, 9);
@@ -48,33 +44,14 @@ const errorOf = (input: string, format: InputFormatId = 'auto') => {
 
 describe('formatting', () => {
   it('shows an instant in every format', () => {
-    expect(formatIsoUtc(EXAMPLE)).toBe('2024-03-10T14:05:09Z');
-    expect(formatIsoLocal(EXAMPLE, europe)).toBe('2024-03-10T15:05:09+01:00');
     expect(formatUnixSeconds(EXAMPLE)).toBe('1710079509');
     expect(formatUnixMilliseconds(EXAMPLE)).toBe('1710079509000');
     expect(formatHttp(EXAMPLE)).toBe('Sun, 10 Mar 2024 14:05:09 GMT');
-    expect(formatReadable(EXAMPLE, europe)).toBe('Sunday 10 March 2024, 15:05:09');
-    expect(formatReadable(EXAMPLE, 'utc')).toBe('Sunday 10 March 2024, 14:05:09 UTC');
     expect(formatExcel(EXAMPLE)).toBe('45361.58690972');
   });
 
   it('shows milliseconds only when there are some', () => {
-    expect(formatIsoUtc(EXAMPLE + 120)).toBe('2024-03-10T14:05:09.120Z');
-    expect(formatIsoLocal(EXAMPLE + 7, newYork)).toBe('2024-03-10T09:05:09.007-05:00');
     expect(formatUnixSeconds(EXAMPLE + 120)).toBe('1710079509.12');
-  });
-
-  it('uses the offset in force at the instant', () => {
-    expect(formatIsoLocal(Date.UTC(2024, 6, 1, 12), europe)).toBe('2024-07-01T14:00:00+02:00');
-    expect(formatIsoLocal(EXAMPLE, kathmandu)).toBe('2024-03-10T19:50:09+05:45');
-    expect(formatIsoLocal(EXAMPLE, fixedZone(561))).toBe('2024-03-10T14:14:30+00:09:21');
-    expect(formatIsoLocal(EXAMPLE, utc)).toBe('2024-03-10T14:05:09+00:00');
-  });
-
-  it('shows the local date when it differs from the UTC date', () => {
-    const lateEvening = Date.UTC(2024, 2, 10, 23, 30);
-    expect(formatReadable(lateEvening, europe)).toBe('Monday 11 March 2024, 00:30:00');
-    expect(formatReadable(lateEvening, 'utc')).toBe('Sunday 10 March 2024, 23:30:00 UTC');
   });
 
   it('handles dates before 1970', () => {
@@ -82,9 +59,7 @@ describe('formatting', () => {
     expect(formatUnixSeconds(landing)).toBe('-14182940');
     expect(formatUnixSeconds(-1500)).toBe('-1.5');
     expect(formatUnixSeconds(-1)).toBe('-0.001');
-    expect(formatIsoUtc(landing)).toBe('1969-07-20T20:17:40Z');
     expect(formatHttp(landing)).toBe('Sun, 20 Jul 1969 20:17:40 GMT');
-    expect(formatIsoUtc(Date.UTC(476, 8, 4))).toBe('0476-09-04T00:00:00Z');
     expect(formatHttp(Date.UTC(476, 8, 4))).toBe('Fri, 04 Sep 0476 00:00:00 GMT');
   });
 });
@@ -109,32 +84,6 @@ describe('formatExcel', () => {
     for (const ms of [EXAMPLE + 1, EXAMPLE + 999, Date.UTC(9999, 11, 31, 23, 59, 59, 999), Date.UTC(1900, 0, 1, 0, 0, 0, 1)]) {
       expect(read(formatExcel(ms)!, 'excel')).toBe(ms);
     }
-  });
-});
-
-describe('formatRelative', () => {
-  const now = EXAMPLE;
-
-  it('uses the largest unit that fits', () => {
-    expect(formatRelative(now, now)).toBe('now');
-    expect(formatRelative(now + 400, now)).toBe('now');
-    expect(formatRelative(now + 1000, now)).toBe('in 1 second');
-    expect(formatRelative(now - 45 * 1000, now)).toBe('45 seconds ago');
-    expect(formatRelative(now - 5 * 60 * 1000, now)).toBe('5 minutes ago');
-    expect(formatRelative(now + 3 * MS_PER_DAY, now)).toBe('in 3 days');
-    expect(formatRelative(now + 3 * MS_PER_DAY + 3 * 3600 * 1000, now)).toBe('in 3 days');
-    expect(formatRelative(now - 2 * 3600 * 1000, now)).toBe('2 hours ago');
-    expect(formatRelative(now + 45 * MS_PER_DAY, now)).toBe('in 1 month');
-    expect(formatRelative(now - 400 * MS_PER_DAY, now)).toBe('1 year ago');
-  });
-
-  it('moves up a unit when rounding reaches the next one', () => {
-    expect(formatRelative(now + 59.6 * 60 * 1000, now)).toBe('in 1 hour');
-    expect(formatRelative(now + 360 * MS_PER_DAY, now)).toBe('in 1 year');
-  });
-
-  it('groups the digits of a large number', () => {
-    expect(formatRelative(MIN_MS, now)).toBe('2,023 years ago');
   });
 });
 
