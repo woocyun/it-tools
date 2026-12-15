@@ -27,3 +27,48 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+
+  deploy-scripts:
+    name: Check deploy scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: shellcheck deploy/expo-server/*.sh
+
+  # A commit on main that passed every job above is moved onto `green`, which the Expo
+  # server deploys from on its own (deploy/expo-server/README.md). A push to main can
+  # land red; `green` never does. Nothing here reaches the server: it fetches `green`
+  # with a read-only deploy key. The move is a fast-forward only, so a run that finishes
+  # late can never take `green` back to an older commit.
+  promote:
+    name: Promote to green
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, deploy-scripts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.sha }}
+    steps:
+      - name: Move green to this commit
+        run: |
+          refs="repos/${GITHUB_REPOSITORY}/git/refs"
+          if ! gh api "$refs/heads/green" --silent 2>/dev/null; then
+            gh api "$refs" -f ref=refs/heads/green -f sha="$SHA" --silent
+            echo "green created at $SHA"
+            exit 0
+          fi
+          compare=$(gh api "repos/${GITHUB_REPOSITORY}/compare/green...$SHA" --jq .status)
+          case $compare in
+            ahead)
+              gh api -X PATCH "$refs/heads/green" -f sha="$SHA" -F force=false --silent
+              echo "green moved to $SHA" ;;
+            identical | behind)
+              echo "green already has $SHA" ;;
+            *)
+              echo "green and $SHA have $compare: main was rewritten, so green is moved by hand" >&2
+              exit 1 ;;
+          esac

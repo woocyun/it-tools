@@ -1,0 +1,19 @@
+# Serves `green` from the Expo server when CI has moved it (deploy/expo-server/README.md).
+# Installed as /etc/systemd/system/it-tools-expo-deploy-green.service and started every
+# minute by its timer; read what it did with `journalctl -u it-tools-expo-deploy-green`.
+#
+# Root, because a deploy restarts the server; the script runs git and npm as the
+# it-tools user.
+
+[Unit]
+Description=Serve green from the IT Tools Expo server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/it-tools-expo-deploy-green
+# The commit it last acted on, at /var/lib/it-tools-expo-deploy/last-green.
+StateDirectory=it-tools-expo-deploy
+# A first install of the app's dependencies, then a cold bundle of up to ten minutes.
+TimeoutStartSec=30min

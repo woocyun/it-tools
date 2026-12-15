@@ -1,0 +1,47 @@
+# The Expo server of `green` (deploy/expo-server/README.md). Installed as
+# /etc/systemd/system/it-tools-expo.service; the deploy script restarts it.
+#
+# `current` is a symlink to the release being served, swapped by the deploy script, so
+# this file names no commit. It serves the JavaScript of one commit to Expo Go on a
+# phone that can reach the server.
+
+[Unit]
+Description=IT Tools Expo server, green
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=it-tools
+Group=it-tools
+WorkingDirectory=/opt/it-tools-expo/current
+# A release never changes, so nothing is watched: CI mode turns Metro's watcher and
+# reloads off, and asks nothing at a prompt.
+Environment=CI=1
+Environment=EXPO_NO_TELEMETRY=1
+# Expo keeps its own settings under HOME, which ProtectHome hides.
+Environment=HOME=/var/lib/it-tools-expo
+StateDirectory=it-tools-expo
+# The server's settings, in a root-only file (expo.env.example):
+# - EXPO_TOKEN: a personal access token of the Expo account Expo Go is signed in with.
+#   Expo Go on an iPhone opens a development server only when Expo CLI is signed in to
+#   the same account, and the CLI names its account in the manifest only when it's
+#   online with credentials. A robot token names a robot and doesn't match.
+# - REACT_NATIVE_PACKAGER_HOSTNAME: the address the manifest gives the phone for the
+#   bundle, so the server's own address on the phone's network.
+EnvironmentFile=/etc/it-tools-expo/expo.env
+# --go: manifests for Expo Go.
+ExecStart=/usr/bin/node node_modules/expo/bin/cli start --go --port 8081
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=10
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# Expo writes `.expo/` into the project it serves; Metro's cache is in the private /tmp.
+ReadWritePaths=/opt/it-tools-expo/releases
+
+[Install]
+WantedBy=multi-user.target
