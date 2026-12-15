@@ -4,6 +4,7 @@ import { WebView, type WebViewNavigation } from 'react-native-webview';
 
 import { Button } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
+import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
@@ -99,6 +100,9 @@ export function MarkdownToHtmlScreen() {
         }>
         <SwitchRow label="Allow raw HTML" value={options.rawHtml} onChange={set('rawHtml')} />
         <SwitchRow label="Full HTML document" value={options.fullDocument} onChange={set('fullDocument')} />
+        <OptionRow label="Show">
+          <SegmentedControl label="Show" options={VIEWS} value={view} onChange={setView} />
+        </OptionRow>
       </Section>
 
       <Section title="Markdown">
@@ -124,32 +128,29 @@ export function MarkdownToHtmlScreen() {
       </View>
 
       {result ? (
-        <>
-          <SegmentedControl label="Show" options={VIEWS} value={view} onChange={setView} />
-          {view === 'html' ? (
-            <Section footer={shown === result.html ? undefined : 'Only the start is shown. Copying takes all of it.'}>
-              <ValueRow value={shown} copied={copiedKey === 'output'} onCopy={() => copy('output', result.html)} />
-            </Section>
-          ) : (
-            <Section footer="Links do not open. Images show only when written as data: URLs.">
-              <WebView
-                accessibilityLabel="Preview"
-                source={{ html: page ?? '' }}
-                originWhitelist={['*']}
-                onShouldStartLoadWithRequest={onlyThePreviewPage}
-                javaScriptEnabled={false}
-                allowsLinkPreview={false}
-                dataDetectorTypes="none"
-                incognito
-                cacheEnabled={false}
-                fraudulentWebsiteWarningEnabled={false}
-                allowsBackForwardNavigationGestures={false}
-                mediaPlaybackRequiresUserAction
-                style={[styles.preview, { backgroundColor: colors.card }]}
-              />
-            </Section>
-          )}
-        </>
+        view === 'html' ? (
+          <Section footer={shown === result.html ? undefined : 'Only the start is shown. Copying takes all of it.'}>
+            <ValueRow value={shown} copied={copiedKey === 'output'} onCopy={() => copy('output', result.html)} />
+          </Section>
+        ) : (
+          <Section footer="Links do not open. Images show only when written as data: URLs.">
+            <WebView
+              accessibilityLabel="Preview"
+              source={{ html: page ?? '' }}
+              originWhitelist={['*']}
+              onShouldStartLoadWithRequest={onlyThePreviewPage}
+              javaScriptEnabled={false}
+              allowsLinkPreview={false}
+              dataDetectorTypes="none"
+              incognito
+              cacheEnabled={false}
+              fraudulentWebsiteWarningEnabled={false}
+              allowsBackForwardNavigationGestures={false}
+              mediaPlaybackRequiresUserAction
+              style={[styles.preview, { backgroundColor: colors.card }]}
+            />
+          </Section>
+        )
       ) : null}
     </Screen>
   );
