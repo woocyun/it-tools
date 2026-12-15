@@ -1,4 +1,5 @@
 import { base64Text } from './base64-text';
+import { caseConverter } from './case-converter';
 import { categories } from './categories';
 import { hashText } from './hash-text';
 import { hmacGenerator } from './hmac-generator';
@@ -20,6 +21,7 @@ import { uuidGenerator } from './uuid-generator';
 /** Every tool in the app. To add one, create its folder and list it here. */
 const registered: readonly Tool[] = [
   base64Text,
+  caseConverter,
   hashText,
   hmacGenerator,
   ibanValidator,
