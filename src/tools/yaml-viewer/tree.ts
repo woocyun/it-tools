@@ -35,21 +35,28 @@ type Container =
  * One level of the structure of `documents`: the documents themselves when there are several, then the entries of
  * each mapping or list. `path` lists the index of the entry opened at each level. Aliases are followed only when
  * opened, so a document with many aliases is not expanded.
+ *
+ * `crumbs`, the labels `path` was opened by, keep the text's changes from opening something else: the path stops
+ * at the first entry whose label is no longer the same.
  */
-export function treeLevel(documents: readonly Document[], path: readonly number[]): TreeLevel {
+export function treeLevel(
+  documents: readonly Document[],
+  path: readonly number[],
+  crumbs?: readonly string[],
+): TreeLevel {
   let container: Container | undefined =
     documents.length === 1 ? nodeContainer(documents[0].contents, documents[0]) : { type: 'documents', documents };
   const validPath: number[] = [];
-  const crumbs: string[] = [];
+  const validCrumbs: string[] = [];
 
-  for (const index of path) {
+  for (const [step, index] of path.entries()) {
     if (!container) break;
     const child = childAt(container, index);
-    if (!child) break;
+    if (!child || (crumbs && crumbs[step] !== child.label)) break;
     const next = nodeContainer(child.node, child.document);
     if (!next) break;
     validPath.push(index);
-    crumbs.push(child.label);
+    validCrumbs.push(child.label);
     container = next;
   }
 
@@ -65,7 +72,7 @@ export function treeLevel(documents: readonly Document[], path: readonly number[
       openable: isMap(target) || isSeq(target),
     });
   }
-  return { path: validPath, crumbs, entries, total };
+  return { path: validPath, crumbs: validCrumbs, entries, total };
 }
 
 function nodeContainer(node: unknown, document: Document): Container | undefined {

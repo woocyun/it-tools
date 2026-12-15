@@ -87,6 +87,13 @@ describe('treeLevel', () => {
     expect(treeLevel(documents, [5]).path).toEqual([]);
   });
 
+  it('stops where an entry has a different label from when it was opened', () => {
+    const documents = documentsOf('a:\n  b: [1]\nc: [2]\n');
+    expect(treeLevel(documents, [0, 0], ['a', 'b']).path).toEqual([0, 0]);
+    expect(treeLevel(documents, [0, 0], ['a', 'x']).path).toEqual([0]);
+    expect(treeLevel(documents, [0, 0], ['list', 'b']).path).toEqual([]);
+  });
+
   it('has no entries for a single scalar', () => {
     expect(treeLevel(documentsOf('just text\n'), [])).toEqual({ path: [], crumbs: [], entries: [], total: 0 });
   });

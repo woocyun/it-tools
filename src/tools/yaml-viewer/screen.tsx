@@ -43,7 +43,8 @@ export function YamlViewerScreen() {
   const [indent, setIndent] = useState<'2' | '4'>('2');
   const [expandFlow, setExpandFlow] = useState(false);
   const [input, setInput] = useState('');
-  const [path, setPath] = useState<number[]>([]);
+  // The labels too, so that other text does not open whatever is now at the same positions.
+  const [opened, setOpened] = useState<{ path: number[]; crumbs: string[] }>({ path: [], crumbs: [] });
   const { copiedKey, copy } = useCopy();
 
   // Typing into a long text does not wait for each keystroke to be checked.
@@ -54,7 +55,10 @@ export function YamlViewerScreen() {
   );
   const result = view.state === 'ok' ? view : null;
   const shown = useMemo(() => (result ? preview(result.output) : ''), [result]);
-  const level = useMemo(() => (result ? treeLevel(result.documents, path) : null), [result, path]);
+  const level = useMemo(
+    () => (result ? treeLevel(result.documents, opened.path, opened.crumbs) : null),
+    [result, opened],
+  );
 
   const warnings = view.warnings.slice(0, MAX_WARNINGS);
   const moreWarnings = view.warnings.length - warnings.length;
@@ -109,13 +113,20 @@ export function YamlViewerScreen() {
           title={result.documents.length === 1 ? 'Structure' : `Structure, ${result.documents.length} documents`}
           footer={level.total > MAX_ENTRIES ? `The first ${MAX_ENTRIES} of ${level.total} are listed.` : undefined}>
           {level.path.length > 0 ? (
-            <UpRow crumbs={level.crumbs} onPress={() => setPath(level.path.slice(0, -1))} />
+            <UpRow
+              crumbs={level.crumbs}
+              onPress={() => setOpened({ path: level.path.slice(0, -1), crumbs: level.crumbs.slice(0, -1) })}
+            />
           ) : null}
           {level.entries.length === 0 ? (
             <TreeRow entry={{ label: 'Document', detail: describeScalarDocument(result.output), openable: false }} />
           ) : (
             level.entries.map((entry, index) => (
-              <TreeRow key={index} entry={entry} onPress={() => setPath([...level.path, index])} />
+              <TreeRow
+                key={index}
+                entry={entry}
+                onPress={() => setOpened({ path: [...level.path, index], crumbs: [...level.crumbs, entry.label] })}
+              />
             ))
           )}
         </Section>
