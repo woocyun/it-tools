@@ -2,6 +2,7 @@ import * as Crypto from 'expo-crypto';
 import { useEffect, useState } from 'react';
 import { StyleSheet, TextInput } from 'react-native';
 
+import { literalTextInput } from '@/components/literal-text-input';
 import { MenuButton } from '@/components/menu-button';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
@@ -62,9 +63,7 @@ export function HmacGeneratorScreen() {
           placeholder="Type or paste the message"
           placeholderTextColor={colors.textSecondary}
           multiline
-          autoCapitalize="none"
-          autoCorrect={false}
-          spellCheck={false}
+          {...literalTextInput}
           style={[styles.input, styles.message, { color: colors.text }]}
         />
       </Section>
@@ -76,9 +75,7 @@ export function HmacGeneratorScreen() {
           onChangeText={setKey}
           placeholder="Type or paste the key"
           placeholderTextColor={colors.textSecondary}
-          autoCapitalize="none"
-          autoCorrect={false}
-          spellCheck={false}
+          {...literalTextInput}
           clearButtonMode="while-editing"
           style={[styles.input, styles.key, { color: colors.text }]}
         />
