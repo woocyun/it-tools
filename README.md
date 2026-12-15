@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| JSON to XML | Converter | Converts JSON to XML as you type, with keys as elements, arrays as repeated elements, `@` keys as attributes and `#text` as text, a root element named from a single top-level key or chosen by you, 2 spaces, 4 spaces, a tab or minified, an optional XML declaration, every digit of large numbers kept, and keys that are not XML names written with `_` in place of other characters; the same documented mapping reads XML back as JSON |
 | Markdown to HTML | Converter | Converts CommonMark to HTML as you type, with GitHub's tables, strikethrough, task lists and autolinks as options, raw HTML escaped unless allowed, an optional full HTML document to copy, and a preview that runs no scripts and loads nothing from the internet |
 | YAML viewer | Development | Checks YAML 1.2 (or 1.1, for yes/no booleans and older octal) as you type, with every document in a stream, anchors, aliases and merge keys, and reprints it with a 2- or 4-space indent, keeping comments and numbers as written (large integers keep every digit), optionally with flow style expanded; shows errors with their line and column, warns about repeated keys and aliases that would expand into a huge document, and lets you explore its structure level by level |
 | XML formatter | Development | Checks XML for well-formedness as you type, with the line and column of each error and warnings for undeclared namespace prefixes, and pretty-prints it with 2 spaces, 4 spaces or a tab or minifies it, keeping the declaration, DOCTYPE, comments, CDATA sections and processing instructions as written, never changing text in mixed content or under `xml:space="preserve"`, optionally collapsing empty elements, never fetching external entities and stopping entity expansion before it can grow out of hand |
@@ -102,7 +103,7 @@ src/
   text/         Shared word splitting, used by the case converter and slugify
   theme/        Light and dark color roles, and the colors of added and removed lines
   tools/        One folder per tool, plus the registry
-  xml/          Shared XML parser that checks well-formedness and keeps text as written, and its printer
+  xml/          Shared XML parser that checks well-formedness and keeps text as written, its printer, and the JSON mapping
   yaml/         Shared YAML parsing, printing and alias limits, wrapping the yaml package
 ```
 
