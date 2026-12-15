@@ -68,7 +68,8 @@ export function OtpCodeGeneratorScreen() {
   const step = useClock(periodSeconds * 1000);
   const center = type === 'totp' ? (period.ok ? step : null) : counter.ok ? counter.value : null;
   const ready = secret.ok && center !== null;
-  const inputsKey = ready ? `${secretText}|${algorithm}|${digits}|${center}` : null;
+  const settingsKey = `${type}|${periodSeconds}|${secretText}|${algorithm}|${digits}|`;
+  const inputsKey = ready ? `${settingsKey}${center}` : null;
 
   useEffect(() => {
     const key = parseSecret(secretText);
@@ -84,8 +85,9 @@ export function OtpCodeGeneratorScreen() {
     };
   }, [secretText, algorithm, digits, center, inputsKey]);
 
-  // The codes of the previous step stay up until the new ones arrive, so the screen does not flicker.
-  const shown = ready && computed !== null ? computed : null;
+  // When only the step or counter changed, the old codes stay up until the new ones arrive, so the
+  // screen does not flicker. Codes for another secret or other options are never shown.
+  const shown = ready && computed !== null && computed.key.startsWith(settingsKey) ? computed : null;
   const codes = shown && 'codes' in shown ? shown.codes : null;
 
   function changeSecret(text: string) {
