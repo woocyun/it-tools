@@ -47,6 +47,7 @@ import { urlParser } from './url-parser';
 import { uuidGenerator } from './uuid-generator';
 import { wifiQrCodeGenerator } from './wifi-qr-code-generator';
 import { xmlFormatter } from './xml-formatter';
+import { yamlViewer } from './yaml-viewer';
 
 /** Every tool in the app. To add one, create its folder and list it here. */
 const registered: readonly Tool[] = [
@@ -97,6 +98,7 @@ const registered: readonly Tool[] = [
   uuidGenerator,
   wifiQrCodeGenerator,
   xmlFormatter,
+  yamlViewer,
 ];
 
 export const tools: readonly Tool[] = [...registered].sort((a, b) => a.name.localeCompare(b.name));

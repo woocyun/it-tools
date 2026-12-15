@@ -1,0 +1,34 @@
+import { type Document } from 'yaml';
+
+import { expandedSize, MAX_EXPANDED_NODES } from './aliases';
+
+export type ToJsResult = { ok: true; value: unknown } | { ok: false; message: string };
+
+/**
+ * A document from `parseYaml` as plain JavaScript values, with aliases expanded and merge keys applied.
+ *
+ * Integers that fit in a `number` exactly are numbers; larger ones stay `bigint`, so no digit is lost. Mapping keys
+ * that are not strings, such as `1` or `[a, b]`, become strings.
+ *
+ * Fails instead of expanding a document whose aliases would make more than `MAX_EXPANDED_NODES` values.
+ */
+export function yamlToJs(document: Document): ToJsResult {
+  const size = expandedSize(document);
+  if (size.circular) return { ok: false, message: 'An alias refers to the node it is in, so it cannot be expanded.' };
+  if (size.nodes > MAX_EXPANDED_NODES) {
+    return {
+      ok: false,
+      message: `Expanding the aliases would make more than ${MAX_EXPANDED_NODES.toLocaleString('en-US')} values.`,
+    };
+  }
+  const value: unknown = document.toJS({
+    // Checked above, more precisely than the library's own count.
+    maxAliasCount: -1,
+    reviver: (_key, item) => (typeof item === 'bigint' && isSafe(item) ? Number(item) : item),
+  });
+  return { ok: true, value };
+}
+
+function isSafe(value: bigint): boolean {
+  return value <= BigInt(Number.MAX_SAFE_INTEGER) && value >= BigInt(Number.MIN_SAFE_INTEGER);
+}
