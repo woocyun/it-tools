@@ -21,8 +21,8 @@ import {
 } from './numeronym';
 
 const SPLITS = [
-  { value: 'parts', label: 'Each part' },
-  { value: 'whole', label: 'Whole word' },
+  { value: 'parts', label: 'Parts' },
+  { value: 'whole', label: 'Whole' },
 ] as const;
 
 const PARTS_FOOTER =
@@ -57,7 +57,7 @@ export function NumeronymGeneratorScreen() {
           accessibilityLabel="Text to turn into numeronyms"
           value={input}
           onChangeText={setInput}
-          placeholder="internationalization"
+          placeholder="Type or paste text"
           placeholderTextColor={colors.textSecondary}
           multiline
           {...literalTextInput}
@@ -76,7 +76,7 @@ export function NumeronymGeneratorScreen() {
       ) : null}
 
       <Section title="Options" footer={split === 'parts' ? PARTS_FOOTER : WHOLE_FOOTER}>
-        <OptionRow label="Hyphens and camelCase">
+        <OptionRow label="Split words">
           <SegmentedControl label="Hyphenated and camelCase words" options={SPLITS} value={split} onChange={setSplit} />
         </OptionRow>
         <OptionRow label="Shorten words from">
