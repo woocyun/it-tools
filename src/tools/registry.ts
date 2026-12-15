@@ -1,0 +1,35 @@
+import { categories } from './categories';
+import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
+import type { Category, CategoryId, Tool } from './types';
+import { uuidGenerator } from './uuid-generator';
+
+/** Every tool in the app. To add one, create its folder and list it here. */
+const registered: readonly Tool[] = [ipv4SubnetCalculator, uuidGenerator];
+
+export const tools: readonly Tool[] = [...registered].sort((a, b) => a.name.localeCompare(b.name));
+
+export function getTool(id: string): Tool | undefined {
+  return tools.find((tool) => tool.id === id);
+}
+
+export function toolsInCategory(id: CategoryId): Tool[] {
+  return tools.filter((tool) => tool.category === id);
+}
+
+/** Categories that have at least one tool, in listing order. */
+export function categoriesWithTools(): Category[] {
+  return categories.filter((category) => tools.some((tool) => tool.category === category.id));
+}
+
+/**
+ * Tools matching a search query. Every word of the query must appear in the
+ * tool's name, summary, category or keywords. An empty query matches nothing.
+ */
+export function searchTools(query: string): Tool[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
+  return tools.filter((tool) => {
+    const haystack = [tool.name, tool.summary, tool.category, ...tool.keywords].join(' ').toLowerCase();
+    return words.every((word) => haystack.includes(word));
+  });
+}

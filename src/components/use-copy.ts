@@ -1,0 +1,29 @@
+import * as Clipboard from 'expo-clipboard';
+import { useEffect, useRef, useState } from 'react';
+
+/**
+ * Copies text to the clipboard and remembers, for a moment, which item was
+ * copied so the UI can confirm it.
+ *
+ * `copiedKey` is the `key` passed to the latest `copy` call, or `null` once the
+ * confirmation has timed out.
+ */
+export function useCopy(confirmForMs = 1500) {
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
+
+  async function copy(key: string, text: string) {
+    await Clipboard.setStringAsync(text);
+    setCopiedKey(key);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopiedKey(null), confirmForMs);
+  }
+
+  return { copiedKey, copy };
+}
