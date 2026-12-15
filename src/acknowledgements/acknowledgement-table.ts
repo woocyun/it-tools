@@ -153,6 +153,15 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "text": 0
   },
   {
+    "id": "package:@noble/curves@2.5.0",
+    "kind": "package",
+    "name": "@noble/curves",
+    "version": "2.5.0",
+    "licence": "MIT",
+    "url": "https://paulmillr.com/noble/",
+    "text": 1
+  },
+  {
     "id": "package:@noble/hashes@2.5.0",
     "kind": "package",
     "name": "@noble/hashes",
@@ -317,6 +326,15 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "58.0.9",
     "licence": "MIT",
     "url": "https://docs.expo.dev/versions/latest/sdk/crypto/",
+    "text": 5
+  },
+  {
+    "id": "package:expo-document-picker@58.0.5",
+    "kind": "package",
+    "name": "expo-document-picker",
+    "version": "58.0.5",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/document-picker/",
     "text": 5
   },
   {
