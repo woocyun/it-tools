@@ -20,6 +20,6 @@ export const bip39Generator: Tool = {
     'passphrase',
     'words',
   ],
-  icon: 'key.horizontal',
+  icon: 'list.bullet.rectangle.portrait',
   Screen: Bip39GeneratorScreen,
 };
