@@ -117,6 +117,20 @@
         "pattern": "FIGLET_VERSION: string = '([0-9.]+)'"
       },
       "note": "The Standard, Big, Slant, Small, Small Slant, Shadow, Block, Lean, Script and Mini fonts distributed with FIGlet, by Glenn Chappell and Ian Chai, with changes by John Cowan and Paul Burton, cut down to printable ASCII and the German letters. The fonts also allow changes as long as the modifier's name is placed on a comment line, which the cut adds."
+    },
+    {
+      "id": "data:libphonenumber-metadata",
+      "name": "libphonenumber phone number metadata",
+      "usedFor": "Phone parser and formatter",
+      "url": "https://github.com/google/libphonenumber",
+      "licence": "Apache-2.0",
+      "file": "libphonenumber-apache.txt",
+      "version": {
+        "label": "As shipped in libphonenumber-js",
+        "from": "node_modules/libphonenumber-js/package.json",
+        "pattern": "\"version\": \"([0-9.]+)\""
+      },
+      "note": "Calling codes, number lengths, number type patterns and formatting rules of every country, from Google's libphonenumber, as converted to the \"max\" metadata set by libphonenumber-js."
     }
   ],
   "credits": [
