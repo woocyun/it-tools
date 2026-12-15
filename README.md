@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| HTTP status codes | Web | Lists every HTTP response status code in the IANA registry, plus a few common unofficial ones, with what each means and where it is defined, searchable by number or words |
 | URL parser | Web | Splits a URL into its scheme, credentials, host, port, path, query parameters and fragment, as browsers read it |
 | Text diff | Text | Compares two texts line by line, highlights the words or characters that changed in a unified or side-by-side view, and copies the result as a unified diff |
 | Case converter | Converter | Writes text in camelCase, PascalCase, snake_case, kebab-case, Title Case and other letter cases at once, splitting words at spaces, punctuation and changes of case |
