@@ -1,4 +1,4 @@
-import { filterSections, indexSections, splitDescription, splitPlaceholders, type CheatsheetSection } from './cheatsheet';
+import { filterSections, indexSections, splitDescription, splitPlaceholders, type CheatsheetEntry, type CheatsheetSection } from './cheatsheet';
 
 const sections: CheatsheetSection[] = [
   {
@@ -61,5 +61,28 @@ describe('filterSections', () => {
     expect(commands('branch moves')).toEqual(['git switch <branch>']);
     expect(filterSections(indexed, 'stash').map((s) => s.title)).toEqual(['Stashing']);
     expect(commands('stash branch zzz')).toEqual([]);
+  });
+});
+
+describe('examples and extra entry fields', () => {
+  type Tagged = CheatsheetEntry & { tag: string };
+  const tagged: CheatsheetSection<Tagged>[] = [
+    {
+      title: 'Patterns',
+      entries: [
+        { command: 'a+', description: 'One or more.', example: 'In `caat` matches `aa`', tag: 'one' },
+        { command: 'b?', description: 'Optional.', tag: 'two' },
+      ],
+    },
+  ];
+
+  it('searches the example without its backticks', () => {
+    const found = filterSections(indexSections(tagged), 'caat');
+    expect(found.flatMap((s) => s.entries.map((e) => e.command))).toEqual(['a+']);
+  });
+
+  it('keeps the extra fields of the entries it returns', () => {
+    const found = filterSections(indexSections(tagged), 'optional');
+    expect(found[0].entries[0].tag).toBe('two');
   });
 });

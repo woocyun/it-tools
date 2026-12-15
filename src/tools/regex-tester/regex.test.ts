@@ -3,6 +3,7 @@ import {
   compileRegex,
   findMatches,
   flagLetters,
+  parseFlagLetters,
   replaceMatches,
   segments,
   type RegexFlags,
@@ -36,6 +37,18 @@ describe('flagLetters', () => {
       'gimsuy',
     );
     expect(flagLetters({ ...NONE, sticky: true, ignoreCase: true })).toBe('iy');
+  });
+});
+
+describe('parseFlagLetters', () => {
+  it('reads the letters back into switches', () => {
+    expect(parseFlagLetters('')).toEqual(NONE);
+    expect(parseFlagLetters('gu')).toEqual({ ...NONE, global: true, unicode: true });
+    expect(flagLetters(parseFlagLetters('yigsmu'))).toBe('gimsuy');
+  });
+
+  it('ignores letters it has no switch for', () => {
+    expect(parseFlagLetters('dvx')).toEqual(NONE);
   });
 });
 
