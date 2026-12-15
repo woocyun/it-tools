@@ -1,3 +1,4 @@
+import { base64FileConverter } from './base64-file-converter';
 import { base64Text } from './base64-text';
 import { basicAuthGenerator } from './basic-auth-generator';
 import { bcrypt } from './bcrypt';
@@ -69,6 +70,7 @@ import { yamlViewer } from './yaml-viewer';
 
 /** Every tool in the app. To add one, create its folder and list it here. */
 const registered: readonly Tool[] = [
+  base64FileConverter,
   base64Text,
   basicAuthGenerator,
   bcrypt,
