@@ -231,7 +231,7 @@ function CharacterRow({
               <Text style={{ color: colors.textSecondary }}>{`  ${info.decimal}`}</Text>
             </Text>
             <Text selectable style={[styles.formsLine, { color: colors.textSecondary }]}>
-              {`UTF-16 ${info.utf16}  \u00B7  UTF-8 ${info.utf8}`}
+              {`UTF-16 ${info.utf16}\nUTF-8  ${info.utf8}`}
             </Text>
             <Text style={[styles.categoryLine, { color: colors.textSecondary }]}>
               {`${info.categoryName} (${info.category})${info.script ? `, ${info.script}` : ''}`}
