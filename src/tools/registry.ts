@@ -54,6 +54,7 @@ import { wifiQrCodeGenerator } from './wifi-qr-code-generator';
 import { xmlFormatter } from './xml-formatter';
 import { xmlToJson } from './xml-to-json';
 import { yamlToJson } from './yaml-to-json';
+import { yamlToToml } from './yaml-to-toml';
 import { yamlViewer } from './yaml-viewer';
 
 /** Every tool in the app. To add one, create its folder and list it here. */
@@ -112,6 +113,7 @@ const registered: readonly Tool[] = [
   xmlFormatter,
   xmlToJson,
   yamlToJson,
+  yamlToToml,
   yamlViewer,
 ];
 
