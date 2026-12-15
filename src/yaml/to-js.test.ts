@@ -15,6 +15,13 @@ describe('yamlToJs', () => {
     });
   });
 
+  it('gives every integer as a bigint with bigInts, so integers stay apart from floats', () => {
+    expect(yamlToJs(firstDocument('int: 1\nfloat: 1.0\n'), { bigInts: true })).toEqual({
+      ok: true,
+      value: { int: BigInt(1), float: 1 },
+    });
+  });
+
   it('expands aliases and merge keys', () => {
     expect(yamlToJs(firstDocument('a: &a {x: 1}\nb:\n  <<: *a\n  y: 2\nc: [*a, *a]\n'))).toEqual({
       ok: true,
