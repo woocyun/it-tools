@@ -61,19 +61,20 @@ const VERDICT_ICONS: Record<SignatureReport['verdict'], SFSymbol> = {
   unknown: 'questionmark.circle',
 };
 
-/** Reads the picked file, then deletes the app's copy of it. */
-async function readPicked(uri: string): Promise<Uint8Array> {
-  const file = new File(uri);
+/**
+ * Deletes the picked file. The picker imports a copy into the app's temporary folder (and is told not to make a second
+ * one in the cache), so this removes the only copy the app holds; the original stays in Files.
+ */
+function discard(file: File) {
   try {
-    return await file.bytes();
-  } finally {
-    try {
-      if (file.exists) file.delete();
-    } catch {
-      // The copy is in the app's cache, which iOS also clears.
-    }
+    if (file.exists) file.delete();
+  } catch {
+    // The copy is in the app's temporary folder, which iOS also clears.
   }
 }
+
+/** A file over the size limit, refused before it is read. */
+class TooLargeError extends Error {}
 
 export function PdfSignatureCheckerScreen() {
   const colors = useTheme();
@@ -90,19 +91,20 @@ export function PdfSignatureCheckerScreen() {
   }, []);
 
   async function choose() {
-    const picked = await DocumentPicker.getDocumentAsync({ type: 'application/pdf', copyToCacheDirectory: true, multiple: false });
+    const picked = await DocumentPicker.getDocumentAsync({ type: 'application/pdf', copyToCacheDirectory: false, multiple: false });
     if (picked.canceled || picked.assets.length === 0) return;
     const asset = picked.assets[0];
     const run = ++latest.current;
     setState({ kind: 'checking', name: asset.name });
     setSelected(0);
+    const file = new File(asset.uri);
     try {
       if (asset.size !== undefined && asset.size > MAX_FILE_BYTES) {
-        await readPicked(asset.uri).catch(() => null);
-        throw new RangeError(`This file is ${formatFileSize(asset.size)}. The largest file this tool reads is ${MAX_FILE_LABEL}.`);
+        throw new TooLargeError(`This file is ${formatFileSize(asset.size)}. The largest file this tool reads is ${MAX_FILE_LABEL}.`);
       }
       await frame();
-      const bytes = await readPicked(asset.uri);
+      const bytes = await file.bytes();
+      discard(file);
       const result = await checkPdf(bytes, deviceDigestBytes, pause);
       if (run !== latest.current) return;
       setState(
@@ -113,10 +115,12 @@ export function PdfSignatureCheckerScreen() {
     } catch (error) {
       if (run !== latest.current) return;
       const message =
-        error instanceof RangeError
+        error instanceof TooLargeError
           ? error.message
           : `The file could not be checked: ${error instanceof Error ? error.message : String(error)}`;
       setState({ kind: 'error', name: asset.name, message });
+    } finally {
+      discard(file);
     }
   }
 

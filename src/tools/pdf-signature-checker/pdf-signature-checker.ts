@@ -31,7 +31,7 @@ import {
 } from './pdf';
 
 /** The largest file the tool reads. A few megabytes is typical for a signed PDF; this leaves room without risking memory. */
-export const MAX_FILE_BYTES = 20 * 1024 * 1024;
+export const MAX_FILE_BYTES = 20_000_000;
 
 export const MAX_FILE_LABEL = '20 MB';
 
@@ -144,10 +144,11 @@ export function findSignatures(bytes: Uint8Array): FoundSignature[] {
   return found.sort((a, b) => a.dict.start - b.dict.start);
 }
 
+/** A size in decimal units, as the Files app shows it. */
 function describeBytes(count: number): string {
-  if (count < 1024) return `${count} byte${count === 1 ? '' : 's'}`;
-  if (count < 1024 * 1024) return `${(count / 1024).toFixed(1)} KB`;
-  return `${(count / 1024 / 1024).toFixed(1)} MB`;
+  if (count < 1000) return `${count} byte${count === 1 ? '' : 's'}`;
+  if (count < 1_000_000) return `${(count / 1000).toFixed(1)} KB`;
+  return `${(count / 1_000_000).toFixed(1)} MB`;
 }
 
 /** Counts "%%EOF" markers from `from` on: each ends a revision. */

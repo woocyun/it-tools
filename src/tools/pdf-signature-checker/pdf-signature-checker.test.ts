@@ -250,11 +250,11 @@ describe('files that cannot be checked', () => {
 describe('formatting', () => {
   it('formats dates, sizes and verdicts', () => {
     expect(formatUtc(new Date(Date.UTC(2026, 0, 2, 8, 30)))).toBe('2026-01-02 08:30:00 UTC');
-    expect([formatFileSize(1), formatFileSize(1000), formatFileSize(13_517), formatFileSize(5 * 1024 * 1024)]).toEqual([
+    expect([formatFileSize(1), formatFileSize(999), formatFileSize(13_229), formatFileSize(7_825_901)]).toEqual([
       '1 byte',
-      '1000 bytes',
+      '999 bytes',
       '13.2 KB',
-      '5.0 MB',
+      '7.8 MB',
     ]);
     expect(verdictLabel('valid-earlier-revision')).toBe('Valid for an earlier version of the file');
   });
