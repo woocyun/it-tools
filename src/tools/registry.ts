@@ -52,6 +52,7 @@ import { textEncryption } from './text-encryption';
 import { textStatistics } from './text-statistics';
 import { textToBinary } from './text-to-binary';
 import { textToNatoAlphabet } from './text-to-nato-alphabet';
+import { textToUnicode } from './text-to-unicode';
 import { tokenGenerator } from './token-generator';
 import { tomlToJson } from './toml-to-json';
 import { tomlToYaml } from './toml-to-yaml';
@@ -123,6 +124,7 @@ const registered: readonly Tool[] = [
   textStatistics,
   textToBinary,
   textToNatoAlphabet,
+  textToUnicode,
   tokenGenerator,
   tomlToJson,
   tomlToYaml,
