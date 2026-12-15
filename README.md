@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| XML formatter | Development | Checks XML for well-formedness as you type, with the line and column of each error and warnings for undeclared namespace prefixes, and pretty-prints it with 2 spaces, 4 spaces or a tab or minifies it, keeping the declaration, DOCTYPE, comments, CDATA sections and processing instructions as written, never changing text in mixed content or under `xml:space="preserve"`, optionally collapsing empty elements, never fetching external entities and stopping entity expansion before it can grow out of hand |
 | JSON diff | Web | Compares two JSON documents as data, at any depth and whatever their key order or number format, matching array items by position or by content, and copies the differences as a JSON Patch (RFC 6902) or as text |
 | JSON to CSV | Development | Converts a JSON array of objects, a single object or an array of arrays to RFC 4180 CSV as you type, with nested objects flattened to dotted column names or kept as JSON text, a comma, semicolon or tab delimiter, CRLF or LF line endings, every digit of large numbers kept, a preview table and a warning (and optional escape) for values spreadsheets would read as formulas; also reads CSV back into a JSON array of objects |
 | BIP39 generator | Crypto | Generates BIP39 recovery phrases of 12 to 24 words from a secure random source, on the device, converts entropy in hex to a phrase and back, checks a typed phrase (unknown words with the closest list entry, word count and checksum) and derives the 512-bit seed with an optional passphrase, using the bundled English word list |
@@ -98,6 +99,7 @@ src/
   text/         Shared word splitting, used by the case converter and slugify
   theme/        Light and dark color roles, and the colors of added and removed lines
   tools/        One folder per tool, plus the registry
+  xml/          Shared XML parser that checks well-formedness and keeps text as written, and its printer
 ```
 
 Light and dark appearance follow the system setting. Colors are defined once, as named roles, in `src/theme/colors.ts`.
