@@ -49,6 +49,10 @@ describe('regex sections', () => {
 describe('examples', () => {
   const tried = entries.filter((entry) => entry.tryIt);
 
+  it('keep the global flag on, so the regex tester lists every match', () => {
+    for (const entry of tried) if (entry.tryIt!.flags !== undefined) expect(entry.tryIt!.flags).toContain('g');
+  });
+
   it('are given for most entries', () => {
     expect(tried.length).toBeGreaterThan(entries.length * 0.7);
   });
