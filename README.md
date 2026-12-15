@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| JSON diff | Web | Compares two JSON documents as data, at any depth and whatever their key order or number format, matching array items by position or by content, and copies the differences as a JSON Patch (RFC 6902) or as text |
 | JSON to CSV | Development | Converts a JSON array of objects, a single object or an array of arrays to RFC 4180 CSV as you type, with nested objects flattened to dotted column names or kept as JSON text, a comma, semicolon or tab delimiter, CRLF or LF line endings, every digit of large numbers kept, a preview table and a warning (and optional escape) for values spreadsheets would read as formulas; also reads CSV back into a JSON array of objects |
 | BIP39 generator | Crypto | Generates BIP39 recovery phrases of 12 to 24 words from a secure random source, on the device, converts entropy in hex to a phrase and back, checks a typed phrase (unknown words with the closest list entry, word count and checksum) and derives the 512-bit seed with an optional passphrase, using the bundled English word list |
 | RSA key pair generator | Crypto | Generates a 2048-, 3072- or 4096-bit RSA key pair on the device from its secure random source (e = 65537, Miller-Rabin primes), as a PKCS #8 private key and SubjectPublicKeyInfo public key in PEM, an OpenSSH public key line with an editable comment, and its SHA-256 fingerprint as `ssh-keygen -l` prints it; the key is never stored |
@@ -88,13 +89,14 @@ src/
   csv/          Shared RFC 4180 CSV writer and reader
   date/         Shared calendar arithmetic and time zones
   decimal/      Shared exact decimal numbers
+  diff/         Shared Myers diff of two sequences, used by the text diff and JSON diff
   encoding/     Shared byte encodings: Base64, Base32, UTF-8, percent-encoding
   favorites/    Favorite tools, saved on the device
   json/         Shared JSON parser and printer that keep numbers as written
   network/      Shared IPv4 and IPv6 address parsing and formatting, CIDR block arithmetic and MAC addresses
   qr/           Shared QR code encoder and PNG writer
   text/         Shared word splitting, used by the case converter and slugify
-  theme/        Light and dark color roles
+  theme/        Light and dark color roles, and the colors of added and removed lines
   tools/        One folder per tool, plus the registry
 ```
 
