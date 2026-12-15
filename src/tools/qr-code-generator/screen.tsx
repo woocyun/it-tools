@@ -3,6 +3,7 @@ import { useDeferredValue, useMemo, useState } from 'react';
 import { Image, PixelRatio, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section } from '@/components/section';
@@ -46,11 +47,7 @@ export function QrCodeGeneratorScreen() {
           placeholder="Type or paste text or a URL"
           placeholderTextColor={colors.textSecondary}
           multiline
-          autoCapitalize="none"
-          autoCorrect={false}
-          spellCheck={false}
-          // The default keyboard, to keep emoji and other scripts. It curls typed quotes.
-          keyboardType="default"
+          {...literalTextInput}
           style={[styles.input, { color: colors.text }]}
         />
       </Section>
