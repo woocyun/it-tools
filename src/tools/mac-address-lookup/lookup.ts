@@ -115,18 +115,18 @@ export function addressBits(hex: string): AddressBits {
 
 /** Well-known addresses and ranges, by their first hex digits (lowercase), with what they are. */
 const SPECIAL: readonly { prefix: string; exact?: boolean; test?: (hex: string) => boolean; description: string }[] = [
-  { prefix: 'ffffffffffff', exact: true, description: 'The broadcast address: every interface on the network' },
+  { prefix: 'ffffffffffff', exact: true, description: 'The broadcast address: every interface on the network.' },
   {
     prefix: '01005e',
     test: (hex) => hex.length > 6 && parseInt(hex[6], 16) < 8,
-    description: 'An IPv4 multicast address (01-00-5E-00-00-00 to 01-00-5E-7F-FF-FF, RFC 1112)',
+    description: 'An IPv4 multicast address (01-00-5E-00-00-00 to 01-00-5E-7F-FF-FF, RFC 1112).',
   },
-  { prefix: '3333', description: 'An IPv6 multicast address (33-33-xx-xx-xx-xx, RFC 2464)' },
+  { prefix: '3333', description: 'An IPv6 multicast address (33-33-xx-xx-xx-xx, RFC 2464).' },
   {
     prefix: '0180c200000',
-    description: 'Reserved for IEEE 802.1 bridge protocols such as spanning tree and LLDP (01-80-C2-00-00-00 to 0F)',
+    description: 'Reserved for IEEE 802.1 bridge protocols such as spanning tree and LLDP (01-80-C2-00-00-00 to 0F).',
   },
-  { prefix: '00005e0053', description: 'Set aside for documentation (00-00-5E-00-53-00 to FF, RFC 7042)' },
+  { prefix: '00005e0053', description: 'Set aside for documentation (00-00-5E-00-53-00 to FF, RFC 7042).' },
 ];
 
 function specialMeaning(hex: string): string | undefined {

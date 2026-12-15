@@ -80,7 +80,7 @@ function parseCsv(text) {
 
 /** Collapses runs of white space, including no-break and en spaces, and trims. */
 function cleanName(name) {
-  return name.replace(/[\s​]+/gu, ' ').trim();
+  return name.replace(/[\s\u200B]+/gu, ' ').trim();
 }
 
 /** Writes text as the inside of a single-quoted literal, with everything outside printable ASCII escaped. */

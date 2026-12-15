@@ -34,7 +34,7 @@ function Message({ children }: { children: string }) {
 }
 
 function registryText(assignment: Assignment) {
-  return `${assignment.registry} (${REGISTRY_BITS[assignment.registry]}-bit, ${assignment.size.toLocaleString('en-US')} addresses)`;
+  return `${assignment.registry} (${REGISTRY_BITS[assignment.registry]}-bit)`;
 }
 
 function VendorSection({ vendor, group, row }: { vendor: Vendor; group: boolean; row: CopyRow }) {
@@ -74,14 +74,18 @@ function VendorSection({ vendor, group, row }: { vendor: Vendor; group: boolean;
     case 'found': {
       const [match, ...within] = vendor.assignments;
       const notes = [
+        `A block of ${match.size.toLocaleString('en-US')} addresses.`,
         group ? 'A group address: looked up with its I/G bit cleared, in the block of the organization that set it up.' : null,
         match.organizations.length > 1 ? 'The registry lists this assignment for more than one organization.' : null,
+        match.organizations.includes('Private')
+          ? 'The organization pays the IEEE to keep its name off the public listing.'
+          : null,
         within.length > 0
           ? `Part of ${within[0].assignment}, a block the IEEE divides into smaller assignments.`
           : null,
       ].filter((note) => note !== null);
       return (
-        <Section title="Vendor" footer={notes.length > 0 ? notes.join(' ') : undefined}>
+        <Section title="Vendor" footer={notes.join(' ')}>
           {match.organizations.map((organization, index) =>
             row(`org${index}`, 'Organization', organization, 'stacked'),
           )}
@@ -100,7 +104,7 @@ function Result({ result, row }: { result: Extract<MacLookup, { kind: 'ok' }>; r
     <>
       <VendorSection vendor={result.vendor} group={bits.group} row={row} />
 
-      <Section title={result.complete ? 'Address' : 'Prefix'} footer={result.special}>
+      <Section title="Address" footer={result.special}>
         {addressForms(result.hex, result.complete).map((form) => row(`form${form.label}`, form.label, form.value))}
       </Section>
 
