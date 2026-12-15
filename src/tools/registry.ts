@@ -1,5 +1,6 @@
 import { base64Text } from './base64-text';
 import { basicAuthGenerator } from './basic-auth-generator';
+import { bcrypt } from './bcrypt';
 import { caseConverter } from './case-converter';
 import { categories } from './categories';
 import { chmodCalculator } from './chmod-calculator';
@@ -44,6 +45,7 @@ import { wifiQrCodeGenerator } from './wifi-qr-code-generator';
 const registered: readonly Tool[] = [
   base64Text,
   basicAuthGenerator,
+  bcrypt,
   caseConverter,
   chmodCalculator,
   colorConverter,
