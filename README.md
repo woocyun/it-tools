@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Text to NATO alphabet | Converter | Spells text with the ICAO/NATO spelling alphabet as you type (`Hi 2` becomes `Hotel India (space) Two`), one character per line or separated by spaces or dashes, optionally marking uppercase and lowercase letters and using Niner and Tree, Fower, Fife for digits; spaces and punctuation are named, accented letters spelled by their base letter with the letter as typed, and anything else shown in brackets; also reads NATO words back to text, accepting Alpha, Juliet and Xray |
 | YAML to TOML | Converter | Converts a YAML document whose top is a mapping to TOML 1.0 as you type, read as YAML 1.2 or 1.1, with aliases and merge keys expanded, mappings as `[tables]` (or short ones as inline tables), lists of mappings as `[[arrays of tables]]`, strings with line breaks as multi-line strings, key order and every digit of 64-bit integers kept, integers and floats kept apart, `.inf` and `.nan` as `inf` and `nan`, and timestamps as TOML dates and date-times with their offset as written; keys that are null are left out with a note and null in a list is refused, integers beyond 64 bits become strings with a note, keys that are not text become strings, several documents are refused, and YAML errors and warnings show their line and column |
 | TOML to JSON | Converter | Converts a TOML 1.0 document to JSON as you type, with 2 spaces, 4 spaces, a tab or minified, tables as objects and arrays of tables as arrays of objects, keys in the order of the text (keys that look like numbers included), every digit of 64-bit integers kept and `1.0` kept a float; dates and times become strings as written and `inf`, `-inf` and `nan` the strings `"inf"`, `"-inf"` and `"nan"`, each with a note, and parse errors show their line and column |
 | JSON to TOML | Converter | Converts a JSON object to TOML 1.0 as you type, with nested objects as `[tables]` (or short ones as inline tables), arrays of objects as `[[arrays of tables]]`, keys quoted only when needed, strings with line breaks as multi-line strings, key order and every digit of 64-bit integers kept and `1.0` kept a float; members that are null are left out with a note (TOML has no null) and null in an array is refused, integers beyond 64 bits become strings with a note, and strings that look like dates stay strings |
@@ -107,7 +108,7 @@ src/
   json/         Shared JSON parser and printer that keep numbers as written
   network/      Shared IPv4 and IPv6 address parsing and formatting, CIDR block arithmetic and MAC addresses
   qr/           Shared QR code encoder and PNG writer
-  text/         Shared word splitting, used by the case converter and slugify
+  text/         Shared text pieces: word splitting, visible characters (grapheme clusters) and what each one is
   theme/        Light and dark color roles, and the colors of added and removed lines
   toml/         Shared TOML 1.0 printer and mapping to and from JSON, reading TOML with the smol-toml package
   tools/        One folder per tool, plus the registry
