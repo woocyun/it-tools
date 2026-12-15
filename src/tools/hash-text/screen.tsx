@@ -10,21 +10,15 @@ import { useCopy } from '@/components/use-copy';
 import { ValueRow } from '@/components/value-row';
 import { monoFont, useTheme } from '@/theme';
 
-import { formatDigest, digestText, type DigestEncoding, type DigestHex, type HashAlgorithm, type HashResult } from './hash';
-
-const ENCODINGS = [
-  { value: 'hex', label: 'hex' },
-  { value: 'hex-upper', label: 'HEX' },
-  { value: 'base64', label: 'Base64' },
-] as const;
-
-const EXPO_ALGORITHMS: Record<HashAlgorithm, Crypto.CryptoDigestAlgorithm> = {
-  MD5: Crypto.CryptoDigestAlgorithm.MD5,
-  'SHA-1': Crypto.CryptoDigestAlgorithm.SHA1,
-  'SHA-256': Crypto.CryptoDigestAlgorithm.SHA256,
-  'SHA-384': Crypto.CryptoDigestAlgorithm.SHA384,
-  'SHA-512': Crypto.CryptoDigestAlgorithm.SHA512,
-};
+import { EXPO_ALGORITHMS } from './expo-algorithms';
+import {
+  DIGEST_ENCODINGS,
+  formatDigest,
+  digestText,
+  type DigestEncoding,
+  type DigestHex,
+  type HashResult,
+} from './hash';
 
 const digestHex: DigestHex = (algorithm, text) =>
   Crypto.digestStringAsync(EXPO_ALGORITHMS[algorithm], text, {
@@ -71,7 +65,7 @@ export function HashTextScreen() {
 
       <Section title="Options">
         <OptionRow label="Encoding">
-          <SegmentedControl label="Encoding" options={ENCODINGS} value={encoding} onChange={setEncoding} />
+          <SegmentedControl label="Encoding" options={DIGEST_ENCODINGS} value={encoding} onChange={setEncoding} />
         </OptionRow>
       </Section>
 

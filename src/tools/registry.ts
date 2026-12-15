@@ -1,6 +1,7 @@
 import { base64Text } from './base64-text';
 import { categories } from './categories';
 import { hashText } from './hash-text';
+import { hmacGenerator } from './hmac-generator';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { tokenGenerator } from './token-generator';
 import type { Category, CategoryId, Tool } from './types';
@@ -11,6 +12,7 @@ import { uuidGenerator } from './uuid-generator';
 const registered: readonly Tool[] = [
   base64Text,
   hashText,
+  hmacGenerator,
   ipv4SubnetCalculator,
   tokenGenerator,
   ulidGenerator,
