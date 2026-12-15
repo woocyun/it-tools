@@ -159,7 +159,7 @@ describe('parsePhone problems', () => {
   it('reads short input as unfinished', () => {
     expect(parsePhone('0', 'GB')).toEqual({
       state: 'incomplete',
-      progress: 'Keep typing: too short for United Kingdom so far.',
+      progress: 'Keep typing: too short so far.',
       error: 'Too short for a number in United Kingdom.',
     });
     expect(parsePhone('07', 'GB').state).toBe('incomplete');

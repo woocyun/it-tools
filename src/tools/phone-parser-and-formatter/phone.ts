@@ -247,7 +247,7 @@ export function parsePhone(input: string, defaultCountry: CountryCode): PhoneRes
     case 'TOO_SHORT':
       return {
         state: 'incomplete',
-        progress: `Keep typing: too short for ${where} so far.`,
+        progress: 'Keep typing: too short so far.',
         error: `Too short for a number in ${where}.`,
       };
     case 'TOO_LONG':

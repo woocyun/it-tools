@@ -55,7 +55,8 @@ export function PhoneParserAndFormatterScreen() {
   const [country, setCountry] = useState<CountryCode>(deviceRegion);
   const { copiedKey, copy } = useCopy();
   const result = parsePhone(input, country);
-  const details = result.state === 'parsed' ? result.details : null;
+  // While typing, a number that is not valid yet is usually unfinished: its partial formats would only flicker.
+  const details = result.state === 'parsed' && (result.details.valid || !editing) ? result.details : null;
 
   const formats = details
     ? [
