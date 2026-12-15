@@ -9,6 +9,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 | Tool | Category | What it does |
 | --- | --- | --- |
 | JWT parser | Web | Decodes the header and claims of a JSON Web Token, shows its times as dates and whether it has expired, and does not verify the signature |
+| IBAN validator | Data | Checks the country, length, structure and check digits of an IBAN, and shows its bank, branch and account parts |
 | Temperature converter | Measurement | Converts a temperature between Celsius, Fahrenheit, Kelvin, Rankine and four historical scales |
 | QR code generator | Images and videos | Makes a QR code for text or a URL, with a choice of error correction level, and copies it as an image |
 | JSON formatter | Development | Pretty-prints or minifies JSON, with sorted keys if wanted, and shows where invalid JSON goes wrong |

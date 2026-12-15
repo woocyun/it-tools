@@ -11,6 +11,7 @@ export const categories: readonly Category[] = [
   { id: 'measurement', name: 'Measurement', icon: 'ruler' },
   { id: 'development', name: 'Development', icon: 'chevron.left.forwardslash.chevron.right' },
   { id: 'images', name: 'Images and videos', icon: 'photo.on.rectangle' },
+  { id: 'data', name: 'Data', icon: 'list.bullet.rectangle' },
 ];
 
 export function getCategory(id: string): Category | undefined {

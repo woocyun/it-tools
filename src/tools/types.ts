@@ -10,7 +10,8 @@ export type CategoryId =
   | 'math'
   | 'measurement'
   | 'development'
-  | 'images';
+  | 'images'
+  | 'data';
 
 export type Category = {
   id: CategoryId;
