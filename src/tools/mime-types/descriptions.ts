@@ -5,7 +5,7 @@ export const DESCRIPTIONS: Readonly<Record<string, string>> = {
   'application/epub+zip': 'EPUB e-book',
   'application/gzip': 'Gzip-compressed data',
   'application/java-archive': 'Java archive (JAR)',
-  'application/javascript': 'JavaScript (obsolete name; use text/javascript)',
+  'application/javascript': 'JavaScript (obsolete name)',
   'application/json': 'JSON data',
   'application/ld+json': 'JSON-LD linked data',
   'application/manifest+json': 'Web app manifest',
