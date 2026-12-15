@@ -9,6 +9,8 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 | Tool | Category | What it does |
 | --- | --- | --- |
 | IBAN validator | Data | Checks the country, length, structure and check digits of an IBAN, and shows its bank, branch and account parts |
+| Temperature converter | Measurement | Converts a temperature between Celsius, Fahrenheit, Kelvin, Rankine and four historical scales |
+| QR code generator | Images and videos | Makes a QR code for text or a URL, with a choice of error correction level, and copies it as an image |
 | JSON formatter | Development | Pretty-prints or minifies JSON, with sorted keys if wanted, and shows where invalid JSON goes wrong |
 | Percentage calculator | Math | Works out a percentage of a number, one number as a percentage of another, and the percentage change between two numbers |
 | Text statistics | Text | Counts the characters, words, sentences, lines, paragraphs and UTF-8 bytes of text |
@@ -55,6 +57,7 @@ Pull requests run the typecheck, lint and tests in GitHub Actions.
 src/
   app/          Screens and navigation (Expo Router, file-based)
   components/   Shared UI: sections, rows, controls
+  decimal/      Shared exact decimal numbers
   encoding/     Shared byte encodings: Base64, UTF-8
   favorites/    Favorite tools, saved on the device
   theme/        Light and dark color roles
