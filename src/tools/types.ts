@@ -1,7 +1,7 @@
 import type { SFSymbol } from 'expo-symbols';
 import type { ComponentType } from 'react';
 
-export type CategoryId = 'crypto' | 'converter' | 'web' | 'network' | 'text' | 'math';
+export type CategoryId = 'crypto' | 'converter' | 'web' | 'network' | 'text' | 'math' | 'development';
 
 export type Category = {
   id: CategoryId;
