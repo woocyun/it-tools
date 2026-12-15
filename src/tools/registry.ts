@@ -44,6 +44,7 @@ import { textDiff } from './text-diff';
 import { textEncryption } from './text-encryption';
 import { textStatistics } from './text-statistics';
 import { tokenGenerator } from './token-generator';
+import { tomlToJson } from './toml-to-json';
 import type { Category, CategoryId, Tool } from './types';
 import { ulidGenerator } from './ulid-generator';
 import { urlEncoder } from './url-encoder';
@@ -102,6 +103,7 @@ const registered: readonly Tool[] = [
   textEncryption,
   textStatistics,
   tokenGenerator,
+  tomlToJson,
   ulidGenerator,
   urlEncoder,
   urlParser,
