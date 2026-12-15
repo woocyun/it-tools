@@ -19,6 +19,7 @@ import { ipv4RangeExpander } from './ipv4-range-expander';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { ipv6UlaGenerator } from './ipv6-ula-generator';
 import { jsonFormatter } from './json-formatter';
+import { jsonToCsv } from './json-to-csv';
 import { jwtParser } from './jwt-parser';
 import { macAddressGenerator } from './mac-address-generator';
 import { macAddressLookup } from './mac-address-lookup';
@@ -65,6 +66,7 @@ const registered: readonly Tool[] = [
   ipv4SubnetCalculator,
   ipv6UlaGenerator,
   jsonFormatter,
+  jsonToCsv,
   jwtParser,
   macAddressGenerator,
   macAddressLookup,
