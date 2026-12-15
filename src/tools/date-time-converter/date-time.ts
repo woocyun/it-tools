@@ -17,7 +17,8 @@ import {
   pad,
   WEEKDAY_NAMES,
 } from '@/date/calendar';
-import { formatOffset, fromZoned, type TimeZone, toZoned } from '@/date/zone';
+import { formatClock } from '@/date/format';
+import { fromZoned, type TimeZone, toZoned } from '@/date/zone';
 
 export type FormatId =
   | 'iso'
@@ -629,30 +630,6 @@ export function parseDateTime(input: string, format: InputFormatId, zone: TimeZo
 
 // Output
 
-function isoDate({ year, month, day }: DateTimeFields): string {
-  return `${pad(year, 4)}-${pad(month)}-${pad(day)}`;
-}
-
-function clock({ hour, minute, second }: DateTimeFields): string {
-  return `${pad(hour)}:${pad(minute)}:${pad(second)}`;
-}
-
-function isoTime(fields: DateTimeFields): string {
-  return `${clock(fields)}${fields.millisecond ? `.${pad(fields.millisecond, 3)}` : ''}`;
-}
-
-/** `2024-03-10T14:05:09Z`, with milliseconds when there are any. */
-export function formatIsoUtc(ms: number): string {
-  const fields = fieldsFromMs(ms);
-  return `${isoDate(fields)}T${isoTime(fields)}Z`;
-}
-
-/** `2024-03-10T15:05:09+01:00`: the local date and time, with the zone's offset at that moment. */
-export function formatIsoLocal(ms: number, zone: TimeZone): string {
-  const fields = toZoned(ms, zone);
-  return `${isoDate(fields)}T${isoTime(fields)}${formatOffset(fields.offset)}`;
-}
-
 /** Unix time in seconds, with a fraction when the milliseconds are not zero. */
 export function formatUnixSeconds(ms: number): string {
   const sign = ms < 0 ? '-' : '';
@@ -670,15 +647,7 @@ export function formatHttp(ms: number): string {
   const fields = fieldsFromMs(ms);
   const weekday = WEEKDAY_NAMES[isoWeekday(fields.year, fields.month, fields.day) - 1].slice(0, 3);
   const month = MONTH_NAMES[fields.month - 1].slice(0, 3);
-  return `${weekday}, ${pad(fields.day)} ${month} ${pad(fields.year, 4)} ${clock(fields)} GMT`;
-}
-
-/** `Sunday 10 March 2024, 15:05:09` in the zone, followed by `UTC` when the zone is UTC. */
-export function formatReadable(ms: number, zone: TimeZone | 'utc'): string {
-  const fields = zone === 'utc' ? fieldsFromMs(ms) : toZoned(ms, zone);
-  const weekday = WEEKDAY_NAMES[isoWeekday(fields.year, fields.month, fields.day) - 1];
-  const date = `${weekday} ${fields.day} ${MONTH_NAMES[fields.month - 1]} ${pad(fields.year, 4)}`;
-  return `${date}, ${clock(fields)}${zone === 'utc' ? ' UTC' : ''}`;
+  return `${weekday}, ${pad(fields.day)} ${month} ${pad(fields.year, 4)} ${formatClock(fields)} GMT`;
 }
 
 /**
@@ -695,32 +664,6 @@ export function formatExcel(ms: number): string | null {
   const rounded = (serialMs * scale * 2n + dayMs) / (dayMs * 2n);
   const fraction = String(rounded % scale).padStart(8, '0').replace(/0+$/, '');
   return `${rounded / scale}${fraction ? `.${fraction}` : ''}`;
-}
-
-const RELATIVE_UNITS = [
-  { name: 'minute', seconds: 60, below: 60 },
-  { name: 'hour', seconds: 3600, below: 24 },
-  { name: 'day', seconds: 86400, below: 30 },
-  { name: 'month', seconds: 86400 * 30.436875, below: 12 },
-  { name: 'year', seconds: 86400 * 365.2425, below: Infinity },
-] as const;
-
-/** How far an instant is from now, in its largest whole unit: `in 3 days`, `5 minutes ago`, `now`. */
-export function formatRelative(ms: number, now: number): string {
-  const seconds = (ms - now) / MS_PER_SECOND;
-  let amount = Math.round(Math.abs(seconds));
-  if (amount === 0) return 'now';
-  let unit = 'second';
-  if (amount >= 60) {
-    for (const candidate of RELATIVE_UNITS) {
-      unit = candidate.name;
-      amount = Math.round(Math.abs(seconds) / candidate.seconds);
-      if (amount < candidate.below) break;
-    }
-  }
-  const grouped = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  const span = `${grouped} ${unit}${amount === 1 ? '' : 's'}`;
-  return seconds > 0 ? `in ${span}` : `${span} ago`;
 }
 
 export type CalendarFacts = {

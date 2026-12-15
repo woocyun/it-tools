@@ -15,10 +15,6 @@ import {
   calendarFacts,
   formatExcel,
   formatHttp,
-  formatIsoLocal,
-  formatIsoUtc,
-  formatReadable,
-  formatRelative,
   formats,
   formatUnixMilliseconds,
   formatUnixSeconds,
@@ -28,6 +24,7 @@ import {
   parseDateTime,
 } from './date-time';
 import { deviceTimeZone } from '@/date/device-zone';
+import { formatIsoLocal, formatIsoUtc, formatReadable, formatRelative } from '@/date/format';
 import { formatOffset, type TimeZone } from '@/date/zone';
 
 const FORMAT_OPTIONS: readonly { value: InputFormatId; label: string }[] = [
