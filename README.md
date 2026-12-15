@@ -9,6 +9,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 | Tool | Category | What it does |
 | --- | --- | --- |
 | Markdown to HTML | Converter | Converts CommonMark to HTML as you type, with GitHub's tables, strikethrough, task lists and autolinks as options, raw HTML escaped unless allowed, an optional full HTML document to copy, and a preview that runs no scripts and loads nothing from the internet |
+| XML formatter | Development | Checks XML for well-formedness as you type, with the line and column of each error and warnings for undeclared namespace prefixes, and pretty-prints it with 2 spaces, 4 spaces or a tab or minifies it, keeping the declaration, DOCTYPE, comments, CDATA sections and processing instructions as written, never changing text in mixed content or under `xml:space="preserve"`, optionally collapsing empty elements, never fetching external entities and stopping entity expansion before it can grow out of hand |
 | PDF signature checker | Crypto | Picks a PDF from Files and checks each digital signature in it on the device: whether the signed bytes still match (SHA-1 to SHA-512), whether the signature value is valid for the signer's certificate (RSA PKCS #1 v1.5 and PSS, ECDSA P-256, P-384 and P-521), and whether changes were added after signing; shows the signer, claimed time, reason, location and the certificates included. It does not check trust or revocation. Files up to 20 MB |
 | JSON diff | Web | Compares two JSON documents as data, at any depth and whatever their key order or number format, matching array items by position or by content, and copies the differences as a JSON Patch (RFC 6902) or as text |
 | JSON to CSV | Development | Converts a JSON array of objects, a single object or an array of arrays to RFC 4180 CSV as you type, with nested objects flattened to dotted column names or kept as JSON text, a comma, semicolon or tab delimiter, CRLF or LF line endings, every digit of large numbers kept, a preview table and a warning (and optional escape) for values spreadsheets would read as formulas; also reads CSV back into a JSON array of objects |
@@ -100,6 +101,7 @@ src/
   text/         Shared word splitting, used by the case converter and slugify
   theme/        Light and dark color roles, and the colors of added and removed lines
   tools/        One folder per tool, plus the registry
+  xml/          Shared XML parser that checks well-formedness and keeps text as written, and its printer
 ```
 
 Light and dark appearance follow the system setting. Colors are defined once, as named roles, in `src/theme/colors.ts`.
