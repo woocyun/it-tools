@@ -9,6 +9,9 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 | Tool | Category | What it does |
 | --- | --- | --- |
 | Color converter | Converter | Converts a color between hex, RGB, HSL, HWB, OKLCH, OKLab, CMYK and CSS color names, detecting the notation typed, with a swatch, sliders and its WCAG contrast on white and black |
+| URL parser | Web | Splits a URL into its scheme, credentials, host, port, path, query parameters and fragment, as browsers read it |
+| Text diff | Text | Compares two texts line by line, highlights the words or characters that changed in a unified or side-by-side view, and copies the result as a unified diff |
+| Case converter | Converter | Writes text in camelCase, PascalCase, snake_case, kebab-case, Title Case and other letter cases at once, splitting words at spaces, punctuation and changes of case |
 | Regex tester | Development | Shows what a JavaScript regular expression matches in a text, with each match's position and capture groups, and the text with the matches replaced |
 | Date-time converter | Converter | Converts a date and time between ISO 8601, Unix time, RFC 2822 / HTTP dates, readable local and UTC dates and Excel serial dates, detecting the format typed, and shows how long ago it was, its weekday, ISO week and day of the year |
 | JWT parser | Web | Decodes the header and claims of a JSON Web Token, shows its times as dates and whether it has expired, and does not verify the signature |
@@ -62,7 +65,7 @@ src/
   app/          Screens and navigation (Expo Router, file-based)
   components/   Shared UI: sections, rows, controls
   decimal/      Shared exact decimal numbers
-  encoding/     Shared byte encodings: Base64, UTF-8
+  encoding/     Shared byte encodings: Base64, UTF-8, percent-encoding
   favorites/    Favorite tools, saved on the device
   json/         Shared JSON parser and printer that keep numbers as written
   theme/        Light and dark color roles

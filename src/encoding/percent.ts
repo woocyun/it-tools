@@ -1,4 +1,4 @@
-import { utf8Decode, utf8Encode } from '@/encoding/utf8';
+import { utf8Decode, utf8DecodeLenient, utf8Encode } from './utf8';
 
 /**
  * How much of the text is escaped.
@@ -115,4 +115,28 @@ export function percentDecode(input: string, plusAsSpace = false): DecodeResult 
     }
   }
   return { ok: true, value: output };
+}
+
+/**
+ * Decodes percent escapes as browsers do when they read a URL, and never
+ * fails: a `%` that does not start an escape is kept as it is, and bytes that
+ * are not UTF-8 become U+FFFD. With `plusAsSpace` a `+` becomes a space, as
+ * in a query string written by an HTML form.
+ */
+export function percentDecodeLenient(input: string, plusAsSpace = false): string {
+  const text = plusAsSpace ? input.replace(/\+/g, ' ') : input;
+  if (!text.includes('%')) return text;
+  const bytes: number[] = [];
+  for (const byte of utf8Encode(text)) bytes.push(byte);
+  const decoded: number[] = [];
+  for (let index = 0; index < bytes.length; index++) {
+    const pair = String.fromCharCode(bytes[index + 1] ?? 0, bytes[index + 2] ?? 0);
+    if (bytes[index] === 0x25 && HEX_PAIR.test(pair)) {
+      decoded.push(parseInt(pair, 16));
+      index += 2;
+    } else {
+      decoded.push(bytes[index]);
+    }
+  }
+  return utf8DecodeLenient(Uint8Array.from(decoded));
 }

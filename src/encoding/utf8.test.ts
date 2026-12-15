@@ -1,6 +1,6 @@
 /// <reference types="node" />
 
-import { bytesToHex, utf8Decode, utf8Encode } from './utf8';
+import { bytesToHex, utf8Decode, utf8DecodeLenient, utf8Encode } from './utf8';
 
 const SAMPLES = ['', 'hello', 'é', 'naïve café', '€100', '日本語', '😀 grin', 'a\nb\tc', '\u0000', '\u{10ffff}'];
 
@@ -47,6 +47,38 @@ describe('utf8Decode', () => {
     ['a value past U+10FFFF', [0xf4, 0x90, 0x80, 0x80]],
   ])('rejects %s', (_, bytes) => {
     expect(utf8Decode(Uint8Array.from(bytes))).toBeNull();
+  });
+});
+
+describe('utf8DecodeLenient', () => {
+  it('decodes valid input like utf8Decode', () => {
+    for (const text of SAMPLES) {
+      expect(utf8DecodeLenient(utf8Encode(text))).toBe(text);
+    }
+  });
+
+  it.each([
+    ['a lone continuation byte', [0x41, 0x80, 0x42], 'A\ufffdB'],
+    ['a truncated sequence at the end', [0xe2, 0x82], '\ufffd'],
+    ['a sequence cut by an ASCII byte', [0xc3, 0x41], '\ufffdA'],
+    ['an overlong form, byte by byte', [0xc0, 0xaf], '\ufffd\ufffd'],
+    ['an encoded surrogate, byte by byte', [0xed, 0xa0, 0x80], '\ufffd\ufffd\ufffd'],
+    ['a value past U+10FFFF', [0xf4, 0x90, 0x80, 0x80], '\ufffd\ufffd\ufffd\ufffd'],
+  ])('replaces %s with U+FFFD', (_, bytes, text) => {
+    expect(utf8DecodeLenient(Uint8Array.from(bytes))).toBe(text);
+  });
+
+  it('agrees with TextDecoder on every pair and many triples of bytes', () => {
+    const decoder = new TextDecoder();
+    const interesting = [0x00, 0x41, 0x7f, 0x80, 0x8f, 0x90, 0x9f, 0xa0, 0xbf, 0xc0, 0xc1, 0xc2, 0xdf, 0xe0, 0xe1, 0xed, 0xee, 0xef, 0xf0, 0xf1, 0xf4, 0xf5, 0xff];
+    for (const a of interesting) {
+      for (const b of interesting) {
+        for (const c of [undefined, ...interesting]) {
+          const bytes = Uint8Array.from(c === undefined ? [a, b] : [a, b, c]);
+          expect(utf8DecodeLenient(bytes)).toBe(decoder.decode(bytes));
+        }
+      }
+    }
   });
 });
 

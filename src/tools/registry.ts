@@ -1,4 +1,5 @@
 import { base64Text } from './base64-text';
+import { caseConverter } from './case-converter';
 import { categories } from './categories';
 import { colorConverter } from './color-converter';
 import { dateTimeConverter } from './date-time-converter';
@@ -14,16 +15,19 @@ import { qrCodeGenerator } from './qr-code-generator';
 import { regexTester } from './regex-tester';
 import { romanNumeralConverter } from './roman-numeral-converter';
 import { temperatureConverter } from './temperature-converter';
+import { textDiff } from './text-diff';
 import { textStatistics } from './text-statistics';
 import { tokenGenerator } from './token-generator';
 import type { Category, CategoryId, Tool } from './types';
 import { ulidGenerator } from './ulid-generator';
 import { urlEncoder } from './url-encoder';
+import { urlParser } from './url-parser';
 import { uuidGenerator } from './uuid-generator';
 
 /** Every tool in the app. To add one, create its folder and list it here. */
 const registered: readonly Tool[] = [
   base64Text,
+  caseConverter,
   colorConverter,
   dateTimeConverter,
   hashText,
@@ -38,10 +42,12 @@ const registered: readonly Tool[] = [
   regexTester,
   romanNumeralConverter,
   temperatureConverter,
+  textDiff,
   textStatistics,
   tokenGenerator,
   ulidGenerator,
   urlEncoder,
+  urlParser,
   uuidGenerator,
 ];
 
