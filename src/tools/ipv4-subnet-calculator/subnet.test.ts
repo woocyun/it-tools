@@ -1,4 +1,4 @@
-import { calculateSubnet, formatIpv4, parseIpv4, prefixForMask, type Subnet } from './subnet';
+import { calculateSubnet, type Subnet } from './subnet';
 
 function subnetOf(input: string): Subnet {
   const result = calculateSubnet(input);
@@ -11,42 +11,6 @@ function errorOf(input: string): string {
   if (result.ok) throw new Error(`Expected an error for "${input}"`);
   return result.error;
 }
-
-describe('parseIpv4', () => {
-  it('reads dotted decimal as an unsigned 32-bit number', () => {
-    expect(parseIpv4('0.0.0.0')).toBe(0);
-    expect(parseIpv4('192.0.2.10')).toBe(0xc000020a);
-    expect(parseIpv4('255.255.255.255')).toBe(0xffffffff);
-  });
-
-  it.each(['', '192.0.2', '192.0.2.1.5', '192.0.2.256', '192.0.2.-1', '192.0.2.a', '192.0.02.1', '192.0.2.', '1e1.0.0.1', ' 192.0.2.1'])(
-    'rejects %p',
-    (text) => {
-      expect(parseIpv4(text)).toBeNull();
-    },
-  );
-});
-
-describe('formatIpv4', () => {
-  it('round-trips with parseIpv4, including addresses above 127.255.255.255', () => {
-    for (const text of ['0.0.0.0', '127.0.0.1', '128.0.0.0', '203.0.113.255', '255.255.255.255']) {
-      expect(formatIpv4(parseIpv4(text)!)).toBe(text);
-    }
-  });
-});
-
-describe('prefixForMask', () => {
-  it('maps contiguous masks to their prefix length', () => {
-    expect(prefixForMask(parseIpv4('0.0.0.0')!)).toBe(0);
-    expect(prefixForMask(parseIpv4('255.255.255.192')!)).toBe(26);
-    expect(prefixForMask(parseIpv4('255.255.255.255')!)).toBe(32);
-  });
-
-  it('rejects masks with a gap in the one bits', () => {
-    expect(prefixForMask(parseIpv4('255.0.255.0')!)).toBeNull();
-    expect(prefixForMask(parseIpv4('0.0.0.255')!)).toBeNull();
-  });
-});
 
 describe('calculateSubnet', () => {
   it('describes an ordinary subnet', () => {

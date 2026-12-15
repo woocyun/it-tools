@@ -1,3 +1,14 @@
+import {
+  blockSize,
+  formatCidr,
+  formatIpv4,
+  IPV4_ADDRESSES,
+  maskForPrefix,
+  networkAddress,
+  parseIpv4,
+  prefixForMask,
+} from '@/network/ipv4';
+
 export type Subnet = {
   /** The address as entered, in dotted decimal. */
   address: string;
@@ -18,39 +29,6 @@ export type Subnet = {
 };
 
 export type SubnetResult = { ok: true; subnet: Subnet } | { ok: false; error: string };
-
-const UINT32 = 2 ** 32;
-
-/** Parses dotted decimal into an unsigned 32-bit number, or `null` if it is not an IPv4 address. */
-export function parseIpv4(text: string): number | null {
-  const parts = text.split('.');
-  if (parts.length !== 4) return null;
-  let value = 0;
-  for (const part of parts) {
-    // Leading zeros are rejected: some systems read them as octal.
-    if (!/^(0|[1-9]\d{0,2})$/.test(part)) return null;
-    const octet = Number(part);
-    if (octet > 255) return null;
-    value = value * 256 + octet;
-  }
-  return value;
-}
-
-export function formatIpv4(value: number): string {
-  return [24, 16, 8, 0].map((shift) => Math.floor(value / 2 ** shift) % 256).join('.');
-}
-
-function maskForPrefix(prefix: number): number {
-  return UINT32 - 2 ** (32 - prefix);
-}
-
-/** Prefix length for a dotted-decimal netmask, or `null` if its one bits are not contiguous. */
-export function prefixForMask(mask: number): number | null {
-  for (let prefix = 0; prefix <= 32; prefix++) {
-    if (maskForPrefix(prefix) === mask) return prefix;
-  }
-  return null;
-}
 
 /**
  * Works out the subnet that contains an address.
@@ -96,8 +74,8 @@ export function calculateSubnet(input: string): SubnetResult {
   }
 
   const netmask = maskForPrefix(prefix);
-  const totalAddresses = 2 ** (32 - prefix);
-  const network = address - (address % totalAddresses);
+  const totalAddresses = blockSize(prefix);
+  const network = networkAddress(address, prefix);
   const last = network + totalAddresses - 1;
 
   let firstHost = network + 1;
@@ -120,10 +98,10 @@ export function calculateSubnet(input: string): SubnetResult {
     subnet: {
       address: formatIpv4(address),
       prefix,
-      cidr: `${formatIpv4(network)}/${prefix}`,
+      cidr: formatCidr(network, prefix),
       network: formatIpv4(network),
       netmask: formatIpv4(netmask),
-      wildcard: formatIpv4(UINT32 - 1 - netmask),
+      wildcard: formatIpv4(IPV4_ADDRESSES - 1 - netmask),
       broadcast: broadcast === null ? null : formatIpv4(broadcast),
       firstHost: formatIpv4(firstHost),
       lastHost: formatIpv4(lastHost),

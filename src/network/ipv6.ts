@@ -1,20 +1,7 @@
+import { parseIpv4 } from './ipv4';
+
 /** Number of bytes in an IPv6 address. */
 export const IPV6_BYTES = 16;
-
-/** Reads an IPv4 address in dotted decimal, as it may end an IPv6 address. */
-function parseDottedQuad(text: string): number[] | null {
-  const parts = text.split('.');
-  if (parts.length !== 4) return null;
-  const bytes: number[] = [];
-  for (const part of parts) {
-    // Leading zeros are rejected: some systems read them as octal.
-    if (!/^(0|[1-9][0-9]{0,2})$/.test(part)) return null;
-    const value = Number(part);
-    if (value > 255) return null;
-    bytes.push(value);
-  }
-  return bytes;
-}
 
 /** Reads colon-separated groups of 1 to 4 hex digits, the last of which may be an IPv4 address. */
 function parseGroups(text: string, allowIpv4: boolean): number[] | null {
@@ -24,9 +11,9 @@ function parseGroups(text: string, allowIpv4: boolean): number[] | null {
   for (let index = 0; index < parts.length; index++) {
     const part = parts[index];
     if (allowIpv4 && index === parts.length - 1 && part.includes('.')) {
-      const bytes = parseDottedQuad(part);
-      if (!bytes) return null;
-      groups.push((bytes[0] << 8) | bytes[1], (bytes[2] << 8) | bytes[3]);
+      const value = parseIpv4(part);
+      if (value === null) return null;
+      groups.push(Math.floor(value / 65536), value % 65536);
     } else {
       if (!/^[0-9a-f]{1,4}$/i.test(part)) return null;
       groups.push(parseInt(part, 16));
