@@ -21,6 +21,7 @@ import { jwtParser } from './jwt-parser';
 import { macAddressGenerator } from './mac-address-generator';
 import { macAddressLookup } from './mac-address-lookup';
 import { otpCodeGenerator } from './otp-code-generator';
+import { passwordStrengthAnalyser } from './password-strength-analyser';
 import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
 import { randomPortGenerator } from './random-port-generator';
@@ -62,6 +63,7 @@ const registered: readonly Tool[] = [
   macAddressGenerator,
   macAddressLookup,
   otpCodeGenerator,
+  passwordStrengthAnalyser,
   percentageCalculator,
   qrCodeGenerator,
   randomPortGenerator,
