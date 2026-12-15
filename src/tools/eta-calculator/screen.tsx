@@ -116,7 +116,9 @@ function Results({ work, timing, zone }: { work: Work; timing: Timing; zone: Tim
     result.finishMs === null
       ? null
       : `The finish is in this device's time zone, ${zone.name} (UTC${formatOffset(zone.offsetAt(result.finishMs))} then).`;
-  const footer = [result.message, zoneNote].filter(Boolean).join(' ');
+  // Without a known rate, the rate is the average up to now, so it falls as time passes unless Done is updated.
+  const current = timing.kind === 'rate' ? null : 'Keep Done up to date as the job goes on.';
+  const footer = [result.message, zoneNote, current].filter(Boolean).join(' ');
 
   return (
     <Section title="Estimate" footer={footer || undefined}>
