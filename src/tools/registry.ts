@@ -12,6 +12,7 @@ import { colorConverter } from './color-converter';
 import { crontabGenerator } from './crontab-generator';
 import { dateTimeConverter } from './date-time-converter';
 import { emailNormalizer } from './email-normalizer';
+import { emojiPicker } from './emoji-picker';
 import { etaCalculator } from './eta-calculator';
 import { gitCheatsheet } from './git-cheatsheet';
 import { hashText } from './hash-text';
@@ -91,6 +92,7 @@ const registered: readonly Tool[] = [
   crontabGenerator,
   dateTimeConverter,
   emailNormalizer,
+  emojiPicker,
   etaCalculator,
   gitCheatsheet,
   hashText,
