@@ -31,6 +31,7 @@ import { loremIpsumGenerator } from './lorem-ipsum-generator';
 import { macAddressGenerator } from './mac-address-generator';
 import { macAddressLookup } from './mac-address-lookup';
 import { markdownToHtml } from './markdown-to-html';
+import { mathEvaluator } from './math-evaluator';
 import { otpCodeGenerator } from './otp-code-generator';
 import { passwordStrengthAnalyser } from './password-strength-analyser';
 import { pdfSignatureChecker } from './pdf-signature-checker';
@@ -96,6 +97,7 @@ const registered: readonly Tool[] = [
   macAddressGenerator,
   macAddressLookup,
   markdownToHtml,
+  mathEvaluator,
   otpCodeGenerator,
   passwordStrengthAnalyser,
   pdfSignatureChecker,

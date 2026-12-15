@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Math evaluator | Math | Evaluates a mathematical expression as you type, with its own parser (no `eval`): `+ - * /`, `%` as remainder, `^` or `**` for powers (right-associative and tighter than a leading minus, so `-2^2` is -4), `!` factorial up to 170!, parentheses, numbers such as `1.5e-3` or `1_000`, the constants `pi`, `e` and `tau`, and `sqrt`, `cbrt`, `abs`, `round` (with optional places), `floor`, `ceil`, `min`, `max`, `exp`, `ln`, `log`, `log2`, `sin`, `cos`, `tan`, `asin`, `acos` and `atan` in radians or degrees; decimals stay exact through `+ - * / %` (so `0.1 + 0.2` is 0.3) and other results are shown to 15 significant digits and copied in full; names can be given values (`x = 3`) for the lines after; errors and unfinished input show their column; a short history, kept until you leave, can be tapped to reuse |
 | Lorem ipsum generator | Text | Generates placeholder text from the Latin of Cicero's *De finibus bonorum et malorum* (the source of the classic passage): a chosen number of paragraphs, sentences or words, with sentence and paragraph lengths that vary, occasional commas, and an option to start with "Lorem ipsum dolor sit amet, consectetur adipiscing elit."; output as plain text or as HTML `<p>` paragraphs, with the word and character counts and a copy button |
 | Git cheatsheet | Development | A searchable offline reference of everyday Git commands (checked against Git 2.56): setup and config, starting a repository, staging and committing, branches, merging and rebasing, remotes, history and diffs, undoing things, stashing, tags and how-do-I recipes such as amending or undoing the last commit; each with a one-line explanation, a warning where it rewrites history or discards work, and the older `checkout` and `reset` forms named; placeholders such as `<branch>` are highlighted, and tapping a command copies it |
 | TOML to YAML | Converter | Converts a TOML 1.0 document to YAML 1.2 as you type, with tables as mappings and arrays of tables as lists of mappings, key order and every digit of 64-bit integers kept, whole floats kept as `1.0`, `inf` and `nan` as `.inf` and `.nan`, offset date-times and local dates as `!!timestamp` values with their text as written, and local date-times and local times as strings with a note; 2- or 4-space indent, short lists and mappings on one line, and quoting for YAML 1.1 readers; TOML errors show their line and column |
@@ -110,6 +111,7 @@ src/
   encoding/     Shared byte encodings: Base64, Base32, UTF-8, percent-encoding
   favorites/    Favorite tools, saved on the device
   json/         Shared JSON parser and printer that keep numbers as written
+  math/         Shared expression parser and evaluator, with exact decimal arithmetic where it can
   network/      Shared IPv4 and IPv6 address parsing and formatting, CIDR block arithmetic and MAC addresses
   qr/           Shared QR code encoder and PNG writer
   text/         Shared text pieces: word splitting, visible characters (grapheme clusters) and what each one is
