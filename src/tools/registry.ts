@@ -5,6 +5,7 @@ import { colorConverter } from './color-converter';
 import { dateTimeConverter } from './date-time-converter';
 import { hashText } from './hash-text';
 import { hmacGenerator } from './hmac-generator';
+import { httpStatusCodes } from './http-status-codes';
 import { ibanValidator } from './iban-validator';
 import { integerBaseConverter } from './integer-base-converter';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
@@ -32,6 +33,7 @@ const registered: readonly Tool[] = [
   dateTimeConverter,
   hashText,
   hmacGenerator,
+  httpStatusCodes,
   ibanValidator,
   integerBaseConverter,
   ipv4SubnetCalculator,
