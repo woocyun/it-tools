@@ -1,4 +1,5 @@
 import * as Clipboard from 'expo-clipboard';
+import { Stack } from 'expo-router';
 import { SymbolView, type SFSymbol } from 'expo-symbols';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -257,7 +258,7 @@ function DetailSheet({
             {variant.name}
           </Text>
           <Text style={[styles.heroMeta, { color: colors.textSecondary }]}>
-            {emoji.group} \u00B7 {emoji.subgroup.replaceAll('-', ' ')} \u00B7 Emoji {emoji.version}
+            {[emoji.group, emoji.subgroup.replaceAll('-', ' '), `Emoji ${emoji.version}`].join(' \u00B7 ')}
           </Text>
         </View>
 
@@ -397,6 +398,10 @@ export function EmojiPickerScreen() {
 
   return (
     <KeyboardAvoidingView behavior="padding" style={[styles.root, { backgroundColor: colors.background }]}>
+      {/* The search field and group bar stay put above the list, so the header must not lie over them. */}
+      <Stack.Screen
+        options={{ headerTransparent: false, headerShadowVisible: false, headerStyle: { backgroundColor: colors.background } }}
+      />
       <View style={styles.top}>
         <View style={[styles.searchCard, { backgroundColor: colors.card }]}>
           <TextInput
