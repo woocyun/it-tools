@@ -7,6 +7,6 @@ export const textDiff: Tool = {
   category: 'text',
   summary: 'Compare two texts and see what changed',
   keywords: ['compare', 'comparison', 'difference', 'differences', 'changes', 'patch', 'unified', 'side by side', 'lines', 'words', 'git'],
-  icon: 'arrow.left.arrow.right.square',
+  icon: 'square.split.2x1',
   Screen: TextDiffScreen,
 };
