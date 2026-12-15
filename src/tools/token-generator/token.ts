@@ -1,7 +1,6 @@
-export type CharacterSet = 'uppercase' | 'lowercase' | 'digits' | 'symbols';
+import type { RandomBytes } from '@/crypto/random';
 
-/** Returns `count` cryptographically random bytes. */
-export type RandomBytes = (count: number) => Uint8Array;
+export type CharacterSet = 'uppercase' | 'lowercase' | 'digits' | 'symbols';
 
 /** The sets in the order they are listed and joined into an alphabet. */
 export const CHARACTER_SETS: readonly { id: CharacterSet; name: string; characters: string }[] = [

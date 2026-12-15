@@ -1,4 +1,6 @@
-import { buildAlphabet, CHARACTER_SETS, entropyBits, generateToken, type RandomBytes } from './token';
+import type { RandomBytes } from '@/crypto/random';
+
+import { buildAlphabet, CHARACTER_SETS, entropyBits, generateToken } from './token';
 
 const none = { uppercase: false, lowercase: false, digits: false, symbols: false };
 

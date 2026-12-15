@@ -1,6 +1,6 @@
 import { bytesToHex, utf8Encode } from '@/encoding/utf8';
 
-import { DIGEST_BYTES, type HashAlgorithm } from '../hash-text/hash';
+import { DIGEST_BYTES, type HashAlgorithm } from './hash';
 
 /** Block size of each algorithm, in bytes: the length the key is padded to. */
 export const BLOCK_BYTES: Record<HashAlgorithm, number> = {

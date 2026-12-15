@@ -1,4 +1,3 @@
-import * as Crypto from 'expo-crypto';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -11,6 +10,7 @@ import { Stepper } from '@/components/stepper';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
 import { ValueRow } from '@/components/value-row';
+import { deviceRandomBytes } from '@/crypto/device';
 
 import { buildAlphabet, CHARACTER_SETS, entropyBits, generateToken, type CharacterSetChoice } from './token';
 
@@ -21,7 +21,7 @@ const DEFAULT_CHOICE: CharacterSetChoice = { uppercase: true, lowercase: true, d
 /** A new token, or `null` when no character set is on. */
 function generate(choice: CharacterSetChoice, length: number): string | null {
   const alphabet = buildAlphabet(choice);
-  return alphabet === '' ? null : generateToken(alphabet, length, Crypto.getRandomBytes);
+  return alphabet === '' ? null : generateToken(alphabet, length, deviceRandomBytes);
 }
 
 function describe(alphabetSize: number, length: number): string {

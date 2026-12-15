@@ -4,7 +4,7 @@ import { createHash, createHmac } from 'node:crypto';
 
 import { bytesToHex } from '@/encoding/utf8';
 
-import { DIGEST_BYTES, HASH_ALGORITHMS, type HashAlgorithm } from '../hash-text/hash';
+import { DIGEST_BYTES, HASH_ALGORITHMS, type HashAlgorithm } from './hash';
 import { BLOCK_BYTES, hmacBytes, hmacText, type DigestBytes } from './hmac';
 
 const NODE_NAMES: Record<HashAlgorithm, string> = {
