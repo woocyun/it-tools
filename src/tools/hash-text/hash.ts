@@ -1,3 +1,5 @@
+import { bytesToBase64 } from '@/encoding/base64';
+
 export type HashAlgorithm = 'MD5' | 'SHA-1' | 'SHA-256' | 'SHA-384' | 'SHA-512';
 
 /** Algorithms in the order they are listed, weakest first. */
@@ -19,8 +21,6 @@ export type DigestHex = (algorithm: HashAlgorithm, text: string) => Promise<stri
 
 export type HashResult = { algorithm: HashAlgorithm; value: string };
 
-const BASE64_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
-
 /** Parses a hexadecimal string, in either case, into bytes. */
 export function hexToBytes(hex: string): Uint8Array {
   if (hex.length % 2 !== 0 || !/^[0-9a-f]*$/i.test(hex)) {
@@ -31,20 +31,6 @@ export function hexToBytes(hex: string): Uint8Array {
     bytes[index] = parseInt(hex.slice(index * 2, index * 2 + 2), 16);
   }
   return bytes;
-}
-
-/** Standard Base64 (RFC 4648) with padding and no line breaks. */
-export function bytesToBase64(bytes: Uint8Array): string {
-  let output = '';
-  for (let index = 0; index < bytes.length; index += 3) {
-    const remaining = bytes.length - index;
-    const chunk = (bytes[index] << 16) | ((bytes[index + 1] ?? 0) << 8) | (bytes[index + 2] ?? 0);
-    output += BASE64_ALPHABET[(chunk >> 18) & 63];
-    output += BASE64_ALPHABET[(chunk >> 12) & 63];
-    output += remaining > 1 ? BASE64_ALPHABET[(chunk >> 6) & 63] : '=';
-    output += remaining > 2 ? BASE64_ALPHABET[chunk & 63] : '=';
-  }
-  return output;
 }
 
 /** Writes a hexadecimal digest in the chosen encoding. */

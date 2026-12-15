@@ -1,3 +1,4 @@
+import { base64Text } from './base64-text';
 import { categories } from './categories';
 import { hashText } from './hash-text';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
@@ -5,7 +6,7 @@ import type { Category, CategoryId, Tool } from './types';
 import { uuidGenerator } from './uuid-generator';
 
 /** Every tool in the app. To add one, create its folder and list it here. */
-const registered: readonly Tool[] = [hashText, ipv4SubnetCalculator, uuidGenerator];
+const registered: readonly Tool[] = [base64Text, hashText, ipv4SubnetCalculator, uuidGenerator];
 
 export const tools: readonly Tool[] = [...registered].sort((a, b) => a.name.localeCompare(b.name));
 
