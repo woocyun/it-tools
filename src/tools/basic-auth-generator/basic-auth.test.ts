@@ -100,7 +100,11 @@ describe('decodeHeader', () => {
     expect(decodeHeader('Authorization:')).toMatchObject({ ok: false });
     expect(decodeHeader('Basic')).toEqual({ ok: false, error: 'Add the Base64 credentials after Basic.' });
     expect(decodeHeader('Bearer abc.def.ghi')).toEqual({ ok: false, error: 'This is a Bearer header, not Basic.' });
-    expect(decodeHeader('Basic not*base64')).toEqual({ ok: false, error: 'Not Base64: "*" at position 4.' });
+    expect(decodeHeader('Basic not*base64')).toEqual({ ok: false, error: 'Not Base64: "*" at position 10.' });
+    expect(decodeHeader(' Authorization: Basic ZGVtbzpzZTpjcjpldA==!')).toEqual({
+      ok: false,
+      error: 'Not Base64: "=" before the end at position 41.',
+    });
     expect(decodeHeader('Basic ZGVtbw==')).toEqual({
       ok: false,
       error: 'The decoded text has no colon, so it holds no username and password.',

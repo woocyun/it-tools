@@ -63,8 +63,8 @@ export type DecodedCredentials =
     }
   | { ok: false; error: string };
 
-/** The header name, which may come before the value. */
-const HEADER_NAME = /^(?:proxy-)?authorization\s*:\s*/i;
+/** Leading space and the header name, which may come before the value. */
+const HEADER_NAME = /^\s*(?:(?:proxy-)?authorization\s*:)?\s*/i;
 
 /**
  * Reads the user-id and password from an Authorization header value such as `Basic dXNlcjpwYXNz`.
@@ -72,22 +72,24 @@ const HEADER_NAME = /^(?:proxy-)?authorization\s*:\s*/i;
  * be pasted alone. The decoded text is split at the first colon.
  */
 export function decodeHeader(input: string): DecodedCredentials {
-  const value = input.trim().replace(HEADER_NAME, '');
+  // Where the token starts in `input`, so that error positions count from what was pasted.
+  let start = HEADER_NAME.exec(input)![0].length;
+  const value = input.slice(start).trimEnd();
   if (value === '') return { ok: false, error: 'Paste a header value such as "Basic dXNlcjpwYXNz".' };
 
-  const words = value.split(/\s+/);
-  let token: string;
-  if (words.length === 1) {
-    if (words[0].toLowerCase() === 'basic') return { ok: false, error: 'Add the Base64 credentials after Basic.' };
-    token = words[0];
-  } else {
-    const [scheme, ...rest] = words;
-    if (scheme.toLowerCase() !== 'basic') return { ok: false, error: `This is a ${scheme} header, not Basic.` };
-    token = rest.join('');
+  const scheme = /^(\S+)\s+(?=\S)/.exec(value);
+  if (scheme) {
+    if (scheme[1].toLowerCase() !== 'basic') return { ok: false, error: `This is a ${scheme[1]} header, not Basic.` };
+    start += scheme[0].length;
+  } else if (value.toLowerCase() === 'basic') {
+    return { ok: false, error: 'Add the Base64 credentials after Basic.' };
   }
 
-  const decoded = base64ToBytes(token);
-  if (!decoded.ok) return { ok: false, error: decoded.error };
+  const decoded = base64ToBytes(input.slice(start));
+  if (!decoded.ok) {
+    const error = decoded.error.replace(/at position (\d+)/, (_, position) => `at position ${Number(position) + start}`);
+    return { ok: false, error };
+  }
 
   const utf8 = utf8Decode(decoded.bytes);
   // Before RFC 7617 asked for UTF-8, most clients sent ISO-8859-1, whose bytes are its code points.
