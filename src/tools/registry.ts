@@ -48,6 +48,7 @@ import { urlParser } from './url-parser';
 import { uuidGenerator } from './uuid-generator';
 import { wifiQrCodeGenerator } from './wifi-qr-code-generator';
 import { xmlFormatter } from './xml-formatter';
+import { xmlToJson } from './xml-to-json';
 import { yamlToJson } from './yaml-to-json';
 import { yamlViewer } from './yaml-viewer';
 
@@ -101,6 +102,7 @@ const registered: readonly Tool[] = [
   uuidGenerator,
   wifiQrCodeGenerator,
   xmlFormatter,
+  xmlToJson,
   yamlToJson,
   yamlViewer,
 ];
