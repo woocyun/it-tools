@@ -8,6 +8,7 @@ import { jsonFormatter } from './json-formatter';
 import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
 import { romanNumeralConverter } from './roman-numeral-converter';
+import { temperatureConverter } from './temperature-converter';
 import { textStatistics } from './text-statistics';
 import { tokenGenerator } from './token-generator';
 import type { Category, CategoryId, Tool } from './types';
@@ -26,6 +27,7 @@ const registered: readonly Tool[] = [
   percentageCalculator,
   qrCodeGenerator,
   romanNumeralConverter,
+  temperatureConverter,
   textStatistics,
   tokenGenerator,
   ulidGenerator,
