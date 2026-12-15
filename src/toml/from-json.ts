@@ -133,7 +133,7 @@ function loneSurrogate(what: string): Refusal {
 }
 
 /** Whether the text has half of a surrogate pair on its own, which is not a character. */
-function hasLoneSurrogate(text: string): boolean {
+export function hasLoneSurrogate(text: string): boolean {
   for (let index = 0; index < text.length; index++) {
     const code = text.charCodeAt(index);
     if (code >= 0xd800 && code <= 0xdbff) {
