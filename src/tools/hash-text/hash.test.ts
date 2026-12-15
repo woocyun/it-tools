@@ -3,7 +3,6 @@
 import { createHash } from 'node:crypto';
 
 import {
-  bytesToBase64,
   DIGEST_BYTES,
   formatDigest,
   HASH_ALGORITHMS,
@@ -93,24 +92,6 @@ describe('hexToBytes', () => {
   it('rejects an odd length or a non-hex digit', () => {
     expect(() => hexToBytes('abc')).toThrow();
     expect(() => hexToBytes('zz')).toThrow();
-  });
-});
-
-describe('bytesToBase64', () => {
-  it('matches the RFC 4648 test vectors', () => {
-    const encode = (text: string) => bytesToBase64(new TextEncoder().encode(text));
-    expect(encode('')).toBe('');
-    expect(encode('f')).toBe('Zg==');
-    expect(encode('fo')).toBe('Zm8=');
-    expect(encode('foo')).toBe('Zm9v');
-    expect(encode('foob')).toBe('Zm9vYg==');
-    expect(encode('fooba')).toBe('Zm9vYmE=');
-    expect(encode('foobar')).toBe('Zm9vYmFy');
-  });
-
-  it('agrees with Node for every byte value', () => {
-    const bytes = Uint8Array.from({ length: 256 }, (_, index) => index);
-    expect(bytesToBase64(bytes)).toBe(Buffer.from(bytes).toString('base64'));
   });
 });
 

@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Base64 text | Converter | Encodes text as standard or URL-safe Base64 and decodes it back |
 | Hash text | Crypto | Shows the MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests of text, in hex or Base64 |
 | UUID generator | Crypto | Generates version 4 (random) and version 7 (time-ordered) UUIDs |
 | IPv4 subnet calculator | Network | Shows the network, netmask, host range and size of a CIDR block |
@@ -44,6 +45,7 @@ Pull requests run the typecheck, lint and tests in GitHub Actions.
 src/
   app/          Screens and navigation (Expo Router, file-based)
   components/   Shared UI: sections, rows, controls
+  encoding/     Shared byte encodings: Base64, UTF-8
   favorites/    Favorite tools, saved on the device
   theme/        Light and dark color roles
   tools/        One folder per tool, plus the registry
