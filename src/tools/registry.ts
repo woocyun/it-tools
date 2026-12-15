@@ -46,6 +46,7 @@ import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
 import { textEncryption } from './text-encryption';
 import { textStatistics } from './text-statistics';
+import { textToBinary } from './text-to-binary';
 import { textToNatoAlphabet } from './text-to-nato-alphabet';
 import { tokenGenerator } from './token-generator';
 import { tomlToJson } from './toml-to-json';
@@ -112,6 +113,7 @@ const registered: readonly Tool[] = [
   textDiff,
   textEncryption,
   textStatistics,
+  textToBinary,
   textToNatoAlphabet,
   tokenGenerator,
   tomlToJson,
