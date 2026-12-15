@@ -12,6 +12,7 @@ import { htmlEntities } from './html-entities';
 import { httpStatusCodes } from './http-status-codes';
 import { ibanValidator } from './iban-validator';
 import { integerBaseConverter } from './integer-base-converter';
+import { ipv4AddressConverter } from './ipv4-address-converter';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { jsonFormatter } from './json-formatter';
 import { jwtParser } from './jwt-parser';
@@ -47,6 +48,7 @@ const registered: readonly Tool[] = [
   httpStatusCodes,
   ibanValidator,
   integerBaseConverter,
+  ipv4AddressConverter,
   ipv4SubnetCalculator,
   jsonFormatter,
   jwtParser,
