@@ -93,7 +93,7 @@ export function Ipv4RangeExpanderScreen() {
             footer={
               range.covering.extra === 0
                 ? 'The range is exactly one CIDR block.'
-                : `The smallest single block holding the range adds ${plural(range.covering.extra, 'address')} outside it.`
+                : `The smallest single block also holds ${plural(range.covering.extra, 'address')} outside the range.`
             }>
             <ValueRow
               label="Addresses"
