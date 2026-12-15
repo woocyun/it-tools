@@ -1,5 +1,6 @@
 import { base64Text } from './base64-text';
 import { basicAuthGenerator } from './basic-auth-generator';
+import { bcrypt } from './bcrypt';
 import { caseConverter } from './case-converter';
 import { categories } from './categories';
 import { chmodCalculator } from './chmod-calculator';
@@ -31,6 +32,7 @@ import { rsaKeyPairGenerator } from './rsa-key-pair-generator';
 import { slugify } from './slugify';
 import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
+import { textEncryption } from './text-encryption';
 import { textStatistics } from './text-statistics';
 import { tokenGenerator } from './token-generator';
 import type { Category, CategoryId, Tool } from './types';
@@ -44,6 +46,7 @@ import { wifiQrCodeGenerator } from './wifi-qr-code-generator';
 const registered: readonly Tool[] = [
   base64Text,
   basicAuthGenerator,
+  bcrypt,
   caseConverter,
   chmodCalculator,
   colorConverter,
@@ -74,6 +77,7 @@ const registered: readonly Tool[] = [
   slugify,
   temperatureConverter,
   textDiff,
+  textEncryption,
   textStatistics,
   tokenGenerator,
   ulidGenerator,
