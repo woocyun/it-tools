@@ -5,6 +5,7 @@ import { hmacGenerator } from './hmac-generator';
 import { integerBaseConverter } from './integer-base-converter';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { romanNumeralConverter } from './roman-numeral-converter';
+import { textStatistics } from './text-statistics';
 import { tokenGenerator } from './token-generator';
 import type { Category, CategoryId, Tool } from './types';
 import { ulidGenerator } from './ulid-generator';
@@ -19,6 +20,7 @@ const registered: readonly Tool[] = [
   integerBaseConverter,
   ipv4SubnetCalculator,
   romanNumeralConverter,
+  textStatistics,
   tokenGenerator,
   ulidGenerator,
   urlEncoder,
