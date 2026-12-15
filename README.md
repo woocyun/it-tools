@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Basic auth generator | Web | Builds the Authorization header for HTTP Basic authentication from a username and password, encoded as UTF-8, with a curl example, and reads the username and password back from a header |
 | OTP code generator | Web | Generates and checks TOTP and HOTP one-time passwords from a Base32 secret, as authenticator apps do, with SHA-1, SHA-256 or SHA-512, 6 or 8 digits and a countdown, and reads and writes otpauth:// links, with a QR code to scan |
 | Slugify | Web | Turns text into a URL-safe slug, with accents removed, a choice of separator and case, other scripts kept or dropped, and an optional maximum length that keeps whole words |
 | Wi-Fi QR code generator | Images and videos | Makes a QR code that joins a Wi-Fi network, for WPA, WEP or open networks, hidden or not, and copies it as an image or text |
