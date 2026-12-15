@@ -20,6 +20,7 @@ import { jsonFormatter } from './json-formatter';
 import { jwtParser } from './jwt-parser';
 import { macAddressGenerator } from './mac-address-generator';
 import { otpCodeGenerator } from './otp-code-generator';
+import { passwordStrengthAnalyser } from './password-strength-analyser';
 import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
 import { regexTester } from './regex-tester';
@@ -59,6 +60,7 @@ const registered: readonly Tool[] = [
   jwtParser,
   macAddressGenerator,
   otpCodeGenerator,
+  passwordStrengthAnalyser,
   percentageCalculator,
   qrCodeGenerator,
   regexTester,

@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Password strength analyser | Crypto | Estimates how many guesses a password would take, on the device, from its length, character classes and common patterns: a bundled list of the 3,000 most common passwords (also with look-alike symbols or backwards), repeats, sequences, keyboard rows, years and dates, with the time to crack at three attack speeds and the weaknesses found |
 | MAC address generator | Network | Generates up to 100 random MAC addresses from a secure random source, locally administered unicast by default or keeping a prefix such as an OUI, with a choice of separator, Cisco dots included, and letter case |
 | IPv4 address converter | Network | Converts an IPv4 address between dotted decimal, a decimal number, hexadecimal, dotted hex, binary and its IPv4-mapped IPv6 forms, detecting the form typed, and shows what kind of address it is from the IANA special-purpose registry |
 | IPv6 ULA generator | Network | Generates a random unique local IPv6 /48 prefix (RFC 4193) from a secure random source or the RFC's SHA-1 method, with its first and last /64 subnets, and checks an existing prefix or address, showing its Global ID and subnet ID |
@@ -110,6 +111,8 @@ A tool's `id` is used in routes and in saved favorites, so it should not change 
 ## Credits
 
 The idea and the catalogue of tools are inspired by [IT Tools](https://github.com/CorentinTh/it-tools) by Corentin Thomasset, a web app released under the GPL-3.0 license. This project is an independent implementation and contains none of its code.
+
+The password strength analyser bundles the 3,000 most common passwords from the `xato-net-10-million-passwords-10000.txt` list of [SecLists](https://github.com/danielmiessler/SecLists) by Daniel Miessler, released under the MIT license.
 
 ## License
 
