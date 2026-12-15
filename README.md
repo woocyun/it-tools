@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| URL parser | Web | Splits a URL into its scheme, credentials, host, port, path, query parameters and fragment, as browsers read it |
 | IBAN validator | Data | Checks the country, length, structure and check digits of an IBAN, and shows its bank, branch and account parts |
 | Temperature converter | Measurement | Converts a temperature between Celsius, Fahrenheit, Kelvin, Rankine and four historical scales |
 | QR code generator | Images and videos | Makes a QR code for text or a URL, with a choice of error correction level, and copies it as an image |
@@ -58,7 +59,7 @@ src/
   app/          Screens and navigation (Expo Router, file-based)
   components/   Shared UI: sections, rows, controls
   decimal/      Shared exact decimal numbers
-  encoding/     Shared byte encodings: Base64, UTF-8
+  encoding/     Shared byte encodings: Base64, UTF-8, percent-encoding
   favorites/    Favorite tools, saved on the device
   theme/        Light and dark color roles
   tools/        One folder per tool, plus the registry
