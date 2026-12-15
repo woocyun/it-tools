@@ -40,6 +40,7 @@ import { randomPortGenerator } from './random-port-generator';
 import { regexTester } from './regex-tester';
 import { romanNumeralConverter } from './roman-numeral-converter';
 import { rsaKeyPairGenerator } from './rsa-key-pair-generator';
+import { safelinkDecoder } from './safelink-decoder';
 import { slugify } from './slugify';
 import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
@@ -106,6 +107,7 @@ const registered: readonly Tool[] = [
   regexTester,
   romanNumeralConverter,
   rsaKeyPairGenerator,
+  safelinkDecoder,
   slugify,
   temperatureConverter,
   textDiff,
