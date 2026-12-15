@@ -46,6 +46,7 @@ import { textStatistics } from './text-statistics';
 import { textToNatoAlphabet } from './text-to-nato-alphabet';
 import { tokenGenerator } from './token-generator';
 import { tomlToJson } from './toml-to-json';
+import { tomlToYaml } from './toml-to-yaml';
 import type { Category, CategoryId, Tool } from './types';
 import { ulidGenerator } from './ulid-generator';
 import { urlEncoder } from './url-encoder';
@@ -108,6 +109,7 @@ const registered: readonly Tool[] = [
   textToNatoAlphabet,
   tokenGenerator,
   tomlToJson,
+  tomlToYaml,
   ulidGenerator,
   urlEncoder,
   urlParser,
