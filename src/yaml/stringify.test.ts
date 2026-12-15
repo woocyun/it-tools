@@ -68,3 +68,33 @@ describe('valueToYaml', () => {
     );
   });
 });
+
+describe('valueToYaml options', () => {
+  it('quotes strings that YAML 1.1 would misread, unless asked not to', () => {
+    const value = ['yes', 'no', 'on', 'off', 'y', '012', '1:30', '2001-12-14', '12', 'true', 'null', 'text'];
+    expect(valueToYaml(value)).toBe(
+      '- "yes"\n- "no"\n- "on"\n- "off"\n- "y"\n- "012"\n- "1:30"\n- "2001-12-14"\n- "12"\n- "true"\n- "null"\n- text\n',
+    );
+    expect(valueToYaml(value, { quoteYaml11: false })).toBe(
+      '- yes\n- no\n- on\n- off\n- y\n- "012"\n- 1:30\n- 2001-12-14\n- "12"\n- "true"\n- "null"\n- text\n',
+    );
+  });
+
+  it('writes short collections of plain values on one line when asked', () => {
+    const value = new Map<string, unknown>([
+      ['point', new Map([['w', 1], ['h', 2]])],
+      ['tags', ['a', 'b']],
+      ['nested', [[1, 2], [3]]],
+      ['empty', []],
+      ['lines', ['one\ntwo']],
+      ['long', Array.from({ length: 20 }, (_, index) => index)],
+    ]);
+    expect(valueToYaml(value, { shortFlow: true })).toBe(
+      `point: { w: 1, h: 2 }\ntags: [ a, b ]\nnested:\n  - [ 1, 2 ]\n  - [ 3 ]\nempty: []\nlines:\n  - |-\n    one\n    two\nlong:\n${Array.from({ length: 20 }, (_, index) => `  - ${index}\n`).join('')}`,
+    );
+  });
+
+  it('keeps the order of a Map, even keys that look like numbers', () => {
+    expect(valueToYaml(new Map([['b', 1], ['2', 2], ['a', 3]]))).toBe('b: 1\n"2": 2\na: 3\n');
+  });
+});

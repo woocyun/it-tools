@@ -149,15 +149,18 @@ export function lineAndColumn(text: string, index: number): { line: number; colu
  * float is printed from its double, and `3.14159265358979323846` would lose digits. Booleans and nulls already keep
  * their text.
  */
-function keepNumbersAsWritten(tags: Tags): Tags {
+export function keepNumbersAsWritten(tags: Tags): Tags {
   const numberTags = tags.filter(
     (tag): tag is ScalarTag =>
       typeof tag !== 'string' && !tag.collection && !!(tag.identify?.(0) || tag.identify?.(BigInt(0))),
   );
 
-  /** The value `source` has when read as `tag`, by the same rule the parser picked: the first one whose test matches. */
-  function read(tagName: string, source: string, asBigInt: boolean): unknown {
-    const rule = numberTags.find((tag) => tag.tag === tagName && tag.test?.test(source));
+  /**
+   * The number `source` reads as, by the same rule the parser uses: the first number tag whose test matches. Any tag,
+   * not only the one printing it: `1e3` and `1.0` are read as floats but printed by the integer tag, as their values are whole.
+   */
+  function read(source: string, asBigInt: boolean): unknown {
+    const rule = numberTags.find((tag) => tag.test?.test(source));
     if (!rule) return undefined;
     const resolved = rule.resolve(source, () => {}, { intAsBigInt: asBigInt });
     return isScalar(resolved) ? resolved.value : resolved;
@@ -174,7 +177,7 @@ function keepNumbersAsWritten(tags: Tags): Tags {
         if (
           typeof source === 'string' &&
           (typeof value === 'number' || typeof value === 'bigint') &&
-          Object.is(read(scalarTag.tag, source, typeof value === 'bigint'), value)
+          Object.is(read(source, typeof value === 'bigint'), value)
         ) {
           return source;
         }
