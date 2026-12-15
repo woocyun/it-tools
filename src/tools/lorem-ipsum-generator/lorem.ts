@@ -124,7 +124,10 @@ class Writer {
     return result;
   }
 
-  /** Exactly `count` words, in sentences of the usual lengths; the last may be shorter. */
+  /**
+   * Exactly `count` words, in sentences of the usual lengths. Only when fewer
+   * words are left than a sentence's shortest length is a sentence shorter.
+   */
   words(count: number, startWithClassic: boolean): string[] {
     const result: string[] = [];
     let left = count;
@@ -134,7 +137,11 @@ class Writer {
       left -= length;
     }
     while (left > 0) {
-      const length = Math.min(left, between(this.random, WORDS_PER_SENTENCE.min, WORDS_PER_SENTENCE.max));
+      // Take the rest when it fits in one sentence; otherwise leave enough for a whole sentence after this one.
+      const length =
+        left <= WORDS_PER_SENTENCE.max
+          ? left
+          : Math.min(left - WORDS_PER_SENTENCE.min, between(this.random, WORDS_PER_SENTENCE.min, WORDS_PER_SENTENCE.max));
       result.push(this.sentence(length));
       left -= length;
     }

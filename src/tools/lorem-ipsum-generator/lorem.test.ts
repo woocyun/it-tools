@@ -32,6 +32,18 @@ describe('generateLorem', () => {
     }
   });
 
+  it('keeps every sentence of a word count within the usual lengths', () => {
+    for (const count of [5, 14, 15, 19, 20, 51, 333]) {
+      for (let seed = 1; seed <= 10; seed += 1) {
+        const [text] = generate({ unit: 'words', count, startWithClassic: false }, seed);
+        for (const sentence of sentencesOf(text)) {
+          expect(wordsOf(sentence).length).toBeGreaterThanOrEqual(WORDS_PER_SENTENCE.min);
+          expect(wordsOf(sentence).length).toBeLessThanOrEqual(WORDS_PER_SENTENCE.max);
+        }
+      }
+    }
+  });
+
   it('gives exactly the number of sentences asked for', () => {
     for (const count of [1, 5, 40]) {
       const paragraphs = generate({ unit: 'sentences', count, startWithClassic: false }, count);
