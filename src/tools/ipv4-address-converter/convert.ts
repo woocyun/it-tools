@@ -1,4 +1,5 @@
 import { formatIpv4, IPV4_ADDRESSES, ipv4Octets } from '@/network/ipv4';
+import { ipv6Groups, parseIpv6 } from '@/network/ipv6';
 
 const MAX_IPV4 = IPV4_ADDRESSES - 1;
 
@@ -101,46 +102,11 @@ function readDigits(digits: string, base: 2 | 16): Step {
   return { state: 'ok', value: significant === '' ? 0 : parseInt(significant, base) };
 }
 
-/** Reads the eight 16-bit groups of an IPv6 address, or returns `null`. Accepts `::` and a dotted IPv4 ending. */
-export function parseIpv6(text: string): number[] | null {
-  const halves = text.split('::');
-  if (halves.length > 2) return null;
-
-  const groupsOf = (half: string, holdsEnd: boolean): number[] | null => {
-    if (half === '') return [];
-    const parts = half.split(':');
-    const groups: number[] = [];
-    for (let i = 0; i < parts.length; i++) {
-      const part = parts[i];
-      if (part.includes('.')) {
-        if (!holdsEnd || i !== parts.length - 1) return null;
-        const ipv4 = readDotted(part, readDecimalOctet);
-        if (ipv4.state !== 'ok') return null;
-        groups.push(Math.floor(ipv4.value / 65536), ipv4.value % 65536);
-      } else if (/^[0-9a-f]{1,4}$/i.test(part)) {
-        groups.push(parseInt(part, 16));
-      } else {
-        return null;
-      }
-    }
-    return groups;
-  };
-
-  const left = groupsOf(halves[0], halves.length === 1);
-  if (left === null) return null;
-  if (halves.length === 1) return left.length === 8 ? left : null;
-  const right = groupsOf(halves[1], true);
-  if (right === null) return null;
-  // `::` stands for one or more groups of zeros.
-  const missing = 8 - left.length - right.length;
-  if (missing < 1) return null;
-  return [...left, ...Array<number>(missing).fill(0), ...right];
-}
-
 /** The IPv4 address inside an IPv4-mapped IPv6 address (`::ffff:0:0/96`), or `null`. */
 export function parseIpv4Mapped(text: string): number | null {
-  const groups = parseIpv6(text);
-  if (groups === null) return null;
+  const bytes = parseIpv6(text);
+  if (bytes === null) return null;
+  const groups = ipv6Groups(bytes);
   if (groups.slice(0, 5).some((group) => group !== 0) || groups[5] !== 0xffff) return null;
   return groups[6] * 65536 + groups[7];
 }

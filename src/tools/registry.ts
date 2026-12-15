@@ -15,6 +15,7 @@ import { integerBaseConverter } from './integer-base-converter';
 import { ipv4AddressConverter } from './ipv4-address-converter';
 import { ipv4RangeExpander } from './ipv4-range-expander';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
+import { ipv6UlaGenerator } from './ipv6-ula-generator';
 import { jsonFormatter } from './json-formatter';
 import { jwtParser } from './jwt-parser';
 import { otpCodeGenerator } from './otp-code-generator';
@@ -52,6 +53,7 @@ const registered: readonly Tool[] = [
   ipv4AddressConverter,
   ipv4RangeExpander,
   ipv4SubnetCalculator,
+  ipv6UlaGenerator,
   jsonFormatter,
   jwtParser,
   otpCodeGenerator,

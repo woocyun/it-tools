@@ -1,4 +1,4 @@
-import { formatAddress, parseIpv4Mapped, parseIpv6, readAddress, type AddressForm, type ReadResult } from './convert';
+import { formatAddress, parseIpv4Mapped, readAddress, type AddressForm, type ReadResult } from './convert';
 
 const DOC = 0xc0000201; // 192.0.2.1
 
@@ -178,22 +178,6 @@ describe('readAddress', () => {
     'refuses %p, which is not an IPv4-mapped address',
     (input) => {
       expect(errorOf(input)).toMatch(/IPv4-mapped/);
-    },
-  );
-});
-
-describe('parseIpv6', () => {
-  it('expands :: and reads a dotted IPv4 ending', () => {
-    expect(parseIpv6('2001:db8::1')).toEqual([0x2001, 0xdb8, 0, 0, 0, 0, 0, 1]);
-    expect(parseIpv6('::')).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
-    expect(parseIpv6('::ffff:192.0.2.1')).toEqual([0, 0, 0, 0, 0, 0xffff, 0xc000, 0x201]);
-    expect(parseIpv6('0:0:0:0:0:ffff::')).toEqual([0, 0, 0, 0, 0, 0xffff, 0, 0]);
-  });
-
-  it.each(['1::2::3', '1:2:3:4:5:6:7', '1:2:3:4:5:6:7:8:9', '1:2:3:4::5:6:7:8', '12345::', '192.0.2.1::', ':1:2:3:4:5:6:7', ''])(
-    'rejects %p',
-    (text) => {
-      expect(parseIpv6(text)).toBeNull();
     },
   );
 });

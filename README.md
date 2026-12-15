@@ -9,6 +9,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 | Tool | Category | What it does |
 | --- | --- | --- |
 | IPv4 address converter | Network | Converts an IPv4 address between dotted decimal, a decimal number, hexadecimal, dotted hex, binary and its IPv4-mapped IPv6 forms, detecting the form typed, and shows what kind of address it is from the IANA special-purpose registry |
+| IPv6 ULA generator | Network | Generates a random unique local IPv6 /48 prefix (RFC 4193) from a secure random source or the RFC's SHA-1 method, with its first and last /64 subnets, and checks an existing prefix or address, showing its Global ID and subnet ID |
 | IPv4 range expander | Network | Lists the fewest CIDR blocks that cover exactly a range of IPv4 addresses, given in either order, with the number of addresses and the smallest single block that contains the range |
 | Basic auth generator | Web | Builds the Authorization header for HTTP Basic authentication from a username and password, encoded as UTF-8, with a curl example, and reads the username and password back from a header |
 | OTP code generator | Web | Generates and checks TOTP and HOTP one-time passwords from a Base32 secret, as authenticator apps do, with SHA-1, SHA-256 or SHA-512, 6 or 8 digits and a countdown, and reads and writes otpauth:// links, with a QR code to scan |
@@ -80,7 +81,7 @@ src/
   encoding/     Shared byte encodings: Base64, Base32, UTF-8, percent-encoding
   favorites/    Favorite tools, saved on the device
   json/         Shared JSON parser and printer that keep numbers as written
-  network/      Shared IPv4 address parsing and CIDR block arithmetic
+  network/      Shared IPv4 and IPv6 address parsing and formatting, CIDR block arithmetic and MAC addresses
   qr/           Shared QR code encoder and PNG writer
   text/         Shared word splitting, used by the case converter and slugify
   theme/        Light and dark color roles
