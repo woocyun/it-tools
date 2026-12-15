@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| OTP code generator | Web | Generates and checks TOTP and HOTP one-time passwords from a Base32 secret, as authenticator apps do, with SHA-1, SHA-256 or SHA-512, 6 or 8 digits and a countdown, and reads and writes otpauth:// links |
 | Crontab generator | Development | Describes a cron schedule in plain English and lists its next runs in the device's time zone, as Vixie cron and cronie read it, with presets and a builder |
 | Chmod calculator | Development | Works out Unix file permissions from read, write, execute and special-bit toggles, or from an octal or ls -l mode, and shows the octal and symbolic forms, the chmod commands and what the mode allows |
 | HTTP status codes | Web | Lists every HTTP response status code in the IANA registry, plus a few common unofficial ones, with what each means and where it is defined, searchable by number or words |
@@ -67,9 +68,10 @@ Pull requests run the typecheck, lint and tests in GitHub Actions.
 src/
   app/          Screens and navigation (Expo Router, file-based)
   components/   Shared UI: sections, rows, controls
+  crypto/       Shared hashing, HMAC and secure randomness
   date/         Shared calendar arithmetic and time zones
   decimal/      Shared exact decimal numbers
-  encoding/     Shared byte encodings: Base64, UTF-8, percent-encoding
+  encoding/     Shared byte encodings: Base64, Base32, UTF-8, percent-encoding
   favorites/    Favorite tools, saved on the device
   json/         Shared JSON parser and printer that keep numbers as written
   theme/        Light and dark color roles

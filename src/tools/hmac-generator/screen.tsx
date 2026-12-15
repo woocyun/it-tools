@@ -1,4 +1,3 @@
-import * as Crypto from 'expo-crypto';
 import { useEffect, useState } from 'react';
 import { StyleSheet, TextInput } from 'react-native';
 
@@ -10,9 +9,7 @@ import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { useCopy } from '@/components/use-copy';
 import { ValueRow } from '@/components/value-row';
-import { monoFont, useTheme } from '@/theme';
-
-import { EXPO_ALGORITHMS } from '../hash-text/expo-algorithms';
+import { deviceDigestBytes } from '@/crypto/device';
 import {
   DIGEST_BYTES,
   DIGEST_ENCODINGS,
@@ -20,14 +17,11 @@ import {
   HASH_ALGORITHMS,
   type DigestEncoding,
   type HashAlgorithm,
-} from '../hash-text/hash';
-import { hmacText, type DigestBytes } from './hmac';
+} from '@/crypto/hash';
+import { hmacText } from '@/crypto/hmac';
+import { monoFont, useTheme } from '@/theme';
 
 const ALGORITHMS = HASH_ALGORITHMS.map((algorithm) => ({ value: algorithm, label: algorithm }));
-
-// expo-crypto's type rules out bytes in shared memory, which these never are.
-const digestBytes: DigestBytes = async (algorithm, data) =>
-  new Uint8Array(await Crypto.digest(EXPO_ALGORITHMS[algorithm], data as Uint8Array<ArrayBuffer>));
 
 type HmacState = { hex: string } | { error: string };
 
@@ -42,7 +36,7 @@ export function HmacGeneratorScreen() {
 
   useEffect(() => {
     let current = true;
-    hmacText(algorithm, key, message, digestBytes).then(
+    hmacText(algorithm, key, message, deviceDigestBytes).then(
       (hex) => current && setHmac({ hex }),
       (error: unknown) => current && setHmac({ error: error instanceof Error ? error.message : String(error) }),
     );
