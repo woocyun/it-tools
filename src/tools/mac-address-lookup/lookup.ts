@@ -1,4 +1,4 @@
-import { formatMac, parseMacPrefix } from '@/network/mac';
+import { formatMacDigits, parseMacDigits } from '@/network/mac';
 
 import type * as GeneratedTable from './vendor-table';
 
@@ -86,7 +86,7 @@ export function findAssignments(table: VendorTable, hex: string): Assignment[] {
     if (index < 0) continue;
     found.unshift({
       registry: id,
-      assignment: formatMac(upper.slice(0, digits), 'hyphens'),
+      assignment: formatMacDigits(upper.slice(0, digits), '-', true),
       organizations: table.names[index].split('\t'),
       size: 2 ** (48 - digits * 4),
     });
@@ -171,7 +171,7 @@ export const MAC_EXAMPLE = '00:00:5e:00:53:01';
  * belongs to.
  */
 export function lookupMac(text: string, table: () => VendorTable): MacLookup {
-  const hex = parseMacPrefix(text);
+  const hex = parseMacDigits(text);
   if (hex === '') return { kind: 'empty' };
   if (hex === null) {
     return {
@@ -203,12 +203,12 @@ function findVendor(hex: string, bits: AddressBits, table: () => VendorTable): V
 
 /** The address written in each style, for a whole address; the digits so far in the IEEE's style otherwise. */
 export function addressForms(hex: string, complete: boolean): { label: string; value: string }[] {
-  if (!complete) return [{ label: 'Prefix', value: formatMac(hex, 'hyphens') }];
+  if (!complete) return [{ label: 'Prefix', value: formatMacDigits(hex, '-', true) }];
   return [
-    { label: 'Colons', value: formatMac(hex, 'colons') },
-    { label: 'Hyphens', value: formatMac(hex, 'hyphens') },
-    { label: 'Dots', value: formatMac(hex, 'dots') },
-    { label: 'Plain', value: formatMac(hex, 'plain') },
+    { label: 'Colons', value: formatMacDigits(hex, ':') },
+    { label: 'Hyphens', value: formatMacDigits(hex, '-', true) },
+    { label: 'Dots', value: formatMacDigits(hex, '.') },
+    { label: 'Plain', value: formatMacDigits(hex, '') },
   ];
 }
 
