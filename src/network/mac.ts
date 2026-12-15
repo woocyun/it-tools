@@ -36,3 +36,55 @@ export function modifiedEui64(mac: Uint8Array): Uint8Array {
   eui64[0] ^= 0x02;
   return eui64;
 }
+
+/** How a MAC address is written: `:` and `-` between pairs, `.` between groups of four (Cisco), or no separator. */
+export type MacSeparator = ':' | '-' | '.' | '';
+
+/**
+ * Writes a MAC address or EUI-64 as hex digits, in pairs separated by `:` or `-`, in groups of four separated by `.`
+ * (Cisco style, `0000.5e00.5301`), or with no separator.
+ */
+export function formatMac(bytes: Uint8Array, separator: MacSeparator = ':', upperCase = false): string {
+  const pairs = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0'));
+  let text: string;
+  if (separator === '.') {
+    const groups: string[] = [];
+    for (let index = 0; index < pairs.length; index += 2) groups.push(pairs.slice(index, index + 2).join(''));
+    text = groups.join('.');
+  } else {
+    text = pairs.join(separator);
+  }
+  return upperCase ? text.toUpperCase() : text;
+}
+
+/**
+ * Parses the first 1 to 5 bytes of a MAC address, such as an OUI (`00:00:5e`). Accepts pairs of hex digits separated
+ * by colons or hyphens, groups of four separated by dots with an optional final pair (`0000.5e`), and plain hex digits
+ * in pairs, in either case. Spaces around the text are ignored. Returns the bytes, or `null`.
+ */
+export function parseMacPrefix(text: string): Uint8Array | null {
+  const trimmed = text.trim();
+  let hex: string;
+  if (/^[0-9a-f]{2}([:-][0-9a-f]{2}){0,4}$/i.test(trimmed)) {
+    if (trimmed.includes(':') && trimmed.includes('-')) return null;
+    hex = trimmed.replace(/[:-]/g, '');
+  } else if (/^[0-9a-f]{4}(\.[0-9a-f]{4})?(\.[0-9a-f]{2})?$/i.test(trimmed) && trimmed.includes('.')) {
+    hex = trimmed.replace(/\./g, '');
+  } else if (/^([0-9a-f]{2}){1,5}$/i.test(trimmed)) {
+    hex = trimmed;
+  } else {
+    return null;
+  }
+  if (hex.length > 10) return null;
+  return Uint8Array.from({ length: hex.length / 2 }, (_, index) => parseInt(hex.slice(index * 2, index * 2 + 2), 16));
+}
+
+/** True when the multicast (individual/group) bit, 0x01 of the first byte, is set. */
+export function isMulticastMac(bytes: Uint8Array): boolean {
+  return bytes.length > 0 && (bytes[0] & 0x01) === 0x01;
+}
+
+/** True when the locally administered (universal/local) bit, 0x02 of the first byte, is set. */
+export function isLocallyAdministeredMac(bytes: Uint8Array): boolean {
+  return bytes.length > 0 && (bytes[0] & 0x02) === 0x02;
+}
