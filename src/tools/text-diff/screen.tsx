@@ -11,8 +11,8 @@ import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
 import { monoFont, useTheme, type ThemeColors } from '@/theme';
+import { useDiffColors, type DiffColors } from '@/theme/diff-colors';
 
-import { useDiffColors, type DiffColors } from './diff-colors';
 import { rows as diffRows, type Cell, type Layout, type Row } from './rows';
 import {
   diffText,
