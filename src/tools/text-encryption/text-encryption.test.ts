@@ -9,6 +9,7 @@ import {
   DEFAULT_ITERATIONS,
   encryptText,
   inspect,
+  STRONG_ITERATIONS,
   WRONG_PASSPHRASE,
   WRONG_PASSPHRASE_OPENSSL,
 } from './text-encryption';
@@ -37,15 +38,21 @@ describe('the app format', () => {
     expect(await decryptText(encrypted, 'p\u00e4ss \u{1F512}')).toMatchObject({ ok: true, text: '' });
   });
 
-  it('uses 600,000 iterations by default and lays out the header as documented', async () => {
+  it('uses 100,000 iterations by default and lays out the header as documented', async () => {
     const encrypted = await encryptText('hi', 'pw', { format: 'app', random });
     const bytes = bytesOf(encrypted);
-    expect(DEFAULT_ITERATIONS).toBe(600000);
+    expect(DEFAULT_ITERATIONS).toBe(100000);
     expect(bytes[0]).toBe(1);
-    expect(Array.from(bytes.slice(1, 5))).toEqual([0x00, 0x09, 0x27, 0xc0]);
+    expect(Array.from(bytes.slice(1, 5))).toEqual([0x00, 0x01, 0x86, 0xa0]);
     // 33-byte header, 2 bytes of ciphertext, 16-byte tag.
     expect(bytes.length).toBe(33 + 2 + 16);
-    expect(inspect(encrypted)).toEqual({ ok: true, format: 'app', iterations: 600000 });
+    expect(inspect(encrypted)).toEqual({ ok: true, format: 'app', iterations: 100000 });
+  });
+
+  it('stores a stronger count and decrypts with it', async () => {
+    const encrypted = await encryptText('hi', 'pw', { format: 'app', iterations: STRONG_ITERATIONS, random });
+    expect(Array.from(bytesOf(encrypted).slice(1, 5))).toEqual([0x00, 0x09, 0x27, 0xc0]);
+    expect(await decryptText(encrypted, 'pw')).toMatchObject({ ok: true, text: 'hi', iterations: 600000 });
   });
 
   it('gives a different result each time, from a fresh salt and nonce', async () => {

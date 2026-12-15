@@ -28,10 +28,14 @@ export const FORMAT_VERSION = 1;
 
 /**
  * Iterations for new text. OWASP recommends 600,000 for PBKDF2-HMAC-SHA-256 (Password Storage
- * Cheat Sheet). Pure JavaScript on Hermes is far slower than native code, so this was measured on
- * the device: see the pull request that added this tool.
+ * Cheat Sheet), but Hermes runs this pure-JavaScript PBKDF2 at about 27,000 iterations a second
+ * (measured in a release bundle in the iOS simulator), so 600,000 takes over 20 seconds to encrypt
+ * and as long again to decrypt. The default is 100,000, about 4 seconds; 600,000 is offered.
  */
-export const DEFAULT_ITERATIONS = 600_000;
+export const DEFAULT_ITERATIONS = 100_000;
+
+/** OWASP's recommendation, offered as the slower, stronger choice. */
+export const STRONG_ITERATIONS = 600_000;
 
 /** Iteration counts outside this range are refused when reading, so a changed header cannot stall the app. */
 export const MAX_ITERATIONS = 10_000_000;

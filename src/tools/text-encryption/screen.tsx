@@ -1,5 +1,5 @@
 import { SymbolView } from 'expo-symbols';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -21,6 +21,7 @@ import {
   inspect,
   isValidIterations,
   OPENSSL_DEFAULT_ITERATIONS,
+  STRONG_ITERATIONS,
 } from './text-encryption';
 
 type Mode = 'encrypt' | 'decrypt';
@@ -29,6 +30,18 @@ const MODES = [
   { value: 'encrypt', label: 'Encrypt' },
   { value: 'decrypt', label: 'Decrypt' },
 ] as const;
+
+const STRENGTHS = [
+  { value: 'standard', label: '100,000' },
+  { value: 'strong', label: '600,000' },
+] as const;
+
+type Strength = (typeof STRENGTHS)[number]['value'];
+
+const STRENGTH_ITERATIONS: Record<Strength, number> = {
+  standard: DEFAULT_ITERATIONS,
+  strong: STRONG_ITERATIONS,
+};
 
 const FORMATS = [
   { value: 'app', label: 'AES-GCM' },
@@ -52,16 +65,26 @@ const SAFETY =
   'Everything happens on this device. Nothing you type here is saved or sent.';
 
 const APP_FORMAT =
-  'AES-256-GCM, with the key derived from the passphrase by PBKDF2-HMAC-SHA-256 and a random salt and nonce. ' +
-  'The Base64 result holds a version byte, the iteration count, the 16-byte salt, the 12-byte nonce, ' +
-  'then the ciphertext and its tag, so it needs only the passphrase to decrypt. Any change to it is detected.';
+  'AES-256-GCM with a key from PBKDF2-HMAC-SHA-256 and a random salt and nonce. The result is Base64 of a version ' +
+  'byte, the iteration count, the salt, the nonce, then the ciphertext and its tag: any change to it is detected. ' +
+  'More iterations slow down guessing the passphrase, and this tool too: 600,000, as OWASP recommends, take about ' +
+  'half a minute to encrypt and as long to decrypt.';
 
 const OPENSSL_WARNING =
   'Unauthenticated: OpenSSL\'s AES-256-CBC format cannot reliably detect a wrong passphrase or a changed text. ' +
   'Use it only to exchange text with "openssl enc -d -aes-256-cbc -pbkdf2 -a -A", adding -iter if you change the count.';
 
+const ITERATIONS_RANGE = 'The iteration count must be a whole number from 1 to 10,000,000.';
+
 /** A finished run, with the inputs it was made from, so it is hidden once they change. */
-type Outcome = { inputs: string; ok: true; value: string; seconds: number } | { inputs: string; ok: false; error: string };
+type Outcome = { inputs: string; ok: true; value: string; milliseconds: number } | { inputs: string; ok: false; error: string };
+
+/** Runs `work` and says how long it took, in milliseconds. */
+async function timed<T>(work: () => Promise<T>): Promise<{ result: T; milliseconds: number }> {
+  const startedAt = Date.now();
+  const result = await work();
+  return { result, milliseconds: Date.now() - startedAt };
+}
 
 function formatSeconds(milliseconds: number): string {
   return (milliseconds / 1000).toFixed(1);
@@ -119,12 +142,21 @@ function IterationsField({ value, onChange }: { value: string; onChange: (value:
   );
 }
 
+/** A spinner and a label with the seconds since it appeared. */
 function Busy({ label }: { label: string }) {
   const colors = useTheme();
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const startedAt = Date.now();
+    const timer = setInterval(() => setSeconds(Math.floor((Date.now() - startedAt) / 1000)), 250);
+    return () => clearInterval(timer);
+  }, []);
   return (
     <View style={styles.busy} accessibilityLiveRegion="polite">
       <ActivityIndicator />
-      <Text style={[styles.busyText, { color: colors.textSecondary }]}>{label}</Text>
+      <Text style={[styles.busyText, { color: colors.textSecondary }]}>
+        {label} {seconds} s
+      </Text>
     </View>
   );
 }
@@ -138,6 +170,7 @@ export function TextEncryptionScreen() {
   const colors = useTheme();
   const [mode, setMode] = useState<Mode>('encrypt');
   const [format, setFormat] = useState<Format>('app');
+  const [strength, setStrength] = useState<Strength>('standard');
   const [plaintext, setPlaintext] = useState('');
   const [encrypted, setEncrypted] = useState('');
   const [passphrase, setPassphrase] = useState('');
@@ -149,12 +182,18 @@ export function TextEncryptionScreen() {
 
   const inspection = encrypted.trim() === '' ? null : inspect(encrypted);
   const usesOpenssl = mode === 'encrypt' ? format === 'openssl' : inspection?.ok === true && inspection.format === 'openssl';
-  const iterations = usesOpenssl ? parseIterations(opensslIterations) : DEFAULT_ITERATIONS;
+  const iterations = usesOpenssl
+    ? parseIterations(opensslIterations)
+    : mode === 'encrypt'
+      ? STRENGTH_ITERATIONS[strength]
+      : inspection?.ok && inspection.format === 'app'
+        ? inspection.iterations
+        : DEFAULT_ITERATIONS;
   const iterationsValid = !usesOpenssl || isValidIterations(iterations, 'openssl');
 
   const inputs = JSON.stringify(
     mode === 'encrypt'
-      ? [mode, format, plaintext, passphrase, usesOpenssl ? iterations : null]
+      ? [mode, format, plaintext, passphrase, iterations]
       : [mode, encrypted.trim(), passphrase, usesOpenssl ? iterations : null],
   );
   const current = outcome?.inputs === inputs ? outcome : null;
@@ -167,21 +206,18 @@ export function TextEncryptionScreen() {
 
   async function start() {
     const id = ++run.current;
-    const startedAt = Date.now();
     setBusy(true);
     let next: Outcome;
     try {
       if (mode === 'encrypt') {
-        const value = await encryptText(plaintext, passphrase, {
-          format,
-          iterations: usesOpenssl ? iterations : undefined,
-          random: deviceRandomBytes,
-        });
-        next = { inputs, ok: true, value, seconds: Date.now() - startedAt };
+        const { result, milliseconds } = await timed(() =>
+          encryptText(plaintext, passphrase, { format, iterations, random: deviceRandomBytes }),
+        );
+        next = { inputs, ok: true, value: result, milliseconds };
       } else {
-        const result = await decryptText(encrypted, passphrase, iterations);
+        const { result, milliseconds } = await timed(() => decryptText(encrypted, passphrase, iterations));
         next = result.ok
-          ? { inputs, ok: true, value: result.text, seconds: Date.now() - startedAt }
+          ? { inputs, ok: true, value: result.text, milliseconds }
           : { inputs, ok: false, error: result.error };
       }
     } catch (error) {
@@ -206,17 +242,17 @@ export function TextEncryptionScreen() {
             <SegmentedControl label="Format" options={FORMATS} value={format} onChange={setFormat} />
           </OptionRow>
         ) : null}
-        {usesOpenssl ? <IterationsField value={opensslIterations} onChange={setOpensslIterations} /> : null}
+        {mode === 'encrypt' && !usesOpenssl ? (
+          <OptionRow label="Iterations">
+            <SegmentedControl label="Iterations" options={STRENGTHS} value={strength} onChange={setStrength} />
+          </OptionRow>
+        ) : null}
+        {mode === 'encrypt' && usesOpenssl ? (
+          <IterationsField value={opensslIterations} onChange={setOpensslIterations} />
+        ) : null}
       </Section>
-      {mode === 'encrypt' || usesOpenssl ? (
-        <SectionFooter danger={usesOpenssl}>{formatFooter}</SectionFooter>
-      ) : null}
-      {usesOpenssl && !iterationsValid ? (
-        <SectionFooter danger>The iteration count must be a whole number from 1 to 10,000,000.</SectionFooter>
-      ) : null}
-      {usesOpenssl && mode === 'decrypt' ? (
-        <SectionFooter>OpenSSL does not store the iteration count: use the -iter value it was made with, or 10,000.</SectionFooter>
-      ) : null}
+      {mode === 'encrypt' ? <SectionFooter danger={usesOpenssl}>{formatFooter}</SectionFooter> : null}
+      {mode === 'encrypt' && !iterationsValid ? <SectionFooter danger>{ITERATIONS_RANGE}</SectionFooter> : null}
 
       {mode === 'encrypt' ? (
         <Section title="Text">
@@ -235,7 +271,11 @@ export function TextEncryptionScreen() {
       ) : (
         <Section
           title="Encrypted text"
-          footer={inspection?.ok && inspection.format === 'app' ? APP_FORMAT : undefined}>
+          footer={
+            inspection?.ok && inspection.format === 'app'
+              ? `Made by this tool, with ${groupDigits(inspection.iterations)} iterations.`
+              : undefined
+          }>
           <TextInput
             accessibilityLabel="Encrypted text to decrypt"
             value={encrypted}
@@ -253,13 +293,23 @@ export function TextEncryptionScreen() {
         <SectionFooter danger>{inspection.error}</SectionFooter>
       ) : null}
 
+      {mode === 'decrypt' && usesOpenssl ? (
+        <Section
+          title="OpenSSL"
+          footer="OpenSSL does not store the iteration count: use the -iter value it was made with, or 10,000.">
+          <IterationsField value={opensslIterations} onChange={setOpensslIterations} />
+        </Section>
+      ) : null}
+      {mode === 'decrypt' && usesOpenssl ? <SectionFooter danger>{OPENSSL_WARNING}</SectionFooter> : null}
+      {mode === 'decrypt' && !iterationsValid ? <SectionFooter danger>{ITERATIONS_RANGE}</SectionFooter> : null}
+
       <Section title="Passphrase" footer={SAFETY}>
         <PassphraseField value={passphrase} onChange={setPassphrase} />
       </Section>
 
       <View style={styles.actions}>
         <Button
-          title={mode === 'encrypt' ? 'Encrypt' : 'Decrypt'}
+          title={busy ? (mode === 'encrypt' ? 'Encrypting\u2026' : 'Decrypting\u2026') : mode === 'encrypt' ? 'Encrypt' : 'Decrypt'}
           disabled={!canRun}
           onPress={() => void start()}
         />
@@ -276,13 +326,7 @@ export function TextEncryptionScreen() {
       </View>
 
       {busy ? (
-        <Busy
-          label={
-            usesOpenssl
-              ? 'Deriving the key\u2026'
-              : `Deriving the key with ${groupDigits(DEFAULT_ITERATIONS)} iterations, which takes a few seconds\u2026`
-          }
-        />
+        <Busy label={`Deriving the key with ${groupDigits(iterations)} iterations\u2026`} />
       ) : null}
 
       {!busy && current && !current.ok ? <SectionFooter danger>{current.error}</SectionFooter> : null}
@@ -290,7 +334,7 @@ export function TextEncryptionScreen() {
       {!busy && current?.ok ? (
         <Section
           title={mode === 'encrypt' ? 'Encrypted' : 'Decrypted text'}
-          footer={`Took ${formatSeconds(current.seconds)} s.${mode === 'encrypt' ? ' Each run gives a different result: all of them decrypt.' : ''}`}>
+          footer={`Took ${formatSeconds(current.milliseconds)} s.${mode === 'encrypt' ? ' Each run gives a different result: all of them decrypt.' : ''}`}>
           <ValueRow
             label={mode === 'encrypt' ? (usesOpenssl ? 'OpenSSL Base64' : 'Base64') : 'Text'}
             layout="stacked"
