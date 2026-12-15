@@ -1,4 +1,4 @@
-import { SymbolView } from 'expo-symbols';
+import { SymbolView, type SFSymbol } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -26,8 +26,18 @@ import { SectionFooter } from '@/components/section';
 import { useCopy } from '@/components/use-copy';
 import { monoFont, useTheme, type ThemeColors } from '@/theme';
 
-type CheatsheetListProps = {
-  sections: readonly CheatsheetSection[];
+/** A second thing an entry can do besides copying, such as opening another tool with it. */
+export type CheatsheetEntryAction<E extends CheatsheetEntry> = {
+  /** Button text, such as "Try in regex tester". Also the VoiceOver action's name. */
+  label: string;
+  icon: SFSymbol;
+  /** Whether the entry offers the action. Entries without it show no button. */
+  available: (entry: E) => boolean;
+  onPress: (entry: E) => void;
+};
+
+type CheatsheetListProps<E extends CheatsheetEntry> = {
+  sections: readonly CheatsheetSection<E>[];
   /** Accessibility label of the search field, such as "Search Git commands". */
   searchLabel: string;
   searchPlaceholder?: string;
@@ -42,16 +52,18 @@ type CheatsheetListProps = {
    * name in angle brackets (`<branch>`); null when snippets use angle brackets literally.
    */
   placeholder?: RegExp | null;
+  /** Shown as a small button under the entries it is available for. */
+  entryAction?: CheatsheetEntryAction<E>;
 };
 
-type ListSection = { title: string; data: readonly CheatsheetEntry[] };
+type ListSection<E> = { title: string; data: readonly E[] };
 
 /**
  * A searchable reference list: a search field, then titled sections of entries. Each entry
  * shows its command in monospace, with placeholders marked, its description and any warning.
  * Tapping an entry copies its command. Rows are rendered lazily, so long lists stay smooth.
  */
-export function CheatsheetList({
+export function CheatsheetList<E extends CheatsheetEntry>({
   sections,
   searchLabel,
   searchPlaceholder = 'Search',
@@ -59,19 +71,20 @@ export function CheatsheetList({
   noun = 'entries',
   footer,
   placeholder = anglePlaceholder,
-}: CheatsheetListProps) {
+  entryAction,
+}: CheatsheetListProps<E>) {
   const colors = useTheme();
   const [query, setQuery] = useState('');
   const { copiedKey, copy } = useCopy();
 
   const indexed = useMemo(() => indexSections(sections), [sections]);
-  const listSections = useMemo<ListSection[]>(
+  const listSections = useMemo<ListSection<E>[]>(
     () => filterSections(indexed, query).map((section) => ({ title: section.title, data: section.entries })),
     [indexed, query],
   );
   const nothing = listSections.length === 0;
 
-  const renderItem: SectionListRenderItem<CheatsheetEntry, ListSection> = ({ item, index, section }) => {
+  const renderItem: SectionListRenderItem<E, ListSection<E>> = ({ item, index, section }) => {
     const key = `${section.title}\n${item.command}`;
     return (
       <EntryRow
@@ -81,6 +94,11 @@ export function CheatsheetList({
         copied={copiedKey === key}
         onCopy={() => copy(key, item.command)}
         placeholder={placeholder}
+        action={
+          entryAction?.available(item)
+            ? { label: entryAction.label, icon: entryAction.icon, onPress: () => entryAction.onPress(item) }
+            : undefined
+        }
         colors={colors}
       />
     );
@@ -142,6 +160,7 @@ type EntryRowProps = {
   copied: boolean;
   onCopy: () => void;
   placeholder: RegExp | null;
+  action?: { label: string; icon: SFSymbol; onPress: () => void };
   colors: ThemeColors;
 };
 
@@ -151,7 +170,7 @@ function segmentStyle(segment: Segment, colors: ThemeColors) {
   return undefined;
 }
 
-function EntryRow({ entry, first, last, copied, onCopy, placeholder, colors }: EntryRowProps) {
+function EntryRow({ entry, first, last, copied, onCopy, placeholder, action, colors }: EntryRowProps) {
   const command = splitPlaceholders(entry.command, placeholder);
   const description = splitDescription(entry.description, placeholder);
   return (
@@ -165,11 +184,13 @@ function EntryRow({ entry, first, last, copied, onCopy, placeholder, colors }: E
       {first ? null : <View style={[styles.separator, { backgroundColor: colors.separator }]} />}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={[entry.command, entry.description, entry.warning]
+        accessibilityLabel={[entry.command, entry.description, entry.example, entry.warning]
           .filter(Boolean)
           .join('. ')
           .replaceAll('`', '')}
         accessibilityHint="Copies the command"
+        accessibilityActions={action ? [{ name: 'secondary', label: action.label }] : undefined}
+        onAccessibilityAction={action ? (event) => event.nativeEvent.actionName === 'secondary' && action.onPress() : undefined}
         onPress={onCopy}
         style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.separator }]}>
         <View style={styles.text}>
@@ -187,6 +208,15 @@ function EntryRow({ entry, first, last, copied, onCopy, placeholder, colors }: E
               </Text>
             ))}
           </Text>
+          {entry.example ? (
+            <Text style={[styles.example, { color: colors.textSecondary }]}>
+              {splitDescription(entry.example, placeholder).map((segment, index) => (
+                <Text key={index} style={segmentStyle(segment, colors)}>
+                  {segment.text}
+                </Text>
+              ))}
+            </Text>
+          ) : null}
           {entry.warning ? (
             <View style={styles.warning}>
               <SymbolView
@@ -203,6 +233,16 @@ function EntryRow({ entry, first, last, copied, onCopy, placeholder, colors }: E
                 ))}
               </Text>
             </View>
+          ) : null}
+          {action ? (
+            <Pressable
+              accessible={false}
+              onPress={action.onPress}
+              hitSlop={8}
+              style={({ pressed }) => [styles.action, pressed && styles.actionPressed]}>
+              <SymbolView name={action.icon} size={13} tintColor={colors.accent} weight="medium" style={styles.actionIcon} />
+              <Text style={[styles.actionText, { color: colors.accent }]}>{action.label}</Text>
+            </Pressable>
           ) : null}
         </View>
         <View style={styles.icon}>
@@ -294,6 +334,29 @@ const styles = StyleSheet.create({
   description: {
     fontSize: 14,
     lineHeight: 19,
+  },
+  example: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  action: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 4,
+    marginTop: 2,
+    paddingVertical: 2,
+  },
+  actionPressed: {
+    opacity: 0.5,
+  },
+  actionIcon: {
+    width: 13,
+    height: 13,
+  },
+  actionText: {
+    fontSize: 14,
+    fontWeight: '500',
   },
   warning: {
     flexDirection: 'row',
