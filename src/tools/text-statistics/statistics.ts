@@ -1,6 +1,6 @@
 import { utf8Encode } from '@/encoding/utf8';
 
-import { graphemes } from './graphemes';
+import { graphemes } from '@/text/graphemes';
 
 export type TextStatistics = {
   /** Characters as a reader sees them, so an emoji is one. A line break is one too. */

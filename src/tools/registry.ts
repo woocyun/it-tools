@@ -43,6 +43,7 @@ import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
 import { textEncryption } from './text-encryption';
 import { textStatistics } from './text-statistics';
+import { textToNatoAlphabet } from './text-to-nato-alphabet';
 import { tokenGenerator } from './token-generator';
 import { tomlToJson } from './toml-to-json';
 import type { Category, CategoryId, Tool } from './types';
@@ -102,6 +103,7 @@ const registered: readonly Tool[] = [
   textDiff,
   textEncryption,
   textStatistics,
+  textToNatoAlphabet,
   tokenGenerator,
   tomlToJson,
   ulidGenerator,
