@@ -8,6 +8,7 @@ import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { jsonFormatter } from './json-formatter';
 import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
+import { regexTester } from './regex-tester';
 import { romanNumeralConverter } from './roman-numeral-converter';
 import { temperatureConverter } from './temperature-converter';
 import { textStatistics } from './text-statistics';
@@ -28,6 +29,7 @@ const registered: readonly Tool[] = [
   jsonFormatter,
   percentageCalculator,
   qrCodeGenerator,
+  regexTester,
   romanNumeralConverter,
   temperatureConverter,
   textStatistics,
