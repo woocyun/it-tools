@@ -13,6 +13,8 @@ export type Options = {
   tagsForAllDomains: boolean;
   /** Remove dots before the @ at Gmail. */
   gmailDots: boolean;
+  /** Remove `.`, `_` and `-` before the @ at Proton Mail. */
+  protonSeparators: boolean;
   /** Write googlemail.com as gmail.com. */
   googlemail: boolean;
   /** Write an internationalized domain in its ASCII (Punycode) form. */
@@ -26,6 +28,7 @@ export const DEFAULT_OPTIONS: Options = {
   removeTags: true,
   tagsForAllDomains: false,
   gmailDots: true,
+  protonSeparators: true,
   googlemail: true,
   asciiDomain: true,
   dedupe: true,
@@ -133,6 +136,13 @@ function removeTag(local: string, separator: string): string {
   return at > 0 ? local.slice(0, at) : local;
 }
 
+const CHARACTER_NAMES: Record<string, string> = { '.': 'dots', _: 'underscores', '-': 'hyphens' };
+
+/** Joins words as `a`, `a and b` or `a, b and c`. */
+function list(words: string[]): string {
+  return words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`;
+}
+
 /** Normalizes one address, given without a display name. */
 export function normalizeAddress(
   address: string,
@@ -169,9 +179,14 @@ export function normalizeAddress(
       if (untagged !== local) changes.push(`${separator}tag removed`);
       local = untagged;
     }
-    if (options.gmailDots && provider?.ignoresDots && local.includes('.')) {
-      local = local.replace(/\./g, '');
-      changes.push('dots removed');
+    if (provider?.ignores && options[provider.ignores.option]) {
+      const removed = provider.ignores.characters.filter((char) => local.includes(char));
+      const kept = [...local].filter((char) => !removed.includes(char)).join('');
+      // Like a tag, the characters stay if nothing else would be left.
+      if (removed.length > 0 && kept !== '') {
+        local = kept;
+        changes.push(`${list(removed.map((char) => CHARACTER_NAMES[char] ?? char))} removed`);
+      }
     }
   }
   if (options.lowercaseLocal && local.toLowerCase() !== local) {
