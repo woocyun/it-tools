@@ -30,6 +30,7 @@ import { romanNumeralConverter } from './roman-numeral-converter';
 import { slugify } from './slugify';
 import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
+import { textEncryption } from './text-encryption';
 import { textStatistics } from './text-statistics';
 import { tokenGenerator } from './token-generator';
 import type { Category, CategoryId, Tool } from './types';
@@ -72,6 +73,7 @@ const registered: readonly Tool[] = [
   slugify,
   temperatureConverter,
   textDiff,
+  textEncryption,
   textStatistics,
   tokenGenerator,
   ulidGenerator,

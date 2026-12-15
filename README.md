@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Text encryption | Crypto | Encrypts text with a passphrase and decrypts it again, on the device: AES-256-GCM with a key from PBKDF2-HMAC-SHA-256 and a random salt and nonce, in one self-describing Base64 string that detects a wrong passphrase or any change, and optionally the unauthenticated format of `openssl enc -aes-256-cbc -pbkdf2` |
 | Password strength analyser | Crypto | Estimates how many guesses a password would take, on the device, from its length, character classes and common patterns: a bundled list of the 3,000 most common passwords (also with look-alike symbols or backwards), repeats, sequences, keyboard rows, years and dates, with the time to crack at three attack speeds and the weaknesses found |
 | Random port generator | Development | Picks up to 20 different random TCP or UDP ports from a secure random source, in the user ports, the dynamic ports or a custom range, skipping ports that popular services and development tools use by default |
 | MAC address lookup | Network | Finds the organization a MAC address or its first octets were assigned to, offline, in the IEEE's MA-L (OUI), MA-M and MA-S registries, matching the longest prefix, explains the first octet's unicast/multicast and global/local bits, and writes the address with colons, hyphens, Cisco dots or plain hex |
@@ -115,6 +116,8 @@ A tool's `id` is used in routes and in saved favorites, so it should not change 
 The idea and the catalogue of tools are inspired by [IT Tools](https://github.com/CorentinTh/it-tools) by Corentin Thomasset, a web app released under the GPL-3.0 license. This project is an independent implementation and contains none of its code.
 
 The password strength analyser bundles the 3,000 most common passwords from the `xato-net-10-million-passwords-10000.txt` list of [SecLists](https://github.com/danielmiessler/SecLists) by Daniel Miessler, released under the MIT license.
+
+The text encryption tool uses [@noble/ciphers](https://github.com/paulmillr/noble-ciphers) and [@noble/hashes](https://github.com/paulmillr/noble-hashes) by Paul Miller, audited pure-JavaScript cryptography released under the MIT license.
 
 ## License
 
