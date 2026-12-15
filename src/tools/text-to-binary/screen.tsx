@@ -24,7 +24,7 @@ const DIRECTIONS = [
 const LAYOUTS = [
   { value: 'spaces', label: 'Spaces' },
   { value: 'none', label: 'None' },
-  { value: 'characters', label: 'Per character' },
+  { value: 'characters', label: 'Lines' },
 ] as const;
 
 const ENCODE_FOOTER =
@@ -33,7 +33,7 @@ const ENCODE_FOOTER =
 const DECODE_FOOTER =
   'Eight bits to a byte, with spaces or line breaks between them, or none. The bytes are read as UTF-8.';
 const LAYOUT_FOOTER =
-  'Per character puts each character on its own line, so the bytes of one character stay together. An emoji ' +
+  'Lines puts each character on its own line, so the bytes of one character stay together. An emoji ' +
   'may be several characters, such as a hand and its skin tone.';
 
 function plural(count: number, noun: string): string {
