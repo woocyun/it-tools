@@ -31,7 +31,7 @@ import {
   type OtpDigits,
   type OtpType,
 } from './otp';
-import { buildOtpauthUri, isOtpauthUri, parseOtpauthUri } from './otpauth';
+import { buildOtpauthUri, isOtpauthUri, parseOtpauthUri, type OtpSettings } from './otpauth';
 import { useClock } from './use-clock';
 
 const TYPES: readonly { value: OtpType; label: string }[] = [
@@ -90,20 +90,7 @@ export function OtpCodeGeneratorScreen() {
   const shown = ready && computed !== null && computed.key.startsWith(settingsKey) ? computed : null;
   const codes = shown && 'codes' in shown ? shown.codes : null;
 
-  function changeSecret(text: string) {
-    setImported(false);
-    if (!isOtpauthUri(text)) {
-      setLinkError(null);
-      setSecretText(text);
-      return;
-    }
-    const result = parseOtpauthUri(text);
-    if (!result.ok) {
-      setLinkError(result.error);
-      setSecretText(text);
-      return;
-    }
-    const settings = result.settings;
+  function applyLink(settings: OtpSettings) {
     setLinkError(null);
     setImported(true);
     setSecretText(settings.secret);
@@ -116,19 +103,45 @@ export function OtpCodeGeneratorScreen() {
     setAccount(settings.account);
   }
 
+  /**
+   * A link pasted over the field's text is read at once. A link being typed is
+   * read when editing ends, since part of one can already be a valid link.
+   */
+  function changeSecret(text: string) {
+    const appended = secretText !== '' && text.startsWith(secretText);
+    const pasted = !appended && text.length - secretText.length > 1;
+    setImported(false);
+    setLinkError(null);
+    setSecretText(text);
+    if (!pasted || !isOtpauthUri(text)) return;
+    const result = parseOtpauthUri(text);
+    if (result.ok) applyLink(result.settings);
+    else setLinkError(result.error);
+  }
+
+  function endSecretEditing(text: string) {
+    if (!isOtpauthUri(text)) return;
+    const result = parseOtpauthUri(text);
+    if (result.ok) applyLink(result.settings);
+    else setLinkError(result.error);
+  }
+
   function stepCounter(by: -1 | 1) {
     if (counter.ok) setCounterText(String(Math.max(0, counter.value + by)));
   }
 
   const secretEmpty = secretText.trim() === '';
+  const linkTyped = isOtpauthUri(secretText);
   const secretFooter =
     linkError ??
-    (secret.ok
-      ? `${imported ? 'Filled in from the otpauth:// link. ' : ''}${secret.note}`
-      : secretEmpty
-        ? 'Type or paste a Base32 secret or an otpauth:// link, or generate a secret.'
-        : secret.error);
-  const secretFailed = linkError !== null || (!secret.ok && !secretEmpty);
+    (linkTyped
+      ? 'Press Return to read the otpauth:// link.'
+      : secret.ok
+        ? `${imported ? 'Filled in from the otpauth:// link. ' : ''}${secret.note}`
+        : secretEmpty
+          ? 'Type or paste a Base32 secret or an otpauth:// link, or generate a secret.'
+          : secret.error);
+  const secretFailed = linkError !== null || (!secret.ok && !secretEmpty && !linkTyped);
   const uri =
     secret.ok && period.ok && counter.ok
       ? buildOtpauthUri({
@@ -152,10 +165,11 @@ export function OtpCodeGeneratorScreen() {
           accessibilityLabel="Secret"
           value={secretText}
           onChangeText={changeSecret}
+          onEndEditing={(event) => endSecretEditing(event.nativeEvent.text)}
+          returnKeyType="done"
           placeholder="Base32 secret or otpauth:// link"
           placeholderTextColor={colors.textSecondary}
           {...literalTextInput}
-          autoCapitalize="characters"
           clearButtonMode="while-editing"
           style={[styles.input, styles.field, { color: colors.text }]}
         />
