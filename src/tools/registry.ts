@@ -38,6 +38,7 @@ import { pdfSignatureChecker } from './pdf-signature-checker';
 import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
 import { randomPortGenerator } from './random-port-generator';
+import { regexCheatsheet } from './regex-cheatsheet';
 import { regexTester } from './regex-tester';
 import { romanNumeralConverter } from './roman-numeral-converter';
 import { rsaKeyPairGenerator } from './rsa-key-pair-generator';
@@ -106,6 +107,7 @@ const registered: readonly Tool[] = [
   percentageCalculator,
   qrCodeGenerator,
   randomPortGenerator,
+  regexCheatsheet,
   regexTester,
   romanNumeralConverter,
   rsaKeyPairGenerator,

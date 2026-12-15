@@ -14,13 +14,15 @@ export type CheatsheetEntry = {
   description: string;
   /** Shown in a warning color, for snippets that discard work or rewrite history. Backticks mark code, as in `description`. */
   warning?: string;
+  /** A short worked example, shown on its own line under the description. Backticks mark code, as in `description`. */
+  example?: string;
   /** Extra lowercase words that should find this entry in search. */
   keywords?: readonly string[];
 };
 
-export type CheatsheetSection = {
+export type CheatsheetSection<E extends CheatsheetEntry = CheatsheetEntry> = {
   title: string;
-  entries: readonly CheatsheetEntry[];
+  entries: readonly E[];
 };
 
 /** A run of text, marked when it is code or a placeholder to be replaced. */
@@ -56,16 +58,18 @@ export function splitDescription(description: string, pattern: RegExp | null = a
   });
 }
 
-function searchText(section: CheatsheetSection, entry: CheatsheetEntry): string {
-  return [section.title, entry.command, entry.description.replaceAll('`', ''), (entry.warning ?? '').replaceAll('`', ''), ...(entry.keywords ?? [])]
+function searchText(section: CheatsheetSection<CheatsheetEntry>, entry: CheatsheetEntry): string {
+  return [section.title, entry.command, entry.description.replaceAll('`', ''), (entry.warning ?? '').replaceAll('`', ''), (entry.example ?? '').replaceAll('`', ''), ...(entry.keywords ?? [])]
     .join('\n')
     .toLowerCase();
 }
 
 /** A section's entries with their search text worked out once. */
-export type IndexedSection = CheatsheetSection & { searchTexts: readonly string[] };
+export type IndexedSection<E extends CheatsheetEntry = CheatsheetEntry> = CheatsheetSection<E> & {
+  searchTexts: readonly string[];
+};
 
-export function indexSections(sections: readonly CheatsheetSection[]): IndexedSection[] {
+export function indexSections<E extends CheatsheetEntry>(sections: readonly CheatsheetSection<E>[]): IndexedSection<E>[] {
   return sections.map((section) => ({
     ...section,
     searchTexts: section.entries.map((entry) => searchText(section, entry)),
@@ -75,9 +79,12 @@ export function indexSections(sections: readonly CheatsheetSection[]): IndexedSe
 /**
  * The sections whose entries match a query, keeping only the matching entries and leaving
  * out sections with none. Every word of the query must appear in the entry's command,
- * description, warning, keywords or section title. An empty query keeps everything.
+ * description, warning, example, keywords or section title. An empty query keeps everything.
  */
-export function filterSections(sections: readonly IndexedSection[], query: string): CheatsheetSection[] {
+export function filterSections<E extends CheatsheetEntry>(
+  sections: readonly IndexedSection<E>[],
+  query: string,
+): CheatsheetSection<E>[] {
   const words = queryWords(query);
   if (words.length === 0) return sections.map(({ title, entries }) => ({ title, entries }));
   return sections.flatMap(({ title, entries, searchTexts }) => {

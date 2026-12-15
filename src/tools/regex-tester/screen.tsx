@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
 
@@ -14,6 +15,7 @@ import {
   compileRegex,
   findMatches,
   MATCH_LIMIT,
+  parseFlagLetters,
   replaceMatches,
   segments,
   type Group,
@@ -72,17 +74,16 @@ function span(start: number, end: number): string {
 export function RegexTesterScreen() {
   const colors = useTheme();
   const highlights = HIGHLIGHTS[useColorScheme() === 'dark' ? 'dark' : 'light'];
-  const [patternInput, setPatternInput] = useState('');
-  const [textInput, setTextInput] = useState('');
-  const [replacementInput, setReplacementInput] = useState('');
-  const [flags, setFlags] = useState<RegexFlags>({
-    global: true,
-    ignoreCase: false,
-    multiline: false,
-    dotAll: false,
-    unicode: false,
-    sticky: false,
-  });
+  // Another tool, such as the regex cheatsheet, can open this one with a pattern to try.
+  const opened = useLocalSearchParams<{ pattern?: string; flags?: string; text?: string; replacement?: string }>();
+  const [patternInput, setPatternInput] = useState(opened.pattern ?? '');
+  const [textInput, setTextInput] = useState(opened.text ?? '');
+  const [replacementInput, setReplacementInput] = useState(opened.replacement ?? '');
+  const [flags, setFlags] = useState<RegexFlags>(() =>
+    opened.flags === undefined
+      ? { global: true, ignoreCase: false, multiline: false, dotAll: false, unicode: false, sticky: false }
+      : parseFlagLetters(opened.flags),
+  );
   const { copiedKey, copy } = useCopy();
 
   // Flags apply at once; typed text waits for a pause.
