@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { literalTextInput } from '@/components/literal-text-input';
 import { Screen } from '@/components/screen';
 import { Section } from '@/components/section';
 import { useCopy } from '@/components/use-copy';
@@ -38,9 +39,7 @@ export function TextStatisticsScreen() {
           placeholder="Type or paste text"
           placeholderTextColor={colors.textSecondary}
           multiline
-          autoCapitalize="none"
-          autoCorrect={false}
-          spellCheck={false}
+          {...literalTextInput}
           style={[styles.input, { color: colors.text }]}
         />
       </Section>
