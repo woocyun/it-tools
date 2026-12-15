@@ -48,7 +48,11 @@ export function MathEvaluatorScreen() {
   const result = useMemo(() => evaluateLines(input, { angle }), [input, angle]);
   const multiline = input.trim().includes('\n');
   const status = describeResult(result, multiline);
-  const variables = result.kind === 'value' && multiline ? result.variables : [];
+  const variables = (result.kind === 'value' && multiline ? result.variables : [])
+    .filter(([name]) => status.kind !== 'value' || name !== status.label)
+    .map(([name, value]) => ({ name, ...formatValue(value) }));
+  const rounded =
+    (status.kind === 'value' && status.rounded) || variables.some((variable) => variable.shown !== variable.full);
 
   function insert(text: string) {
     const next = insertAt(input, selection, text);
@@ -103,7 +107,7 @@ export function MathEvaluatorScreen() {
       {status.kind === 'value' ? (
         <Section
           title="Result"
-          footer={status.rounded ? 'Rounded for display. Copying takes the full value.' : undefined}>
+          footer={rounded ? 'Rounded for display. Copying takes the full value.' : undefined}>
           <ValueRow
             label={status.label}
             value={status.shown}
@@ -111,20 +115,15 @@ export function MathEvaluatorScreen() {
             copied={copiedKey === 'result'}
             onCopy={() => copy('result', status.full)}
           />
-          {variables
-            .filter(([name]) => name !== status.label)
-            .map(([name, value]) => {
-              const { shown, full } = formatValue(value);
-              return (
-                <ValueRow
-                  key={name}
-                  label={name}
-                  value={shown}
-                  copied={copiedKey === `variable.${name}`}
-                  onCopy={() => copy(`variable.${name}`, full)}
-                />
-              );
-            })}
+          {variables.map(({ name, shown, full }) => (
+            <ValueRow
+              key={name}
+              label={name}
+              value={shown}
+              copied={copiedKey === `variable.${name}`}
+              onCopy={() => copy(`variable.${name}`, full)}
+            />
+          ))}
         </Section>
       ) : null}
 
