@@ -34,7 +34,7 @@ const OPTIONS_FOOTER =
 
 const INPUT_FOOTER =
   'Reads TOML 1.0. Tables become mappings and arrays of tables lists of mappings, in the order of the text. ' +
-  'Integers keep every digit, floats stay floats, such as 1.0, and dates become !!timestamp values. The YAML is version 1.2.';
+  'Integers keep every digit, floats stay floats, such as 1.0, and dates and offset date-times become !!timestamp values. The YAML is version 1.2.';
 
 export function TomlToYamlScreen() {
   const colors = useTheme();
