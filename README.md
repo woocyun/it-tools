@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Markdown to HTML | Converter | Converts CommonMark to HTML as you type, with GitHub's tables, strikethrough, task lists and autolinks as options, raw HTML escaped unless allowed, an optional full HTML document to copy, and a preview that runs no scripts and loads nothing from the internet |
 | YAML viewer | Development | Checks YAML 1.2 (or 1.1, for yes/no booleans and older octal) as you type, with every document in a stream, anchors, aliases and merge keys, and reprints it with a 2- or 4-space indent, keeping comments and numbers as written (large integers keep every digit), optionally with flow style expanded; shows errors with their line and column, warns about repeated keys and aliases that would expand into a huge document, and lets you explore its structure level by level |
 | XML formatter | Development | Checks XML for well-formedness as you type, with the line and column of each error and warnings for undeclared namespace prefixes, and pretty-prints it with 2 spaces, 4 spaces or a tab or minifies it, keeping the declaration, DOCTYPE, comments, CDATA sections and processing instructions as written, never changing text in mixed content or under `xml:space="preserve"`, optionally collapsing empty elements, never fetching external entities and stopping entity expansion before it can grow out of hand |
 | PDF signature checker | Crypto | Picks a PDF from Files and checks each digital signature in it on the device: whether the signed bytes still match (SHA-1 to SHA-512), whether the signature value is valid for the signer's certificate (RSA PKCS #1 v1.5 and PSS, ECDSA P-256, P-384 and P-521), and whether changes were added after signing; shows the signer, claimed time, reason, location and the certificates included. It does not check trust or revocation. Files up to 20 MB |
@@ -132,6 +133,8 @@ The password strength analyser bundles the 3,000 most common passwords from the 
 The bcrypt tool uses [bcrypt.js](https://github.com/dcodeIO/bcrypt.js) by Daniel Wirtz and contributors, released under the BSD-3-Clause license.
 
 The BIP39 generator bundles the English word list of [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) from the [Bitcoin Improvement Proposals](https://github.com/bitcoin/bips) repository, released under the MIT license, and uses @noble/hashes for its checksum and seed.
+
+The Markdown to HTML tool uses [markdown-it](https://github.com/markdown-it/markdown-it) by Vitaly Puzrin, Alex Kocharin and contributors, released under the MIT license, and shows its preview in [react-native-webview](https://github.com/react-native-webview/react-native-webview), released under the MIT license.
 
 The PDF signature checker uses [@noble/curves](https://github.com/paulmillr/noble-curves) by Paul Miller for ECDSA, audited pure-JavaScript cryptography released under the MIT license.
 
