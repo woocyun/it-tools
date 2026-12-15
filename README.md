@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Wi-Fi QR code generator | Images and videos | Makes a QR code that joins a Wi-Fi network, for WPA, WEP or open networks, hidden or not, and copies it as an image or text |
 | HTML entities | Web | Escapes text for HTML, only the characters that must be escaped or every character outside ASCII as named, decimal or hexadecimal references, and decodes every named and numeric character reference in the HTML Standard |
 | Crontab generator | Development | Describes a cron schedule in plain English and lists its next runs in the device's time zone, as Vixie cron and cronie read it, with presets and a builder |
 | Chmod calculator | Development | Works out Unix file permissions from read, write, execute and special-bit toggles, or from an octal or ls -l mode, and shows the octal and symbolic forms, the chmod commands and what the mode allows |
@@ -73,6 +74,7 @@ src/
   encoding/     Shared byte encodings: Base64, UTF-8, percent-encoding
   favorites/    Favorite tools, saved on the device
   json/         Shared JSON parser and printer that keep numbers as written
+  qr/           Shared QR code encoder and PNG writer
   theme/        Light and dark color roles
   tools/        One folder per tool, plus the registry
 ```
