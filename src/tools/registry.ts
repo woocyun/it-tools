@@ -12,6 +12,7 @@ import { htmlEntities } from './html-entities';
 import { httpStatusCodes } from './http-status-codes';
 import { ibanValidator } from './iban-validator';
 import { integerBaseConverter } from './integer-base-converter';
+import { ipv4AddressConverter } from './ipv4-address-converter';
 import { ipv4RangeExpander } from './ipv4-range-expander';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { ipv6UlaGenerator } from './ipv6-ula-generator';
@@ -49,6 +50,7 @@ const registered: readonly Tool[] = [
   httpStatusCodes,
   ibanValidator,
   integerBaseConverter,
+  ipv4AddressConverter,
   ipv4RangeExpander,
   ipv4SubnetCalculator,
   ipv6UlaGenerator,
