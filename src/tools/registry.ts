@@ -50,6 +50,7 @@ import type { Category, CategoryId, Tool } from './types';
 import { ulidGenerator } from './ulid-generator';
 import { urlEncoder } from './url-encoder';
 import { urlParser } from './url-parser';
+import { userAgentParser } from './user-agent-parser';
 import { uuidGenerator } from './uuid-generator';
 import { wifiQrCodeGenerator } from './wifi-qr-code-generator';
 import { xmlFormatter } from './xml-formatter';
@@ -110,6 +111,7 @@ const registered: readonly Tool[] = [
   ulidGenerator,
   urlEncoder,
   urlParser,
+  userAgentParser,
   uuidGenerator,
   wifiQrCodeGenerator,
   xmlFormatter,
