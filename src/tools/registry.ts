@@ -11,6 +11,7 @@ import { chronometer } from './chronometer';
 import { colorConverter } from './color-converter';
 import { crontabGenerator } from './crontab-generator';
 import { dateTimeConverter } from './date-time-converter';
+import { deviceInformation } from './device-information';
 import { dockerRunToCompose } from './docker-run-to-compose';
 import { emailNormalizer } from './email-normalizer';
 import { etaCalculator } from './eta-calculator';
@@ -55,6 +56,7 @@ import { rsaKeyPairGenerator } from './rsa-key-pair-generator';
 import { safelinkDecoder } from './safelink-decoder';
 import { slugify } from './slugify';
 import { sqlPrettify } from './sql-prettify';
+import { stringObfuscator } from './string-obfuscator';
 import { svgPlaceholderGenerator } from './svg-placeholder-generator';
 import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
@@ -93,6 +95,7 @@ const registered: readonly Tool[] = [
   colorConverter,
   crontabGenerator,
   dateTimeConverter,
+  deviceInformation,
   dockerRunToCompose,
   emailNormalizer,
   etaCalculator,
@@ -137,6 +140,7 @@ const registered: readonly Tool[] = [
   safelinkDecoder,
   slugify,
   sqlPrettify,
+  stringObfuscator,
   svgPlaceholderGenerator,
   temperatureConverter,
   textDiff,

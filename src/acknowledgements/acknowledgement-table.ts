@@ -373,12 +373,30 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "text": 5
   },
   {
+    "id": "package:expo-application@58.1.2",
+    "kind": "package",
+    "name": "expo-application",
+    "version": "58.1.2",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/application/",
+    "text": 5
+  },
+  {
     "id": "package:expo-asset@58.0.21",
     "kind": "package",
     "name": "expo-asset",
     "version": "58.0.21",
     "licence": "MIT",
     "url": "https://docs.expo.dev/versions/latest/sdk/asset/",
+    "text": 5
+  },
+  {
+    "id": "package:expo-battery@58.0.4",
+    "kind": "package",
+    "name": "expo-battery",
+    "version": "58.0.4",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/battery/",
     "text": 5
   },
   {
@@ -406,6 +424,15 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "58.0.9",
     "licence": "MIT",
     "url": "https://docs.expo.dev/versions/latest/sdk/crypto/",
+    "text": 5
+  },
+  {
+    "id": "package:expo-device@58.0.5",
+    "kind": "package",
+    "name": "expo-device",
+    "version": "58.0.5",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/device/",
     "text": 5
   },
   {
@@ -460,6 +487,15 @@ export const ACKNOWLEDGEMENTS: readonly Acknowledgement[] = [
     "version": "58.0.17",
     "licence": "MIT",
     "url": "https://docs.expo.dev/versions/latest/sdk/linking",
+    "text": 5
+  },
+  {
+    "id": "package:expo-localization@58.0.5",
+    "kind": "package",
+    "name": "expo-localization",
+    "version": "58.0.5",
+    "licence": "MIT",
+    "url": "https://docs.expo.dev/versions/latest/sdk/localization/",
     "text": 5
   },
   {
