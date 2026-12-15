@@ -1,0 +1,90 @@
+{
+  "packageFallbacks": {
+    "@react-native-community/slider": {
+      "file": "react-native-slider.txt",
+      "note": "The package does not ship its licence; this is LICENSE.md from its repository, https://github.com/callstack/react-native-slider."
+    },
+    "standard-navigation": {
+      "file": "standard-navigation.txt",
+      "note": "The package does not ship its licence; this is LICENSE from its repository, https://github.com/react-navigation/standard-navigation."
+    },
+    "expo-router": {
+      "sameAs": "expo",
+      "note": "The package does not ship its licence; it comes from the Expo repository, under the licence shown here."
+    },
+    "metro-runtime": {
+      "sameAs": "react-native",
+      "note": "The package does not ship its licence; Metro is released by Meta under the same MIT licence as React Native, shown here."
+    },
+    "@react-native/*": {
+      "sameAs": "react-native",
+      "note": "The package does not ship its licence; it comes from the React Native repository, under the licence shown here."
+    }
+  },
+  "dataSets": [
+    {
+      "id": "data:seclists",
+      "name": "SecLists common passwords",
+      "usedFor": "Password strength analyser",
+      "url": "https://github.com/danielmiessler/SecLists",
+      "licence": "MIT",
+      "file": "seclists.txt",
+      "version": {
+        "label": "Commit",
+        "from": "src/tools/password-strength-analyser/common-passwords.ts",
+        "pattern": "at commit ([0-9a-f]{7})"
+      },
+      "note": "The 3,000 most common passwords from xato-net-10-million-passwords-10000.txt."
+    },
+    {
+      "id": "data:whatwg-entities",
+      "name": "HTML named character references",
+      "usedFor": "HTML entities",
+      "url": "https://html.spec.whatwg.org/entities.json",
+      "licence": "BSD-3-Clause",
+      "file": "whatwg-html.txt",
+      "version": {
+        "label": "Last modified",
+        "from": "src/tools/html-entities/entity-table.ts",
+        "pattern": "as last modified on (\\d{4}-\\d{2}-\\d{2})"
+      },
+      "note": "From the WHATWG HTML Living Standard, which is licensed under CC BY 4.0; portions incorporated into source code, such as this table, are licensed under the BSD 3-Clause License instead."
+    },
+    {
+      "id": "data:ieee-mac",
+      "name": "IEEE MAC address registries",
+      "usedFor": "MAC address lookup",
+      "url": "https://standards.ieee.org/products-programs/regauth/",
+      "licence": "Public listing",
+      "version": {
+        "label": "Downloaded",
+        "from": "src/tools/mac-address-lookup/vendor-table.ts",
+        "pattern": "VENDOR_DATA_DATE: string = '(\\d{4}-\\d{2}-\\d{2})'"
+      },
+      "note": "Organization names from the IEEE Registration Authority's public MA-L, MA-M and MA-S listings. The IEEE publishes them for lookup and states no licence."
+    },
+    {
+      "id": "data:bip39-english",
+      "name": "BIP39 English word list",
+      "usedFor": "BIP39 generator",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt",
+      "licence": "MIT",
+      "file": "bip39.txt",
+      "version": {
+        "label": "Commit",
+        "from": "src/tools/bip39-generator/english-wordlist.ts",
+        "pattern": "at commit ([0-9a-f]{7})"
+      },
+      "note": "The 2,048 words of BIP39 from the Bitcoin Improvement Proposals repository. BIP39 states its licence as MIT without a copyright line; the MIT text here names the BIP's authors."
+    }
+  ],
+  "credits": [
+    {
+      "id": "credit:it-tools",
+      "name": "IT Tools",
+      "url": "https://github.com/CorentinTh/it-tools",
+      "licence": "GPL-3.0",
+      "note": "The idea and the catalogue of tools are inspired by IT Tools by Corentin Thomasset, a web app released under the GPL-3.0 license. This app is an independent implementation and contains none of its code."
+    }
+  ]
+}
