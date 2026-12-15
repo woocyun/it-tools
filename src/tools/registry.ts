@@ -24,6 +24,7 @@ import { jsonToCsv } from './json-to-csv';
 import { jsonToXml } from './json-to-xml';
 import { jsonToYaml } from './json-to-yaml';
 import { jwtParser } from './jwt-parser';
+import { listConverter } from './list-converter';
 import { macAddressGenerator } from './mac-address-generator';
 import { macAddressLookup } from './mac-address-lookup';
 import { markdownToHtml } from './markdown-to-html';
@@ -80,6 +81,7 @@ const registered: readonly Tool[] = [
   jsonToXml,
   jsonToYaml,
   jwtParser,
+  listConverter,
   macAddressGenerator,
   macAddressLookup,
   markdownToHtml,

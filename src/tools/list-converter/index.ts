@@ -1,0 +1,36 @@
+import type { Tool } from '../types';
+import { ListConverterScreen } from './screen';
+
+export const listConverter: Tool = {
+  id: 'list-converter',
+  name: 'List converter',
+  category: 'converter',
+  summary: 'Split, sort, dedupe and rejoin a list',
+  keywords: [
+    'list',
+    'lines',
+    'items',
+    'join',
+    'split',
+    'sort',
+    'dedupe',
+    'duplicates',
+    'unique',
+    'reverse',
+    'trim',
+    'separator',
+    'delimiter',
+    'comma',
+    'quote',
+    'array',
+    'json',
+    'sql',
+    'in',
+    'markdown',
+    'bullet',
+    'csv',
+    'natural',
+  ],
+  icon: 'list.bullet.clipboard',
+  Screen: ListConverterScreen,
+};
