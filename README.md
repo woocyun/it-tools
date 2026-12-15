@@ -1,0 +1,75 @@
+# IT Tools for iOS
+
+A free, offline toolbox of small utilities for developers and people who work in IT, as a native iOS app.
+
+Every tool runs on the device. The app has no accounts, ads or analytics, collects no data and makes no network requests.
+
+## Tools
+
+| Tool | Category | What it does |
+| --- | --- | --- |
+| UUID generator | Crypto | Generates version 4 (random) and version 7 (time-ordered) UUIDs |
+| IPv4 subnet calculator | Network | Shows the network, netmask, host range and size of a CIDR block |
+
+## Development
+
+The app is built with [Expo](https://expo.dev) and TypeScript, and targets iOS only.
+
+You need Node.js 22.13 or later and, to run it in the simulator, Xcode.
+
+```bash
+npm install
+```
+
+```bash
+npm run ios
+```
+
+`npm run ios` starts the development server and opens the app in the iOS simulator. To use a phone instead, run `npm start` and scan the QR code with the camera; the app opens in [Expo Go](https://expo.dev/go).
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | Starts the development server |
+| `npm run ios` | Starts the server and opens the iOS simulator |
+| `npm test` | Runs the unit tests |
+| `npm run typecheck` | Checks types |
+| `npm run lint` | Runs ESLint |
+
+Pull requests run the typecheck, lint and tests in GitHub Actions.
+
+## Project layout
+
+```
+src/
+  app/          Screens and navigation (Expo Router, file-based)
+  components/   Shared UI: sections, rows, controls
+  favorites/    Favorite tools, saved on the device
+  theme/        Light and dark color roles
+  tools/        One folder per tool, plus the registry
+```
+
+Light and dark appearance follow the system setting. Colors are defined once, as named roles, in `src/theme/colors.ts`.
+
+## Adding a tool
+
+Each tool lives in its own folder under `src/tools/`:
+
+```
+src/tools/my-tool/
+  index.ts        The tool's definition: id, name, category, icon, screen
+  my-tool.ts      The logic, as plain functions with no UI
+  my-tool.test.ts Tests for the logic
+  screen.tsx      The screen, built from the shared components
+```
+
+Then add the tool to the list in `src/tools/registry.ts`. It appears in its category, in search and can be made a favorite with no further wiring.
+
+A tool's `id` is used in routes and in saved favorites, so it should not change once released.
+
+## Credits
+
+The idea and the catalogue of tools are inspired by [IT Tools](https://github.com/CorentinTh/it-tools) by Corentin Thomasset, a web app released under the GPL-3.0 license. This project is an independent implementation and contains none of its code.
+
+## License
+
+[MIT](LICENSE)
