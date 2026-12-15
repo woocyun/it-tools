@@ -15,6 +15,7 @@ const NONE: Options = {
   removeTags: false,
   tagsForAllDomains: false,
   gmailDots: false,
+  protonSeparators: false,
   googlemail: false,
   asciiDomain: false,
   dedupe: false,
@@ -95,7 +96,7 @@ describe('sub-address tags', () => {
 
   it('removes +tag at iCloud, Fastmail and Proton', () => {
     for (const domain of ['icloud.com', 'me.com', 'mac.com', 'fastmail.com', 'fastmail.fm', 'proton.me', 'protonmail.com', 'protonmail.ch', 'pm.me']) {
-      expect(norm(`someone.example+shop@${domain}`)).toBe(`someone.example@${domain}`);
+      expect(norm(`someone.example+shop@${domain}`, { protonSeparators: false })).toBe(`someone.example@${domain}`);
     }
   });
 
@@ -154,6 +155,69 @@ describe('Gmail dots', () => {
 
   it('applies with the tag removed', () => {
     expect(norm('Some.One+Promo@GMAIL.com')).toBe('someone@gmail.com');
+  });
+});
+
+describe('Proton user names', () => {
+  const PROTON = ['proton.me', 'protonmail.com', 'protonmail.ch', 'pm.me'];
+
+  it('removes each of . _ and -', () => {
+    expect(norm('some.one@proton.me')).toBe('someone@proton.me');
+    expect(norm('some_one@proton.me')).toBe('someone@proton.me');
+    expect(norm('some-one@proton.me')).toBe('someone@proton.me');
+    expect(norm('s.o_m-e.o_n-e@proton.me')).toBe('someone@proton.me');
+  });
+
+  it('applies at every Proton domain', () => {
+    for (const domain of PROTON) expect(norm(`Some.One_Ex-ample@${domain}`)).toBe(`someoneexample@${domain}`);
+  });
+
+  it('applies with the +tag removed, including separators inside the tag', () => {
+    expect(norm('some.one+news@proton.me')).toBe('someone@proton.me');
+    expect(norm('some_one+my-list.a@pm.me')).toBe('someone@pm.me');
+    expect(norm('some-one+tag@protonmail.ch', { removeTags: false })).toBe('someone+tag@protonmail.ch');
+  });
+
+  it('leaves custom domains and other providers alone', () => {
+    expect(norm('some.one_ex-ample@example.com')).toBe('some.one_ex-ample@example.com');
+    expect(norm('some.one_ex-ample@proton.example')).toBe('some.one_ex-ample@proton.example');
+    expect(norm('some_one-ex@gmail.com')).toBe('some_one-ex@gmail.com');
+    expect(norm('some.one_ex-ample@fastmail.com')).toBe('some.one_ex-ample@fastmail.com');
+  });
+
+  it('is separate from the Gmail switch, and can be turned off', () => {
+    expect(norm('some.one@proton.me', { gmailDots: false })).toBe('someone@proton.me');
+    expect(norm('some.one@gmail.com', { protonSeparators: false })).toBe('someone@gmail.com');
+    for (const domain of PROTON) {
+      expect(norm(`some.one_ex-ample@${domain}`, { protonSeparators: false })).toBe(`some.one_ex-ample@${domain}`);
+    }
+  });
+
+  it('keeps a user name that would have nothing left', () => {
+    expect(norm('-_-@proton.me')).toBe('-_-@proton.me');
+  });
+
+  it('says which characters were removed', () => {
+    expect(normalizeAddress('some.one+x@proton.me', DEFAULT_OPTIONS)).toMatchObject({
+      ok: true,
+      provider: { name: 'Proton Mail' },
+      changes: ['+tag removed', 'dots removed'],
+    });
+    expect(normalizeAddress('so_me-one.x@pm.me', DEFAULT_OPTIONS)).toMatchObject({
+      changes: ['dots, underscores and hyphens removed'],
+    });
+    expect(normalizeAddress('so_me-one@pm.me', DEFAULT_OPTIONS)).toMatchObject({
+      changes: ['underscores and hyphens removed'],
+    });
+  });
+
+  it('de-duplicates variants of one user name', () => {
+    const result = normalizeAll(
+      'Some.One@proton.me\nsome_one+shop@proton.me\nsome-one@proton.me\nsomeone@proton.me\nsome.one@pm.me',
+      DEFAULT_OPTIONS,
+    );
+    expect(result.addresses).toEqual(['someone@proton.me', 'someone@pm.me']);
+    expect(result.duplicates).toBe(3);
   });
 });
 

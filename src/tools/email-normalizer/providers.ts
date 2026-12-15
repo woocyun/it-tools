@@ -18,10 +18,16 @@
 // - Fastmail: `user+tag@` reaches `user@` on every Fastmail domain.
 //   https://www.fastmail.help/hc/en-us/articles/360060591053-Plus-addressing-and-subdomain-addressing
 //   Its subdomain addressing (`tag@user.fastmail.com`) is not normalized here.
-// - Proton Mail: `user+anything@` reaches the inbox.
+// - Proton Mail: `user+anything@` reaches the inbox (plus aliases).
 //   https://proton.me/support/addresses-and-aliases
-//   https://proton.me/support/change-username also says Proton treats `.`, `_`
-//   and `-` in user names as transparent; this tool removes dots at Gmail only.
+//   `.`, `_` and `-` in a user name are transparent: user.name and user_name
+//   are the same user name as username.
+//   https://proton.me/support/change-username
+//   The same user name is used on all four Proton domains (the addresses page
+//   lists them; https://proton.me/support/pm-me-addresses shows one user name
+//   at protonmail.com and pm.me), so the rule is given to all four. Addresses
+//   on a custom domain hosted at Proton cannot be told from the address and
+//   are left alone.
 // - Yahoo Mail: disposable addresses are `nickname-keyword@yahoo.com`, where the
 //   nickname is chosen once and is not the account's user name.
 //   https://help.yahoo.com/kb/SLN36718.html
@@ -29,36 +35,44 @@
 //   nickname; it does not give the account's main address. Only yahoo.com is
 //   documented.
 
+/** The options that switch a provider's ignored characters on and off. */
+export type IgnoredCharactersOption = 'gmailDots' | 'protonSeparators';
+
 export type Provider = {
   name: string;
   domains: readonly string[];
   /** The character that starts a sub-address tag. */
   tagSeparator: '+' | '-';
-  /** Whether dots before the @ are ignored. */
-  ignoresDots: boolean;
+  /** Characters the provider ignores before the @, and the option that removes them. */
+  ignores?: { characters: readonly string[]; option: IgnoredCharactersOption };
   /** Whether the provider documents its tag rule. */
   documented: boolean;
 };
 
 export const PROVIDERS: readonly Provider[] = [
-  { name: 'Gmail', domains: ['gmail.com', 'googlemail.com'], tagSeparator: '+', ignoresDots: true, documented: true },
+  {
+    name: 'Gmail',
+    domains: ['gmail.com', 'googlemail.com'],
+    tagSeparator: '+',
+    ignores: { characters: ['.'], option: 'gmailDots' },
+    documented: true,
+  },
   {
     name: 'Outlook.com',
     domains: ['outlook.com', 'hotmail.com', 'live.com', 'msn.com'],
     tagSeparator: '+',
-    ignoresDots: false,
     documented: true,
   },
-  { name: 'iCloud Mail', domains: ['icloud.com', 'me.com', 'mac.com'], tagSeparator: '+', ignoresDots: false, documented: false },
-  { name: 'Fastmail', domains: ['fastmail.com', 'fastmail.fm'], tagSeparator: '+', ignoresDots: false, documented: true },
+  { name: 'iCloud Mail', domains: ['icloud.com', 'me.com', 'mac.com'], tagSeparator: '+', documented: false },
+  { name: 'Fastmail', domains: ['fastmail.com', 'fastmail.fm'], tagSeparator: '+', documented: true },
   {
     name: 'Proton Mail',
     domains: ['proton.me', 'protonmail.com', 'protonmail.ch', 'pm.me'],
     tagSeparator: '+',
-    ignoresDots: false,
+    ignores: { characters: ['.', '_', '-'], option: 'protonSeparators' },
     documented: true,
   },
-  { name: 'Yahoo Mail', domains: ['yahoo.com'], tagSeparator: '-', ignoresDots: false, documented: true },
+  { name: 'Yahoo Mail', domains: ['yahoo.com'], tagSeparator: '-', documented: true },
 ];
 
 const BY_DOMAIN = new Map(PROVIDERS.flatMap((provider) => provider.domains.map((domain) => [domain, provider] as const)));

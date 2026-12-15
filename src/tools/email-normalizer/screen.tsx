@@ -97,6 +97,12 @@ export function EmailNormalizerScreen() {
       </Section>
 
       <Section
+        title="Proton"
+        footer="Proton ignores dots, underscores and hyphens in user names at proton.me, protonmail.com, protonmail.ch and pm.me. Custom domains hosted at Proton keep them.">
+        <SwitchRow label="Remove . _ - at Proton" value={options.protonSeparators} onChange={set('protonSeparators')} />
+      </Section>
+
+      <Section
         title="Domain and list"
         footer={'An internationalized domain such as b\u00fccher.example is written in its ASCII (Punycode) form, xn--bcher-kva.example, so both spellings compare equal.'}>
         <SwitchRow label="Domain in ASCII (Punycode)" value={options.asciiDomain} onChange={set('asciiDomain')} />
