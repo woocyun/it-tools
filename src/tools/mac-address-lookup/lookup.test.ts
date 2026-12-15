@@ -14,6 +14,7 @@ import { MA_L, MA_M, MA_S, NAMES, VENDOR_DATA_DATE } from './vendor-table';
 
 // A small table in the generated format. Strings are split at odd places on purpose: only their concatenation counts.
 const fixture = buildVendorTable({
+  VENDOR_DATA_DATE: '2026-01-02',
   NAMES: ['Example Phones\nIEEE Registration Authority\nExample Sensors\nExam', 'ple Cameras\nFirst\tSecond\nICANN\n'],
   MA_L: ['00005E005001B63000', '0800', '3000470B3D5001C85CE2001'],
   MA_M: ['C85CE27002'],
@@ -205,6 +206,7 @@ describe('the generated table', () => {
 
   it('records the download date', () => {
     expect(VENDOR_DATA_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(real.date).toBe(VENDOR_DATA_DATE);
   });
 
   it.each([

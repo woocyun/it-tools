@@ -4,7 +4,7 @@
 // 2026-12-14. Only each assignment and its organization's name are kept; postal addresses are left out.
 
 /** The day the registries were downloaded. */
-export const VENDOR_DATA_DATE = '2026-12-14';
+export const VENDOR_DATA_DATE: string = '2026-12-14';
 
 /**
  * The 31,017 distinct organization names, the most used first, each followed by '\n'; join the strings with ''.

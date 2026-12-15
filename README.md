@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| MAC address lookup | Network | Finds the organization a MAC address or its first octets were assigned to, offline, in the IEEE's MA-L (OUI), MA-M and MA-S registries, matching the longest prefix, explains the first octet's unicast/multicast and global/local bits, and writes the address with colons, hyphens, Cisco dots or plain hex |
 | MAC address generator | Network | Generates up to 100 random MAC addresses from a secure random source, locally administered unicast by default or keeping a prefix such as an OUI, with a choice of separator, Cisco dots included, and letter case |
 | IPv4 address converter | Network | Converts an IPv4 address between dotted decimal, a decimal number, hexadecimal, dotted hex, binary and its IPv4-mapped IPv6 forms, detecting the form typed, and shows what kind of address it is from the IANA special-purpose registry |
 | IPv6 ULA generator | Network | Generates a random unique local IPv6 /48 prefix (RFC 4193) from a secure random source or the RFC's SHA-1 method, with its first and last /64 subnets, and checks an existing prefix or address, showing its Global ID and subnet ID |

@@ -18,9 +18,11 @@ export const MIN_DIGITS = 6;
 const INDEX_DIGITS = 3;
 
 /** The data of `vendor-table.ts`, or a smaller table of the same shape for tests. */
-export type VendorData = Pick<typeof GeneratedTable, 'NAMES' | 'MA_L' | 'MA_M' | 'MA_S'>;
+export type VendorData = Pick<typeof GeneratedTable, 'VENDOR_DATA_DATE' | 'NAMES' | 'MA_L' | 'MA_M' | 'MA_S'>;
 
 export type VendorTable = {
+  /** The day the registries were downloaded, `YYYY-MM-DD`. */
+  date: string;
   names: readonly string[];
   /** Per registry, the sorted fixed-width records joined into one string. */
   records: Readonly<Record<RegistryId, string>>;
@@ -30,7 +32,7 @@ export type VendorTable = {
 export function buildVendorTable(data: VendorData): VendorTable {
   const names = data.NAMES.join('').split('\n');
   names.pop();
-  return { names, records: { 'MA-L': data.MA_L.join(''), 'MA-M': data.MA_M.join(''), 'MA-S': data.MA_S.join('') } };
+  return { date: data.VENDOR_DATA_DATE, names, records: { 'MA-L': data.MA_L.join(''), 'MA-M': data.MA_M.join(''), 'MA-S': data.MA_S.join('') } };
 }
 
 let loaded: VendorTable | undefined;
