@@ -53,6 +53,15 @@ describe('wordCases', () => {
     expect(toCase('καλημέρα κόσμε', 'constant')).toBe('ΚΑΛΗΜΈΡΑ_ΚΌΣΜΕ');
   });
 
+  it('ends a lowercase Greek word in a final sigma', () => {
+    // Hermes, which runs the app, lowercases every capital sigma to the medial form. Inputs that already have
+    // that form check the correction in any engine.
+    expect(toCase('Κοσμοσ και', 'snake')).toBe('κοσμος_και');
+    expect(toCase('κοσμοσ', 'title')).toBe('Κοσμος');
+    expect(toCase('ΚΟΣΜΟΣ, σ!', 'lower')).toBe('κοσμος, σ!');
+    expect(toCase('ΚΟΣΜΟΣ', 'inverted')).toBe('κοσμος');
+  });
+
   it('passes characters without case through', () => {
     expect(toCase('你好 world', 'camel')).toBe('你好World');
     expect(toCase('ship 🚀 it', 'kebab')).toBe('ship-🚀-it');

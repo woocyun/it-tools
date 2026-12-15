@@ -22,7 +22,7 @@ export type CaseResult = { id: CaseId; name: string; value: string };
 
 /** Cases that change only the letters, leaving spaces, punctuation and everything else as typed. */
 const LETTER_CASES: readonly { id: CaseId; name: string; convert: (text: string) => string }[] = [
-  { id: 'lower', name: 'lowercase', convert: (text) => text.toLowerCase() },
+  { id: 'lower', name: 'lowercase', convert: lower },
   { id: 'upper', name: 'UPPERCASE', convert: (text) => text.toUpperCase() },
   { id: 'alternating', name: 'aLtErNaTiNg CaSe', convert: alternate },
   { id: 'inverted', name: 'iNVERTED cASE', convert: invert },
@@ -72,11 +72,21 @@ export function toCase(text: string, id: CaseId): string {
 }
 
 const LINE_BREAK = /(\r\n|\r|\n)/;
+/** A Greek small sigma at the end of a word: after a letter, and not before another letter or a combining mark. */
+const FINAL_SIGMA = /(\p{L}\p{M}*)\u03C3(?![\p{L}\p{M}])/gu;
 const UPPER = /\p{Lu}/u;
 const LOWER = /\p{Ll}/u;
 
-function lower(word: string): string {
-  return word.toLowerCase();
+/**
+ * Lowercase, with a sigma at the end of a Greek word written as the final form. `toLowerCase` does that in most
+ * engines, but not in Hermes, which runs the app.
+ */
+function lower(text: string): string {
+  return withFinalSigma(text.toLowerCase());
+}
+
+function withFinalSigma(text: string): string {
+  return text.replace(FINAL_SIGMA, '$1\u03C2');
 }
 
 function upper(word: string): string {
@@ -86,7 +96,7 @@ function upper(word: string): string {
 /** The first character in uppercase and the rest in lowercase. A word starting with a digit is all lowercase. */
 function capitalize(word: string): string {
   const [first = '', ...rest] = Array.from(word);
-  return first.toUpperCase() + rest.join('').toLowerCase();
+  return withFinalSigma(first.toUpperCase() + rest.join('').toLowerCase());
 }
 
 /** Lowercase and uppercase letters in turn, starting with lowercase. Characters without case are skipped. */
@@ -102,9 +112,10 @@ function alternate(text: string): string {
 
 /** Uppercase letters made lowercase and lowercase letters made uppercase. */
 function invert(text: string): string {
-  return Array.from(text, (char) => {
+  const inverted = Array.from(text, (char) => {
     if (UPPER.test(char)) return char.toLowerCase();
     if (LOWER.test(char)) return char.toUpperCase();
     return char;
   }).join('');
+  return withFinalSigma(inverted);
 }
