@@ -1,6 +1,7 @@
 import { base64Text } from './base64-text';
 import { basicAuthGenerator } from './basic-auth-generator';
 import { bcrypt } from './bcrypt';
+import { bip39Generator } from './bip39-generator';
 import { caseConverter } from './case-converter';
 import { categories } from './categories';
 import { chmodCalculator } from './chmod-calculator';
@@ -47,6 +48,7 @@ const registered: readonly Tool[] = [
   base64Text,
   basicAuthGenerator,
   bcrypt,
+  bip39Generator,
   caseConverter,
   chmodCalculator,
   colorConverter,
