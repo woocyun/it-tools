@@ -16,8 +16,8 @@ import {
   msFromFields,
   pad,
   WEEKDAY_NAMES,
-} from './calendar';
-import { formatOffset, fromZoned, type TimeZone, toZoned } from './zone';
+} from '@/date/calendar';
+import { formatOffset, fromZoned, type TimeZone, toZoned } from '@/date/zone';
 
 export type FormatId =
   | 'iso'

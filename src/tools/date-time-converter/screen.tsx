@@ -27,8 +27,8 @@ import {
   type Parsed,
   parseDateTime,
 } from './date-time';
-import { deviceTimeZone } from './device-zone';
-import { formatOffset, type TimeZone } from './zone';
+import { deviceTimeZone } from '@/date/device-zone';
+import { formatOffset, type TimeZone } from '@/date/zone';
 
 const FORMAT_OPTIONS: readonly { value: InputFormatId; label: string }[] = [
   { value: 'auto', label: 'Automatic' },
