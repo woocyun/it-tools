@@ -7,6 +7,6 @@ export const textStatistics: Tool = {
   category: 'text',
   summary: 'Count characters, words, lines and bytes',
   keywords: ['count', 'counter', 'length', 'size', 'letters', 'characters', 'words', 'sentences', 'paragraphs', 'utf-8', 'utf8', 'wc'],
-  icon: 'textformat.123',
+  icon: 'chart.bar.doc.horizontal',
   Screen: TextStatisticsScreen,
 };

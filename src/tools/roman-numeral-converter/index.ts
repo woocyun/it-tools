@@ -7,6 +7,6 @@ export const romanNumeralConverter: Tool = {
   category: 'converter',
   summary: 'Convert numbers to Roman numerals and back',
   keywords: ['roman', 'numerals', 'latin', 'number', 'year', 'date', 'clock'],
-  icon: 'building.columns',
+  icon: 'laurel.leading',
   Screen: RomanNumeralConverterScreen,
 };

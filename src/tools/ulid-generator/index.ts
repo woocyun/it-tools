@@ -7,6 +7,6 @@ export const ulidGenerator: Tool = {
   category: 'crypto',
   summary: 'Sortable identifiers that begin with the time',
   keywords: ['identifier', 'unique', 'random', 'sortable', 'lexicographic', 'timestamp', 'base32', 'crockford'],
-  icon: 'list.number',
+  icon: 'arrow.up.arrow.down.square',
   Screen: UlidGeneratorScreen,
 };
