@@ -23,6 +23,7 @@ export default function SettingsScreen() {
         title="About"
         footer="Every tool runs on this device. The app collects no data and makes no network requests.">
         <ListRow title="Version" trailing={<Value>{Constants.expoConfig?.version ?? '—'}</Value>} />
+        <ListRow title="Acknowledgements" href="/settings/acknowledgements" />
       </Section>
     </Screen>
   );
