@@ -10,6 +10,7 @@ import { jsonFormatter } from './json-formatter';
 import { jwtParser } from './jwt-parser';
 import { percentageCalculator } from './percentage-calculator';
 import { qrCodeGenerator } from './qr-code-generator';
+import { regexTester } from './regex-tester';
 import { romanNumeralConverter } from './roman-numeral-converter';
 import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
@@ -33,6 +34,7 @@ const registered: readonly Tool[] = [
   jwtParser,
   percentageCalculator,
   qrCodeGenerator,
+  regexTester,
   romanNumeralConverter,
   temperatureConverter,
   textDiff,
