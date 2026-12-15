@@ -1,3 +1,5 @@
+import { queryWords } from '@/search/words';
+
 import { classNames, statusClass, type StatusClass, type StatusCode } from './codes';
 
 /** A word of the query that is part of a code, such as `4`, `40`, `404`, or `4xx`. */
@@ -30,7 +32,7 @@ function searchText(status: StatusCode): string {
  * names, description, specification or class. An empty query matches every code.
  */
 export function searchCodes(codes: readonly StatusCode[], query: string): StatusCode[] {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const words = queryWords(query);
   if (words.length === 0) return [...codes];
   return codes.filter((status) => {
     const code = String(status.code);
