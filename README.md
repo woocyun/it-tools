@@ -9,6 +9,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 | Tool | Category | What it does |
 | --- | --- | --- |
 | JSON diff | Web | Compares two JSON documents as data, at any depth and whatever their key order or number format, matching array items by position or by content, and copies the differences as a JSON Patch (RFC 6902) or as text |
+| BIP39 generator | Crypto | Generates BIP39 recovery phrases of 12 to 24 words from a secure random source, on the device, converts entropy in hex to a phrase and back, checks a typed phrase (unknown words with the closest list entry, word count and checksum) and derives the 512-bit seed with an optional passphrase, using the bundled English word list |
 | RSA key pair generator | Crypto | Generates a 2048-, 3072- or 4096-bit RSA key pair on the device from its secure random source (e = 65537, Miller-Rabin primes), as a PKCS #8 private key and SubjectPublicKeyInfo public key in PEM, an OpenSSH public key line with an editable comment, and its SHA-256 fingerprint as `ssh-keygen -l` prints it; the key is never stored |
 | Text encryption | Crypto | Encrypts text with a passphrase and decrypts it again, on the device: AES-256-GCM with a key from PBKDF2-HMAC-SHA-256 and a random salt and nonce, in one self-describing Base64 string that detects a wrong passphrase or any change, and optionally the unauthenticated format of `openssl enc -aes-256-cbc -pbkdf2` |
 | Bcrypt | Crypto | Hashes a password with bcrypt on the device, at a cost factor from 4 to 16 with a random 16-byte salt from a secure source, timing each hash, and checks a password against a $2a$, $2b$ or $2y$ hash, warning when the password is longer than the 72 bytes bcrypt reads |
@@ -122,6 +123,8 @@ The idea and the catalogue of tools are inspired by [IT Tools](https://github.co
 The password strength analyser bundles the 3,000 most common passwords from the `xato-net-10-million-passwords-10000.txt` list of [SecLists](https://github.com/danielmiessler/SecLists) by Daniel Miessler, released under the MIT license.
 
 The bcrypt tool uses [bcrypt.js](https://github.com/dcodeIO/bcrypt.js) by Daniel Wirtz and contributors, released under the BSD-3-Clause license.
+
+The BIP39 generator bundles the English word list of [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) from the [Bitcoin Improvement Proposals](https://github.com/bitcoin/bips) repository, released under the MIT license, and uses @noble/hashes for its checksum and seed.
 
 The text encryption tool uses [@noble/ciphers](https://github.com/paulmillr/noble-ciphers) and [@noble/hashes](https://github.com/paulmillr/noble-hashes) by Paul Miller, audited pure-JavaScript cryptography released under the MIT license.
 
