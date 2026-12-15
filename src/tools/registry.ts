@@ -7,6 +7,7 @@ import { crontabGenerator } from './crontab-generator';
 import { dateTimeConverter } from './date-time-converter';
 import { hashText } from './hash-text';
 import { hmacGenerator } from './hmac-generator';
+import { htmlEntities } from './html-entities';
 import { httpStatusCodes } from './http-status-codes';
 import { ibanValidator } from './iban-validator';
 import { integerBaseConverter } from './integer-base-converter';
@@ -37,6 +38,7 @@ const registered: readonly Tool[] = [
   dateTimeConverter,
   hashText,
   hmacGenerator,
+  htmlEntities,
   httpStatusCodes,
   ibanValidator,
   integerBaseConverter,
