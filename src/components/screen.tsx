@@ -38,7 +38,14 @@ const styles = StyleSheet.create({
   scroll: {
     overflow: 'visible',
   },
+  // Out of the layout flow, because a scroll view that is not clipped passes its own
+  // height down as a limit. Text taller than that would be measured too short, and the
+  // end of it could not be scrolled to.
   content: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 32,

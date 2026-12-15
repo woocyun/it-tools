@@ -4,6 +4,7 @@ import { hashText } from './hash-text';
 import { hmacGenerator } from './hmac-generator';
 import { integerBaseConverter } from './integer-base-converter';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
+import { jsonFormatter } from './json-formatter';
 import { percentageCalculator } from './percentage-calculator';
 import { romanNumeralConverter } from './roman-numeral-converter';
 import { textStatistics } from './text-statistics';
@@ -20,6 +21,7 @@ const registered: readonly Tool[] = [
   hmacGenerator,
   integerBaseConverter,
   ipv4SubnetCalculator,
+  jsonFormatter,
   percentageCalculator,
   romanNumeralConverter,
   textStatistics,
