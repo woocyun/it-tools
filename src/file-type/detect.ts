@@ -49,14 +49,14 @@ const MP3 = type('audio/mpeg', 'MP3 audio', 'mp3');
 const FLAC = type('audio/flac', 'FLAC audio', 'flac');
 const OGG = type('audio/ogg', 'Ogg audio', 'ogg');
 const WAV = type('audio/wav', 'WAV audio', 'wav');
-const AIFF = type('audio/aiff', 'AIFF audio', 'aiff');
+const AIFF = type('audio/x-aiff', 'AIFF audio', 'aiff');
 const MIDI = type('audio/midi', 'MIDI file', 'mid');
 const M4A = type('audio/mp4', 'MPEG-4 audio', 'm4a');
 const MP4 = type('video/mp4', 'MPEG-4 video', 'mp4');
 const MOV = type('video/quicktime', 'QuickTime video', 'mov');
 const AVI = type('video/x-msvideo', 'AVI video', 'avi');
 const WEBM = type('video/webm', 'WebM video', 'webm');
-const MKV = type('video/x-matroska', 'Matroska video', 'mkv');
+const MKV = type('video/matroska', 'Matroska video', 'mkv');
 const WOFF = type('font/woff', 'WOFF font', 'woff');
 const WOFF2 = type('font/woff2', 'WOFF2 font', 'woff2');
 const TTF = type('font/ttf', 'TrueType font', 'ttf');
@@ -83,7 +83,7 @@ const BY_EXTENSION: Record<string, FileType> = {
   toml: type('application/toml', 'TOML', 'toml'),
   ics: type('text/calendar', 'Calendar', 'ics'),
   vcf: type('text/vcard', 'Contact card', 'vcf'),
-  pem: type('application/x-pem-file', 'PEM file', 'pem'),
+  pem: type('application/x-x509-ca-cert', 'PEM file', 'pem'),
   crt: type('application/x-x509-ca-cert', 'Certificate', 'crt'),
   cer: type('application/pkix-cert', 'Certificate', 'cer'),
   der: type('application/x-x509-ca-cert', 'Certificate', 'der'),
@@ -105,7 +105,7 @@ const BY_EXTENSION: Record<string, FileType> = {
   jpeg: JPEG,
   jpe: JPEG,
   tif: TIFF,
-  heics: HEIC,
+  heics: type('image/heic-sequence', 'HEIC image sequence', 'heics'),
   mpeg: type('video/mpeg', 'MPEG video', 'mpeg'),
   m4v: type('video/x-m4v', 'MPEG-4 video', 'm4v'),
   aac: type('audio/aac', 'AAC audio', 'aac'),
@@ -263,12 +263,28 @@ export function isPreviewableImage(mime: string): boolean {
   return ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/bmp', 'image/heic', 'image/heif', 'image/tiff'].includes(mime);
 }
 
+/** Other names in common use for types above, which the MIME types tool's table lists as their usual names. */
+const MIME_ALIASES: Record<string, string> = {
+  'audio/aiff': 'audio/x-aiff',
+  'audio/x-wav': 'audio/wav',
+  'audio/wave': 'audio/wav',
+  'image/x-icon': 'image/vnd.microsoft.icon',
+  'video/x-matroska': 'video/matroska',
+  'application/x-pem-file': 'application/x-x509-ca-cert',
+};
+
 /** The type for a MIME type, such as one declared in a data URI, or null for none known. Parameters are ignored. */
 export function typeFromMime(mime: string): FileType | null {
-  const bare = mime.split(';')[0].trim().toLowerCase();
+  const given = mime.split(';')[0].trim().toLowerCase();
+  const bare = MIME_ALIASES[given] ?? given;
   if (bare === '') return null;
   for (const known of Object.values(BY_EXTENSION)) {
     if (known.mime === bare) return known;
   }
   return null;
+}
+
+/** Every extension `typeFromName` knows, lowercase and without the point. */
+export function knownExtensions(): string[] {
+  return Object.keys(BY_EXTENSION);
 }
