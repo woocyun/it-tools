@@ -1,5 +1,6 @@
 import { base64Text } from './base64-text';
 import { categories } from './categories';
+import { dateTimeConverter } from './date-time-converter';
 import { hashText } from './hash-text';
 import { hmacGenerator } from './hmac-generator';
 import { ibanValidator } from './iban-validator';
@@ -21,6 +22,7 @@ import { uuidGenerator } from './uuid-generator';
 /** Every tool in the app. To add one, create its folder and list it here. */
 const registered: readonly Tool[] = [
   base64Text,
+  dateTimeConverter,
   hashText,
   hmacGenerator,
   ibanValidator,

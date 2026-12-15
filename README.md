@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Date-time converter | Converter | Converts a date and time between ISO 8601, Unix time, RFC 2822 / HTTP dates, readable local and UTC dates and Excel serial dates, detecting the format typed, and shows how long ago it was, its weekday, ISO week and day of the year |
 | JWT parser | Web | Decodes the header and claims of a JSON Web Token, shows its times as dates and whether it has expired, and does not verify the signature |
 | IBAN validator | Data | Checks the country, length, structure and check digits of an IBAN, and shows its bank, branch and account parts |
 | Temperature converter | Measurement | Converts a temperature between Celsius, Fahrenheit, Kelvin, Rankine and four historical scales |
