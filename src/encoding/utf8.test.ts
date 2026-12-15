@@ -1,6 +1,6 @@
 /// <reference types="node" />
 
-import { bytesToHex, utf8Decode, utf8DecodeLenient, utf8Encode } from './utf8';
+import { bytesToHex, utf8Decode, utf8DecodeLenient, utf8DecodeStrict, utf8Encode } from './utf8';
 
 const SAMPLES = ['', 'hello', 'é', 'naïve café', '€100', '日本語', '😀 grin', 'a\nb\tc', '\u0000', '\u{10ffff}'];
 
@@ -87,5 +87,39 @@ describe('bytesToHex', () => {
     expect(bytesToHex(Uint8Array.from([0, 15, 255]))).toBe('00 0f ff');
     expect(bytesToHex(Uint8Array.from([0, 15, 255]), '')).toBe('000fff');
     expect(bytesToHex(new Uint8Array(0))).toBe('');
+  });
+});
+
+describe('utf8DecodeStrict', () => {
+  const error = (bytes: number[]) => {
+    const result = utf8DecodeStrict(Uint8Array.from(bytes));
+    return result.ok ? null : result.error;
+  };
+
+  it('decodes valid text', () => {
+    for (const text of SAMPLES) {
+      expect(utf8DecodeStrict(utf8Encode(text))).toEqual({ ok: true, text });
+    }
+  });
+
+  it('says where and why the bytes are not UTF-8', () => {
+    expect(error([0x41, 0xa9])).toEqual({ reason: 'unexpected-continuation', start: 1, at: 1 });
+    expect(error([0xc0, 0x80])).toEqual({ reason: 'invalid-byte', start: 0, at: 0 });
+    expect(error([0x41, 0xff])).toEqual({ reason: 'invalid-byte', start: 1, at: 1 });
+    expect(error([0x41, 0xc3, 0x41])).toEqual({ reason: 'missing-continuation', start: 1, at: 2 });
+    expect(error([0xe2, 0x82, 0x41])).toEqual({ reason: 'missing-continuation', start: 0, at: 2 });
+    expect(error([0x41, 0xe2, 0x82])).toEqual({ reason: 'truncated', start: 1, at: 1 });
+    expect(error([0xe0, 0x80, 0x80])).toEqual({ reason: 'overlong', start: 0, at: 0 });
+    expect(error([0xf0, 0x80, 0x80, 0x80])).toEqual({ reason: 'overlong', start: 0, at: 0 });
+    expect(error([0xed, 0xa0, 0x80])).toEqual({ reason: 'surrogate', start: 0, at: 0 });
+    expect(error([0xf4, 0x90, 0x80, 0x80])).toEqual({ reason: 'too-large', start: 0, at: 0 });
+  });
+
+  it('agrees with utf8Decode on what is valid', () => {
+    const cases = [[0xc3], [0xc3, 0xa9], [0x80], [0xf0, 0x9f, 0x98, 0x80], [0xf0, 0x9f, 0x98]];
+    for (const bytes of cases) {
+      const strict = utf8DecodeStrict(Uint8Array.from(bytes));
+      expect(strict.ok ? strict.text : null).toBe(utf8Decode(Uint8Array.from(bytes)));
+    }
   });
 });

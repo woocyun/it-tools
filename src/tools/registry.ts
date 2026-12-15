@@ -41,11 +41,13 @@ import { randomPortGenerator } from './random-port-generator';
 import { regexTester } from './regex-tester';
 import { romanNumeralConverter } from './roman-numeral-converter';
 import { rsaKeyPairGenerator } from './rsa-key-pair-generator';
+import { safelinkDecoder } from './safelink-decoder';
 import { slugify } from './slugify';
 import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
 import { textEncryption } from './text-encryption';
 import { textStatistics } from './text-statistics';
+import { textToBinary } from './text-to-binary';
 import { textToNatoAlphabet } from './text-to-nato-alphabet';
 import { tokenGenerator } from './token-generator';
 import { tomlToJson } from './toml-to-json';
@@ -107,11 +109,13 @@ const registered: readonly Tool[] = [
   regexTester,
   romanNumeralConverter,
   rsaKeyPairGenerator,
+  safelinkDecoder,
   slugify,
   temperatureConverter,
   textDiff,
   textEncryption,
   textStatistics,
+  textToBinary,
   textToNatoAlphabet,
   tokenGenerator,
   tomlToJson,

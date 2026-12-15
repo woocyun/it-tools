@@ -1,4 +1,4 @@
-// What the URL parser screen shows for the text in its field.
+// Splits a URL into the parts and parameters that the tools show.
 
 import { percentDecodeLenient } from '@/encoding/percent';
 
