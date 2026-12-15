@@ -1,6 +1,6 @@
 import { SymbolView } from 'expo-symbols';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
@@ -17,12 +17,13 @@ import { monoFont, useTheme } from '@/theme';
 import { fingerprintLine, opensshFingerprint, opensshPublicKey, privateKeyPem, publicKeyPem } from './formats';
 import { DEFAULT_KEY_SIZE, generateRsaKey, KEY_SIZES, type KeySize, type RsaPrivateKey, type RsaProgress } from './rsa';
 
+
 const SIZE_OPTIONS = KEY_SIZES.map((size) => ({ value: String(size) as `${KeySize}`, label: String(size) }));
 
 const SIZE_NOTES: Record<KeySize, string> = {
   2048: 'The usual size today, accepted everywhere.',
   3072: 'About 128-bit security, as NIST advises for use past 2030.',
-  4096: 'The largest; much slower to generate and to use.',
+  4096: 'The largest. Takes about ten times as long as 2048 to generate, often close to a minute.',
 };
 
 const PRIVACY_NOTE =
@@ -51,7 +52,20 @@ function formatSeconds(seconds: number): string {
 }
 
 /** A long value with its name and a copy button above it, so the button stays in reach. */
-function KeyBlock({ label, value, copied, onCopy }: { label: string; value: string; copied: boolean; onCopy: () => void }) {
+function KeyBlock({
+  label,
+  value,
+  copied,
+  onCopy,
+  scrolls,
+}: {
+  label: string;
+  value: string;
+  copied: boolean;
+  onCopy: () => void;
+  /** Keeps lines whole and scrolls sideways, for PEM, whose 64-character lines are wider than a phone. */
+  scrolls?: boolean;
+}) {
   const colors = useTheme();
   return (
     <View style={styles.block}>
@@ -67,9 +81,17 @@ function KeyBlock({ label, value, copied, onCopy }: { label: string; value: stri
           <Text style={[styles.copyText, { color: colors.accent }]}>{copied ? 'Copied' : 'Copy'}</Text>
         </Pressable>
       </View>
-      <Text selectable style={[styles.blockValue, { color: colors.text }]}>
-        {value.trimEnd()}
-      </Text>
+      {scrolls ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.blockScroll}>
+          <Text selectable style={[styles.blockValue, { color: colors.text }]}>
+            {value.trimEnd()}
+          </Text>
+        </ScrollView>
+      ) : (
+        <Text selectable style={[styles.blockValue, { color: colors.text }]}>
+          {value.trimEnd()}
+        </Text>
+      )}
     </View>
   );
 }
@@ -206,6 +228,7 @@ export function RsaKeyPairGeneratorScreen() {
             <KeyBlock
               label="PEM (SubjectPublicKeyInfo)"
               value={result.publicPem}
+              scrolls
               copied={copiedKey === 'public'}
               onCopy={() => copy('public', result.publicPem)}
             />
@@ -222,6 +245,7 @@ export function RsaKeyPairGeneratorScreen() {
             <KeyBlock
               label="PEM (PKCS #8)"
               value={result.privatePem}
+              scrolls
               copied={copiedKey === 'private'}
               onCopy={() => copy('private', result.privatePem)}
             />
@@ -287,6 +311,9 @@ const styles = StyleSheet.create({
   copyText: {
     fontSize: 15,
     fontWeight: '600',
+  },
+  blockScroll: {
+    paddingRight: 4,
   },
   blockValue: {
     fontFamily: monoFont,
