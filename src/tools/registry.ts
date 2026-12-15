@@ -1,6 +1,7 @@
 import { base64Text } from './base64-text';
 import { basicAuthGenerator } from './basic-auth-generator';
 import { bcrypt } from './bcrypt';
+import { bip39Generator } from './bip39-generator';
 import { caseConverter } from './case-converter';
 import { categories } from './categories';
 import { chmodCalculator } from './chmod-calculator';
@@ -17,7 +18,9 @@ import { ipv4AddressConverter } from './ipv4-address-converter';
 import { ipv4RangeExpander } from './ipv4-range-expander';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { ipv6UlaGenerator } from './ipv6-ula-generator';
+import { jsonDiff } from './json-diff';
 import { jsonFormatter } from './json-formatter';
+import { jsonToCsv } from './json-to-csv';
 import { jwtParser } from './jwt-parser';
 import { macAddressGenerator } from './mac-address-generator';
 import { macAddressLookup } from './mac-address-lookup';
@@ -48,6 +51,7 @@ const registered: readonly Tool[] = [
   base64Text,
   basicAuthGenerator,
   bcrypt,
+  bip39Generator,
   caseConverter,
   chmodCalculator,
   colorConverter,
@@ -63,7 +67,9 @@ const registered: readonly Tool[] = [
   ipv4RangeExpander,
   ipv4SubnetCalculator,
   ipv6UlaGenerator,
+  jsonDiff,
   jsonFormatter,
+  jsonToCsv,
   jwtParser,
   macAddressGenerator,
   macAddressLookup,
