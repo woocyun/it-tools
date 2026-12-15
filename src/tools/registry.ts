@@ -48,6 +48,7 @@ import { urlParser } from './url-parser';
 import { uuidGenerator } from './uuid-generator';
 import { wifiQrCodeGenerator } from './wifi-qr-code-generator';
 import { xmlFormatter } from './xml-formatter';
+import { yamlToJson } from './yaml-to-json';
 import { yamlViewer } from './yaml-viewer';
 
 /** Every tool in the app. To add one, create its folder and list it here. */
@@ -100,6 +101,7 @@ const registered: readonly Tool[] = [
   uuidGenerator,
   wifiQrCodeGenerator,
   xmlFormatter,
+  yamlToJson,
   yamlViewer,
 ];
 
