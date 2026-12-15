@@ -10,9 +10,8 @@ import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
 import { ValueRow } from '@/components/value-row';
+import { percentDecode, percentEncode, type EncodeScope } from '@/encoding/percent';
 import { monoFont, useTheme } from '@/theme';
-
-import { percentDecode, percentEncode, type EncodeScope } from './percent';
 
 type Mode = 'encode' | 'decode';
 

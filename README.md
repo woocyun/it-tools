@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| URL parser | Web | Splits a URL into its scheme, credentials, host, port, path, query parameters and fragment, as browsers read it |
 | Text diff | Text | Compares two texts line by line, highlights the words or characters that changed in a unified or side-by-side view, and copies the result as a unified diff |
 | Case converter | Converter | Writes text in camelCase, PascalCase, snake_case, kebab-case, Title Case and other letter cases at once, splitting words at spaces, punctuation and changes of case |
 | Regex tester | Development | Shows what a JavaScript regular expression matches in a text, with each match's position and capture groups, and the text with the matches replaced |
@@ -63,7 +64,7 @@ src/
   app/          Screens and navigation (Expo Router, file-based)
   components/   Shared UI: sections, rows, controls
   decimal/      Shared exact decimal numbers
-  encoding/     Shared byte encodings: Base64, UTF-8
+  encoding/     Shared byte encodings: Base64, UTF-8, percent-encoding
   favorites/    Favorite tools, saved on the device
   json/         Shared JSON parser and printer that keep numbers as written
   theme/        Light and dark color roles

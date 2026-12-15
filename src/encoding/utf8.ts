@@ -70,6 +70,62 @@ export function utf8Decode(bytes: Uint8Array): string | null {
   return output;
 }
 
+/**
+ * Decodes UTF-8 the way `TextDecoder` does: each invalid sequence, or the
+ * longest valid start of one, becomes U+FFFD, and decoding carries on.
+ */
+export function utf8DecodeLenient(bytes: Uint8Array): string {
+  let output = '';
+  let needed = 0;
+  let seen = 0;
+  let code = 0;
+  let lower = 0x80;
+  let upper = 0xbf;
+  for (let index = 0; index < bytes.length; index++) {
+    const byte = bytes[index];
+    if (needed === 0) {
+      if (byte < 0x80) {
+        output += String.fromCharCode(byte);
+      } else if (byte >= 0xc2 && byte <= 0xdf) {
+        needed = 1;
+        code = byte & 0x1f;
+      } else if (byte >= 0xe0 && byte <= 0xef) {
+        if (byte === 0xe0) lower = 0xa0;
+        if (byte === 0xed) upper = 0x9f;
+        needed = 2;
+        code = byte & 0x0f;
+      } else if (byte >= 0xf0 && byte <= 0xf4) {
+        if (byte === 0xf0) lower = 0x90;
+        if (byte === 0xf4) upper = 0x8f;
+        needed = 3;
+        code = byte & 0x07;
+      } else {
+        output += '\ufffd';
+      }
+      continue;
+    }
+    if (byte < lower || byte > upper) {
+      // The sequence so far is replaced, and this byte starts afresh.
+      needed = seen = code = 0;
+      lower = 0x80;
+      upper = 0xbf;
+      output += '\ufffd';
+      index -= 1;
+      continue;
+    }
+    lower = 0x80;
+    upper = 0xbf;
+    code = (code << 6) | (byte & 0x3f);
+    seen += 1;
+    if (seen === needed) {
+      output += String.fromCodePoint(code);
+      needed = seen = code = 0;
+    }
+  }
+  if (needed !== 0) output += '\ufffd';
+  return output;
+}
+
 /** Bytes as space-separated lowercase hex pairs, such as "c3 a9". */
 export function bytesToHex(bytes: Uint8Array, separator = ' '): string {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join(separator);

@@ -1,4 +1,4 @@
-import { percentDecode, percentEncode } from './percent';
+import { percentDecode, percentDecodeLenient, percentEncode } from './percent';
 
 function decoded(input: string, plusAsSpace = false): string {
   const result = percentDecode(input, plusAsSpace);
@@ -157,5 +157,32 @@ describe('percentDecode', () => {
     // An encoded surrogate and an overlong slash.
     expect(errorOf('%ED%A0%80')).toBe(`%ED at position 1 is not UTF-8. ${hint}`);
     expect(errorOf('%C0%AF')).toBe(`%C0 at position 1 is not UTF-8. ${hint}`);
+  });
+});
+
+describe('percentDecodeLenient', () => {
+  it('decodes escapes as UTF-8', () => {
+    expect(percentDecodeLenient('caf%C3%A9%20au%20lait')).toBe('café au lait');
+    expect(percentDecodeLenient('%F0%9F%98%80')).toBe('\u{1f600}');
+  });
+
+  it('keeps a percent sign that does not start an escape', () => {
+    expect(percentDecodeLenient('100%')).toBe('100%');
+    expect(percentDecodeLenient('%zz%2')).toBe('%zz%2');
+    expect(percentDecodeLenient('%%41')).toBe('%A');
+  });
+
+  it('replaces bytes that are not UTF-8 with U+FFFD', () => {
+    expect(percentDecodeLenient('caf%E9')).toBe('caf\ufffd');
+    expect(percentDecodeLenient('%E4%B8x')).toBe('\ufffdx');
+  });
+
+  it('keeps text that is not escaped, including non-ASCII text', () => {
+    expect(percentDecodeLenient('中 文')).toBe('中 文');
+  });
+
+  it('reads + as a space only when asked', () => {
+    expect(percentDecodeLenient('a+b%2B')).toBe('a+b+');
+    expect(percentDecodeLenient('a+b%2B', true)).toBe('a b+');
   });
 });
