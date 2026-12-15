@@ -1,7 +1,7 @@
-import bcrypt from 'bcryptjs';
-
 import type { RandomBytes } from '@/crypto/random';
 import { utf8Encode } from '@/encoding/utf8';
+
+import { bcryptjs as bcrypt } from './bcryptjs';
 
 export const MIN_COST = 4;
 export const MAX_COST = 16;

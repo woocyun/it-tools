@@ -97,6 +97,13 @@ export function BcryptScreen() {
 
   const onHash = () => {
     const id = startRun();
+    // The first slice runs straight away, so wait a frame for the busy state to be drawn.
+    setTimeout(() => {
+      if (run.current === id) runHash(id);
+    }, 16);
+  };
+
+  const runHash = (id: number) => {
     const started = Date.now();
     hashPassword(password, cost, deviceRandomBytes, (fraction) => {
       if (run.current === id) setProgress(fraction);
@@ -116,6 +123,12 @@ export function BcryptScreen() {
 
   const onCompare = () => {
     const id = startRun();
+    setTimeout(() => {
+      if (run.current === id) runCompare(id);
+    }, 16);
+  };
+
+  const runCompare = (id: number) => {
     const started = Date.now();
     checkPassword(comparePassword, hashInput, (fraction) => {
       if (run.current === id) setProgress(fraction);
@@ -244,6 +257,8 @@ export function BcryptScreen() {
               multiline
               {...literalTextInput}
               autoComplete="off"
+              // With a password field on screen, iOS offers saved logins in any plain text field too.
+              textContentType="oneTimeCode"
               style={[styles.input, styles.multiline, { color: colors.text }]}
             />
           </Section>
