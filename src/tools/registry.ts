@@ -13,6 +13,7 @@ import { httpStatusCodes } from './http-status-codes';
 import { ibanValidator } from './iban-validator';
 import { integerBaseConverter } from './integer-base-converter';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
+import { ipv6UlaGenerator } from './ipv6-ula-generator';
 import { jsonFormatter } from './json-formatter';
 import { jwtParser } from './jwt-parser';
 import { otpCodeGenerator } from './otp-code-generator';
@@ -48,6 +49,7 @@ const registered: readonly Tool[] = [
   ibanValidator,
   integerBaseConverter,
   ipv4SubnetCalculator,
+  ipv6UlaGenerator,
   jsonFormatter,
   jwtParser,
   otpCodeGenerator,
