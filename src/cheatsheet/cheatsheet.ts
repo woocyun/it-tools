@@ -12,7 +12,7 @@ export type CheatsheetEntry = {
   command: string;
   /** One line saying what it does. Text between backticks is shown as code. */
   description: string;
-  /** Shown in a warning color, for snippets that discard work or rewrite history. */
+  /** Shown in a warning color, for snippets that discard work or rewrite history. Backticks mark code, as in `description`. */
   warning?: string;
   /** Extra lowercase words that should find this entry in search. */
   keywords?: readonly string[];
@@ -57,7 +57,7 @@ export function splitDescription(description: string, pattern: RegExp | null = a
 }
 
 function searchText(section: CheatsheetSection, entry: CheatsheetEntry): string {
-  return [section.title, entry.command, entry.description.replaceAll('`', ''), entry.warning ?? '', ...(entry.keywords ?? [])]
+  return [section.title, entry.command, entry.description.replaceAll('`', ''), (entry.warning ?? '').replaceAll('`', ''), ...(entry.keywords ?? [])]
     .join('\n')
     .toLowerCase();
 }

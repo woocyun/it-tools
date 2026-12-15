@@ -165,9 +165,10 @@ function EntryRow({ entry, first, last, copied, onCopy, placeholder, colors }: E
       {first ? null : <View style={[styles.separator, { backgroundColor: colors.separator }]} />}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={[entry.command, entry.description.replaceAll('`', ''), entry.warning]
+        accessibilityLabel={[entry.command, entry.description, entry.warning]
           .filter(Boolean)
-          .join('. ')}
+          .join('. ')
+          .replaceAll('`', '')}
         accessibilityHint="Copies the command"
         onPress={onCopy}
         style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.separator }]}>
@@ -194,17 +195,23 @@ function EntryRow({ entry, first, last, copied, onCopy, placeholder, colors }: E
                 tintColor={colors.danger}
                 style={styles.warningIcon}
               />
-              <Text style={[styles.warningText, { color: colors.danger }]}>{entry.warning}</Text>
+              <Text style={[styles.warningText, { color: colors.danger }]}>
+                {splitDescription(entry.warning, placeholder).map((segment, index) => (
+                  <Text key={index} style={segment.kind === 'text' ? undefined : styles.code}>
+                    {segment.text}
+                  </Text>
+                ))}
+              </Text>
             </View>
           ) : null}
         </View>
-        {copied ? (
-          <Text accessibilityLiveRegion="polite" style={[styles.copied, { color: colors.accent }]}>
-            Copied
-          </Text>
-        ) : null}
         <View style={styles.icon}>
           <SymbolView name={copied ? 'checkmark' : 'doc.on.doc'} size={16} tintColor={colors.accent} weight="medium" />
+          {copied ? (
+            <Text accessibilityLiveRegion="polite" style={[styles.copied, { color: colors.accent }]}>
+              Copied
+            </Text>
+          ) : null}
         </View>
       </Pressable>
     </View>
@@ -265,7 +272,7 @@ const styles = StyleSheet.create({
     gap: 8,
     minHeight: 48,
     paddingLeft: 14,
-    paddingRight: 6,
+    paddingRight: 2,
     paddingVertical: 10,
   },
   text: {
@@ -302,14 +309,16 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 18,
   },
+  // Wide enough for the "Copied" label, so the text beside it does not reflow when it shows.
   icon: {
-    width: 32,
-    height: 32,
+    width: 52,
+    minHeight: 32,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 2,
   },
   copied: {
-    fontSize: 13,
+    fontSize: 11,
     fontWeight: '600',
   },
 });

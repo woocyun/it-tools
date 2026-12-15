@@ -33,7 +33,10 @@ describe('gitSections', () => {
       expect(entry.command).toBe(entry.command.trim());
       expect(entry.description).toMatch(/^[A-Z].*\.$/);
       expect(entry.description.split('`').length % 2).toBe(1);
-      if (entry.warning !== undefined) expect(entry.warning).toMatch(/^[A-Z].*\.$/);
+      if (entry.warning !== undefined) {
+        expect(entry.warning).toMatch(/^[A-Z].*\.$/);
+        expect(entry.warning.split('`').length % 2).toBe(1);
+      }
       for (const keyword of entry.keywords ?? []) expect(keyword).toBe(keyword.toLowerCase());
     }
   });
@@ -50,11 +53,13 @@ describe('gitSections', () => {
       const code = [
         ...splitPlaceholders(entry.command),
         ...splitDescription(entry.description).filter((segment) => segment.kind !== 'text'),
+        ...splitDescription(entry.warning ?? '').filter((segment) => segment.kind !== 'text'),
       ];
       // Outside a marked placeholder no angle bracket may remain, so none is left unmarked.
       for (const segment of code.filter((s) => s.kind === 'code')) expect([entry.command, segment.text]).toEqual([entry.command, expect.not.stringMatching(/[<>]/)]);
       // Plain description text does not name placeholders either: they belong in backticks.
-      for (const segment of splitDescription(entry.description).filter((s) => s.kind === 'text')) {
+      const prose = [...splitDescription(entry.description), ...splitDescription(entry.warning ?? '')];
+      for (const segment of prose.filter((s) => s.kind === 'text')) {
         expect([entry.command, segment.text]).toEqual([entry.command, expect.not.stringMatching(/[<>]/)]);
       }
     }
