@@ -169,11 +169,10 @@ const CODE_POINTS = /^U\+[0-9A-F]{4,6}(?: U\+[0-9A-F]{4,6})*$/iu;
 /** Separators between bare words, as in `Hotel-India` or `Hotel, India`. */
 const WORD_SEPARATORS = /[-\u2010-\u2015,;/|.]+/u;
 
-/** Bare words of a token, with `X-ray` and `X ray` kept as one word. */
+/** Bare words of a token as typed, with `X-ray` kept as one word. */
 function bareWords(token: string): string[] {
-  const lower = token.toLowerCase();
-  if (LETTERS_BY_WORD.has(lower)) return [lower];
-  return lower.split(WORD_SEPARATORS).filter((word) => word !== '');
+  if (LETTERS_BY_WORD.has(token.toLowerCase())) return [token];
+  return token.split(WORD_SEPARATORS).filter((word) => word !== '');
 }
 
 export type ReadResult = {
@@ -199,12 +198,12 @@ export function readNato(input: string): ReadResult {
   for (const match of input.matchAll(TOKEN)) {
     if (match[1] !== undefined) words.push({ word: match[1], kind: 'paren', raw: match[0] });
     else if (match[2] !== undefined) words.push({ word: match[2], kind: 'bracket', raw: match[0] });
-    else for (const word of bareWords(match[0])) words.push({ word, kind: 'bare', raw: word });
+    else for (const raw of bareWords(match[0])) words.push({ word: raw.toLowerCase(), kind: 'bare', raw });
   }
   // `X ray`, and the `X` and `ray` of `Hotel-X-ray`.
   for (let index = 0; index + 1 < words.length; index++) {
     if (words[index].kind === 'bare' && words[index].word === 'x' && words[index + 1].kind === 'bare' && words[index + 1].word === 'ray') {
-      words.splice(index, 2, { word: 'xray', kind: 'bare', raw: 'x ray' });
+      words.splice(index, 2, { word: 'xray', kind: 'bare', raw: `${words[index].raw} ${words[index + 1].raw}` });
     }
   }
 

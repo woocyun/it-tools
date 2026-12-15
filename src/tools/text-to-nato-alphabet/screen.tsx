@@ -67,11 +67,18 @@ export function TextToNatoAlphabetScreen() {
     return { value: joinSpelled(spelled, separator), notes };
   }, [text, direction, separator, showCase, niner, radioDigits]);
 
+  // Switching direction carries the result over, so it can be checked by converting it back.
+  function changeDirection(next: Direction) {
+    if (next === direction) return;
+    setDirection(next);
+    if (result && result.value !== '') setInput(result.value);
+  }
+
   return (
     <Screen>
       <Section title="Direction">
         <OptionRow label="Convert">
-          <SegmentedControl label="Direction" options={DIRECTIONS} value={direction} onChange={setDirection} />
+          <SegmentedControl label="Direction" options={DIRECTIONS} value={direction} onChange={changeDirection} />
         </OptionRow>
       </Section>
 

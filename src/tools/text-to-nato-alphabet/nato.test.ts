@@ -103,7 +103,7 @@ describe('readNato', () => {
   });
 
   it('splits words joined by dashes and commas', () => {
-    expect(readNato('Hotel-India, X-ray-Ray').unknown).toEqual(['ray']);
+    expect(readNato('Hotel-India, X-ray-Ray').unknown).toEqual(['Ray']);
     expect(readNato('Hotel-India,Kilo').text).toBe('HIK');
   });
 
@@ -117,7 +117,7 @@ describe('readNato', () => {
   });
 
   it('lists words it does not know and leaves them out', () => {
-    expect(readNato('Hotel banana India')).toEqual({ text: 'HI', unknown: ['banana'] });
+    expect(readNato('Hotel Banana India')).toEqual({ text: 'HI', unknown: ['Banana'] });
   });
 
   it('reads back what spellText writes', () => {
