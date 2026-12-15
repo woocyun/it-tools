@@ -22,6 +22,7 @@ import { jsonDiff } from './json-diff';
 import { jsonFormatter } from './json-formatter';
 import { jsonToCsv } from './json-to-csv';
 import { jsonToXml } from './json-to-xml';
+import { jsonToYaml } from './json-to-yaml';
 import { jwtParser } from './jwt-parser';
 import { macAddressGenerator } from './mac-address-generator';
 import { macAddressLookup } from './mac-address-lookup';
@@ -76,6 +77,7 @@ const registered: readonly Tool[] = [
   jsonFormatter,
   jsonToCsv,
   jsonToXml,
+  jsonToYaml,
   jwtParser,
   macAddressGenerator,
   macAddressLookup,
