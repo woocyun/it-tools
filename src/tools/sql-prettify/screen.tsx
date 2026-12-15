@@ -66,7 +66,8 @@ export function SqlPrettifyScreen() {
         title="Options"
         footer={
           `Parameters such as ${parameters} are kept as written. ` +
-          'Only spaces, line breaks and the case of keywords and data types change.'
+          'Only spaces, line breaks and the case of keywords and data types change.' +
+          (keywordCase === 'preserve' ? '' : ' A name that is also a keyword may change case too.')
         }>
         <OptionRow label="Dialect">
           <MenuButton label="Dialect" options={DIALECT_OPTIONS} value={dialect} onChange={setDialect} />
