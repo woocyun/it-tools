@@ -1,5 +1,5 @@
 import { SymbolView } from 'expo-symbols';
-import { memo, useDeferredValue, useMemo, useState } from 'react';
+import { memo, useCallback, useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -92,18 +92,16 @@ export function TextDiffScreen() {
   const empty = original === '' && changed === '';
   const identical = isIdentical(result);
   const lineTotal = Math.max(result.original.lines.length, result.changed.lines.length);
-  const shared: Shared = {
-    layout,
-    colors,
-    diffColors,
-    granularity,
-    options,
-    numberWidth: String(lineTotal).length * DIGIT_WIDTH + 10,
-  };
-
-  function expand(id: number) {
-    setExpanded({ result, ids: new Set([...expandedIds, id]) });
-  }
+  const numberWidth = String(lineTotal).length * DIGIT_WIDTH + 10;
+  // Stable between renders, so rows that did not change are not drawn again.
+  const shared = useMemo<Shared>(
+    () => ({ layout, colors, diffColors, granularity, options, numberWidth }),
+    [layout, colors, diffColors, granularity, options, numberWidth],
+  );
+  const expand = useCallback(
+    (id: number) => setExpanded({ result, ids: new Set([...expandedIds, id]) }),
+    [result, expandedIds],
+  );
 
   return (
     <Screen>
@@ -184,7 +182,7 @@ export function TextDiffScreen() {
               onPress={() => setLimit({ result, count: shownCount + ROW_PAGE })}
               style={({ pressed }) => [styles.more, pressed && { backgroundColor: colors.separator }]}>
               <Text style={[styles.moreText, { color: colors.accent }]}>
-                {`Show more (${lineCount(allRows.length - shownRows.length)} left)`}
+                Show more
               </Text>
             </Pressable>
           ) : null}
