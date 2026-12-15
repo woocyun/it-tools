@@ -30,6 +30,14 @@ export function flagLetters(flags: RegexFlags): string {
     .join('');
 }
 
+/**
+ * The flags named by letters such as `gi`, as when another tool opens this one with a pattern.
+ * Letters the tool has no switch for (such as `d`) are left out.
+ */
+export function parseFlagLetters(letters: string): RegexFlags {
+  return Object.fromEntries(LETTERS.map(([key, letter]) => [key, letters.includes(letter)])) as RegexFlags;
+}
+
 export type Compiled = { ok: true; regex: RegExp; literal: string } | { ok: false; error: string };
 
 /**
