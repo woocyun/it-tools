@@ -68,7 +68,7 @@ export function TemperatureConverterScreen() {
         <OptionRow label="Scale">
           <MenuButton label="Scale" options={SCALE_OPTIONS} value={scaleId} onChange={setScaleId} />
         </OptionRow>
-        <OptionRow label="Degrees">
+        <OptionRow label="Value">
           <TextInput
             accessibilityLabel={`Temperature in ${from.name}`}
             value={input}

@@ -5,7 +5,7 @@ export const temperatureConverter: Tool = {
   id: 'temperature-converter',
   name: 'Temperature converter',
   category: 'measurement',
-  summary: 'Convert between Celsius, Fahrenheit, Kelvin and more',
+  summary: 'Convert Celsius, Fahrenheit, Kelvin and more',
   keywords: [
     'celsius',
     'centigrade',
