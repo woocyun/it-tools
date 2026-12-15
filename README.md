@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Crontab generator | Development | Describes a cron schedule in plain English and lists its next runs in the device's time zone, as Vixie cron and cronie read it, with presets and a builder |
 | Chmod calculator | Development | Works out Unix file permissions from read, write, execute and special-bit toggles, or from an octal or ls -l mode, and shows the octal and symbolic forms, the chmod commands and what the mode allows |
 | HTTP status codes | Web | Lists every HTTP response status code in the IANA registry, plus a few common unofficial ones, with what each means and where it is defined, searchable by number or words |
 | Color converter | Converter | Converts a color between hex, RGB, HSL, HWB, OKLCH, OKLab, CMYK and CSS color names, detecting the notation typed, with a swatch, sliders and its WCAG contrast on white and black |
@@ -66,6 +67,7 @@ Pull requests run the typecheck, lint and tests in GitHub Actions.
 src/
   app/          Screens and navigation (Expo Router, file-based)
   components/   Shared UI: sections, rows, controls
+  date/         Shared calendar arithmetic and time zones
   decimal/      Shared exact decimal numbers
   encoding/     Shared byte encodings: Base64, UTF-8, percent-encoding
   favorites/    Favorite tools, saved on the device

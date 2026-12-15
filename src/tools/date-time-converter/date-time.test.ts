@@ -1,4 +1,4 @@
-import { MAX_MS, MIN_MS, MS_PER_DAY } from './calendar';
+import { MAX_MS, MIN_MS, MS_PER_DAY } from '@/date/calendar';
 import {
   calendarFacts,
   formatExcel,
@@ -12,7 +12,7 @@ import {
   type InputFormatId,
   parseDateTime,
 } from './date-time';
-import { fixedZone, fromZoned, type TimeZone, utc } from './zone';
+import { fixedZone, type TimeZone, utc } from '@/date/zone';
 
 /** A zone like central Europe's in 2024: UTC+1, and UTC+2 from 31 March to 27 October, changing at 01:00 UTC. */
 const SPRING = Date.UTC(2024, 2, 31, 1);
@@ -153,27 +153,6 @@ describe('calendarFacts', () => {
     const lateEvening = Date.UTC(2024, 2, 10, 23, 30);
     expect(calendarFacts(lateEvening, europe)).toMatchObject({ weekday: 'Monday', week: 11, dayOfYear: 71 });
     expect(calendarFacts(lateEvening, 'utc')).toMatchObject({ weekday: 'Sunday', week: 10, dayOfYear: 70 });
-  });
-});
-
-describe('fromZoned', () => {
-  const wall = (month: number, day: number, hour: number, minute = 0) => Date.UTC(2024, month - 1, day, hour, minute);
-
-  it('turns a local time into an instant', () => {
-    expect(fromZoned(wall(3, 10, 15), europe)).toEqual({ ms: wall(3, 10, 14) });
-    expect(fromZoned(wall(7, 1, 14), europe)).toEqual({ ms: wall(7, 1, 12) });
-  });
-
-  it('reads a time the clocks skipped with the offset from before', () => {
-    // At 02:00 local time on 31 March the clocks went to 03:00.
-    expect(fromZoned(wall(3, 31, 2, 30), europe)).toEqual({ ms: wall(3, 31, 1, 30), adjustment: 'skipped' });
-    expect(fromZoned(wall(3, 31, 3), europe)).toEqual({ ms: wall(3, 31, 1) });
-  });
-
-  it('takes the first of a time that happened twice', () => {
-    // At 03:00 local time on 27 October the clocks went back to 02:00.
-    expect(fromZoned(wall(10, 27, 2, 30), europe)).toEqual({ ms: wall(10, 27, 0, 30), adjustment: 'repeated' });
-    expect(fromZoned(wall(10, 27, 3), europe)).toEqual({ ms: wall(10, 27, 2) });
   });
 });
 

@@ -3,6 +3,7 @@ import { caseConverter } from './case-converter';
 import { categories } from './categories';
 import { chmodCalculator } from './chmod-calculator';
 import { colorConverter } from './color-converter';
+import { crontabGenerator } from './crontab-generator';
 import { dateTimeConverter } from './date-time-converter';
 import { hashText } from './hash-text';
 import { hmacGenerator } from './hmac-generator';
@@ -32,6 +33,7 @@ const registered: readonly Tool[] = [
   caseConverter,
   chmodCalculator,
   colorConverter,
+  crontabGenerator,
   dateTimeConverter,
   hashText,
   hmacGenerator,
