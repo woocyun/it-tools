@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Integer base converter | Converter | Converts whole numbers of any size between binary, octal, decimal, hexadecimal and any other base from 2 to 36 |
 | ULID generator | Crypto | Generates ULIDs: sortable identifiers made of a timestamp and random characters |
 | Token generator | Crypto | Generates random strings of a chosen length from uppercase and lowercase letters, digits and symbols |
 | Base64 text | Converter | Encodes text as standard or URL-safe Base64 and decodes it back |
