@@ -47,6 +47,7 @@ import { otpCodeGenerator } from './otp-code-generator';
 import { passwordStrengthAnalyser } from './password-strength-analyser';
 import { pdfSignatureChecker } from './pdf-signature-checker';
 import { percentageCalculator } from './percentage-calculator';
+import { phoneParserAndFormatter } from './phone-parser-and-formatter';
 import { qrCodeGenerator } from './qr-code-generator';
 import { randomPortGenerator } from './random-port-generator';
 import { regexCheatsheet } from './regex-cheatsheet';
@@ -131,6 +132,7 @@ const registered: readonly Tool[] = [
   passwordStrengthAnalyser,
   pdfSignatureChecker,
   percentageCalculator,
+  phoneParserAndFormatter,
   qrCodeGenerator,
   randomPortGenerator,
   regexCheatsheet,
