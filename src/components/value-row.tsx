@@ -12,19 +12,21 @@ type ValueRowProps = {
    * above the value, for long values such as hashes.
    */
   layout?: 'inline' | 'stacked';
+  /** A line under the value, such as what it means. Shown in the stacked layout only. */
+  note?: string;
   /** Shows a check mark in place of the copy icon. */
   copied: boolean;
   onCopy: () => void;
 };
 
 /** A result value in monospace. Pressing the row copies it. */
-export function ValueRow({ label, value, layout = 'inline', copied, onCopy }: ValueRowProps) {
+export function ValueRow({ label, value, layout = 'inline', note, copied, onCopy }: ValueRowProps) {
   const colors = useTheme();
   const stacked = layout === 'stacked' && label;
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label ? `${label}, ${value}` : value}
+      accessibilityLabel={[label, value, stacked ? note : undefined].filter(Boolean).join(', ')}
       accessibilityHint="Copies the value"
       onPress={onCopy}
       style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.separator }]}>
@@ -34,6 +36,7 @@ export function ValueRow({ label, value, layout = 'inline', copied, onCopy }: Va
           <Text selectable style={[styles.stackedValue, { color: colors.text }]}>
             {value}
           </Text>
+          {note ? <Text style={[styles.stackedLabel, { color: colors.textSecondary }]}>{note}</Text> : null}
         </View>
       ) : (
         <>
