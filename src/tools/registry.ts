@@ -14,6 +14,7 @@ import { qrCodeGenerator } from './qr-code-generator';
 import { regexTester } from './regex-tester';
 import { romanNumeralConverter } from './roman-numeral-converter';
 import { temperatureConverter } from './temperature-converter';
+import { textDiff } from './text-diff';
 import { textStatistics } from './text-statistics';
 import { tokenGenerator } from './token-generator';
 import type { Category, CategoryId, Tool } from './types';
@@ -39,6 +40,7 @@ const registered: readonly Tool[] = [
   regexTester,
   romanNumeralConverter,
   temperatureConverter,
+  textDiff,
   textStatistics,
   tokenGenerator,
   ulidGenerator,
