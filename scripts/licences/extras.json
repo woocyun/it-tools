@@ -119,6 +119,34 @@
       "note": "The Standard, Big, Slant, Small, Small Slant, Shadow, Block, Lean, Script and Mini fonts distributed with FIGlet, by Glenn Chappell and Ian Chai, with changes by John Cowan and Paul Burton, cut down to printable ASCII and the German letters. The fonts also allow changes as long as the modifier's name is placed on a comment line, which the cut adds."
     },
     {
+      "id": "data:unicode-emoji",
+      "name": "Unicode emoji test data",
+      "usedFor": "Emoji picker",
+      "url": "https://www.unicode.org/Public/emoji/",
+      "licence": "Unicode-3.0",
+      "file": "unicode.txt",
+      "version": {
+        "label": "Emoji",
+        "from": "src/tools/emoji-picker/emoji-table.ts",
+        "pattern": "EMOJI_VERSION: string = '([0-9.]+)'"
+      },
+      "note": "Every fully-qualified emoji with its group, subgroup, name and the Emoji version it was added in, from emoji-test.txt of Unicode Technical Standard #51. Skin-tone variants are composed by the app and checked against the file."
+    },
+    {
+      "id": "data:cldr-annotations",
+      "name": "CLDR emoji annotations",
+      "usedFor": "Emoji picker",
+      "url": "https://github.com/unicode-org/cldr",
+      "licence": "Unicode-3.0",
+      "file": "unicode.txt",
+      "version": {
+        "label": "CLDR",
+        "from": "src/tools/emoji-picker/emoji-table.ts",
+        "pattern": "CLDR_VERSION: string = '([0-9.]+)'"
+      },
+      "note": "The English emoji keywords of the Unicode Common Locale Data Repository (annotations/en.xml and annotationsDerived/en.xml), used to search for emoji."
+    },
+    {
       "id": "data:libphonenumber-metadata",
       "name": "libphonenumber phone number metadata",
       "usedFor": "Phone parser and formatter",
