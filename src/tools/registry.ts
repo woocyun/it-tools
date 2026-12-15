@@ -26,6 +26,7 @@ import { ulidGenerator } from './ulid-generator';
 import { urlEncoder } from './url-encoder';
 import { urlParser } from './url-parser';
 import { uuidGenerator } from './uuid-generator';
+import { wifiQrCodeGenerator } from './wifi-qr-code-generator';
 
 /** Every tool in the app. To add one, create its folder and list it here. */
 const registered: readonly Tool[] = [
@@ -55,6 +56,7 @@ const registered: readonly Tool[] = [
   urlEncoder,
   urlParser,
   uuidGenerator,
+  wifiQrCodeGenerator,
 ];
 
 export const tools: readonly Tool[] = [...registered].sort((a, b) => a.name.localeCompare(b.name));
