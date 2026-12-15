@@ -4,6 +4,7 @@ import { hashText } from './hash-text';
 import { ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { tokenGenerator } from './token-generator';
 import type { Category, CategoryId, Tool } from './types';
+import { ulidGenerator } from './ulid-generator';
 import { uuidGenerator } from './uuid-generator';
 
 /** Every tool in the app. To add one, create its folder and list it here. */
@@ -12,6 +13,7 @@ const registered: readonly Tool[] = [
   hashText,
   ipv4SubnetCalculator,
   tokenGenerator,
+  ulidGenerator,
   uuidGenerator,
 ];
 
