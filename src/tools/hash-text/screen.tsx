@@ -2,6 +2,7 @@ import * as Crypto from 'expo-crypto';
 import { useEffect, useState } from 'react';
 import { StyleSheet, TextInput } from 'react-native';
 
+import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
@@ -56,9 +57,7 @@ export function HashTextScreen() {
           placeholder="Type or paste text"
           placeholderTextColor={colors.textSecondary}
           multiline
-          autoCapitalize="none"
-          autoCorrect={false}
-          spellCheck={false}
+          {...literalTextInput}
           style={[styles.input, { color: colors.text }]}
         />
       </Section>

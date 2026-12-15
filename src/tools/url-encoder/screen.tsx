@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
@@ -85,9 +86,7 @@ export function UrlEncoderScreen() {
           placeholder={encoding ? 'Type or paste text' : 'Paste encoded text'}
           placeholderTextColor={colors.textSecondary}
           multiline
-          autoCapitalize="none"
-          autoCorrect={false}
-          spellCheck={false}
+          {...literalTextInput}
           style={[styles.input, { color: colors.text }]}
         />
       </Section>
