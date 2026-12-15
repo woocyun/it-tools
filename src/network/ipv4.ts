@@ -40,8 +40,13 @@ export function isPartialIpv4(text: string): boolean {
   return parts.length < 4 || last === '';
 }
 
+/** The four octets of an address, most significant first. */
+export function ipv4Octets(value: number): [number, number, number, number] {
+  return [24, 16, 8, 0].map((shift) => Math.floor(value / 2 ** shift) % 256) as [number, number, number, number];
+}
+
 export function formatIpv4(value: number): string {
-  return [24, 16, 8, 0].map((shift) => Math.floor(value / 2 ** shift) % 256).join('.');
+  return ipv4Octets(value).join('.');
 }
 
 /** Number of addresses in a block with this prefix length. */

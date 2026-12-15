@@ -2,6 +2,8 @@ import {
   blockSize,
   formatCidr,
   formatIpv4,
+  IPV4_ADDRESSES,
+  ipv4Octets,
   isPartialIpv4,
   maskForPrefix,
   networkAddress,
@@ -63,5 +65,12 @@ describe('masks and blocks', () => {
     expect(blockSize(32)).toBe(1);
     expect(formatCidr(networkAddress(parseIpv4('203.0.113.77')!, 22), 22)).toBe('203.0.112.0/22');
     expect(formatCidr(networkAddress(parseIpv4('255.255.255.255')!, 1), 1)).toBe('128.0.0.0/1');
+  });
+});
+
+describe('ipv4Octets', () => {
+  it('splits an address into its octets, most significant first', () => {
+    expect(ipv4Octets(0xc0000201)).toEqual([192, 0, 2, 1]);
+    expect(ipv4Octets(IPV4_ADDRESSES - 1)).toEqual([255, 255, 255, 255]);
   });
 });
