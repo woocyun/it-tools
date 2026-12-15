@@ -177,7 +177,7 @@ function EncodeSide() {
           title={state.kind === 'idle' ? 'No file chosen' : (state.name ?? 'File')}
           subtitle={
             done
-              ? `${formatFileSize(done.size)}, ${typeLabel(done.type)}`
+              ? `${formatFileSize(done.size)}, ${done.type.name}`
               : reading
                 ? 'Reading…'
                 : state.kind === 'idle'
@@ -379,7 +379,6 @@ const styles = StyleSheet.create({
   },
   input: {
     minHeight: 104,
-    maxHeight: 240,
     paddingHorizontal: 14,
     paddingTop: 14,
     paddingBottom: 14,
@@ -390,6 +389,7 @@ const styles = StyleSheet.create({
   name: {
     flex: 1,
     minWidth: 120,
+    paddingRight: 6,
     textAlign: 'right',
     fontSize: 16,
   },

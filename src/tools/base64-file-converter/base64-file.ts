@@ -7,10 +7,10 @@ export const MAX_FILE_BYTES = 10_000_000;
 export const MAX_FILE_LABEL = '10 MB';
 
 /** Characters of a long result shown on screen; copying always copies all of it. */
-export const PREVIEW_CHARACTERS = 2000;
+export const PREVIEW_CHARACTERS = 600;
 
-/** Pasted text longer than this is kept out of the text field, which slows down with very long text. */
-export const LONG_INPUT_CHARACTERS = 20_000;
+/** Pasted text longer than this is kept out of the text field, which grows with its text and slows down. */
+export const LONG_INPUT_CHARACTERS = 3000;
 
 /** "512 bytes", "1.2 KB", "3.4 MB", in decimal units as Files shows them. */
 export function formatFileSize(count: number): string {
