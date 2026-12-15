@@ -7,18 +7,10 @@ import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { useCopy } from '@/components/use-copy';
 import { ValueRow } from '@/components/value-row';
+import { type Decimal, formatDecimal, parseNumber, type ParseResult } from '@/decimal/decimal';
 import { monoFont, useTheme } from '@/theme';
 
-import {
-  asPercentage,
-  type Decimal,
-  formatDecimal,
-  parseNumber,
-  type ParseResult,
-  parsePercentage,
-  percentageChange,
-  percentageOf,
-} from './percentage';
+import { asPercentage, parsePercentage, percentageChange, percentageOf } from './percentage';
 
 const EMPTY = { percentage: '', number: '', part: '', whole: '', from: '', to: '' };
 

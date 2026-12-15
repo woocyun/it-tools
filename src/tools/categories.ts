@@ -8,6 +8,7 @@ export const categories: readonly Category[] = [
   { id: 'network', name: 'Network', icon: 'network' },
   { id: 'text', name: 'Text', icon: 'textformat' },
   { id: 'math', name: 'Math', icon: 'plus.forwardslash.minus' },
+  { id: 'measurement', name: 'Measurement', icon: 'ruler' },
   { id: 'development', name: 'Development', icon: 'chevron.left.forwardslash.chevron.right' },
 ];
 
