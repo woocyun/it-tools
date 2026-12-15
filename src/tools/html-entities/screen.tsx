@@ -32,9 +32,9 @@ const STYLES = [
 ] as const;
 
 const STYLE_FOOTERS: Readonly<Record<ReferenceStyle, string>> = {
-  named: 'Characters outside ASCII are written by name, as &eacute;, or by number when HTML has no name for them.',
-  decimal: 'Characters outside ASCII are written as decimal references, as &#233;.',
-  hex: 'Characters outside ASCII are written as hexadecimal references, as &#xE9;.',
+  named: 'Characters outside ASCII are written by name where HTML has one, such as &eacute; for é, and by number otherwise.',
+  decimal: 'Characters outside ASCII are written as decimal references, such as &#233; for é.',
+  hex: 'Characters outside ASCII are written as hexadecimal references, such as &#xE9; for é.',
 };
 
 function optionsFooter(mode: Mode, scope: EscapeScope, style: ReferenceStyle): string {
