@@ -6,6 +6,7 @@ import {
   formatNearby,
   formatReadable,
   formatRelative,
+  formatStopwatch,
   groupDigits,
 } from './format';
 import { fixedZone, type TimeZone, utc } from './zone';
@@ -162,5 +163,39 @@ describe('formatNearby', () => {
   it('has nothing to show after the year 9999', () => {
     expect(formatNearby(MAX_MS, now, utc)).toBe('Friday 31 December 9999, 23:59');
     expect(formatNearby(MAX_MS + 1, now, utc)).toBeNull();
+  });
+});
+
+describe('formatStopwatch', () => {
+  it('writes h:mm:ss.cc', () => {
+    expect(formatStopwatch(0)).toBe('0:00:00.00');
+    expect(formatStopwatch(65_420)).toBe('0:01:05.42');
+    expect(formatStopwatch(3_600_000)).toBe('1:00:00.00');
+    expect(formatStopwatch(100_000_000)).toBe('27:46:40.00');
+  });
+
+  it('rounds down to the hundredth', () => {
+    expect(formatStopwatch(9.999)).toBe('0:00:00.00');
+    expect(formatStopwatch(19.9)).toBe('0:00:00.01');
+    expect(formatStopwatch(59_999.999)).toBe('0:00:59.99');
+    expect(formatStopwatch(3_599_999)).toBe('0:59:59.99');
+  });
+
+  it('does not lose a hundredth to floating point', () => {
+    expect(formatStopwatch(100 + 200)).toBe('0:00:00.30');
+    expect(formatStopwatch((0.1 + 0.2) * 1000)).toBe('0:00:00.30');
+    expect(formatStopwatch(1000.3 - 0.3)).toBe('0:00:01.00');
+  });
+
+  it('shows very long times without capping the hours', () => {
+    expect(formatStopwatch(1000 * 3_600_000 + 1_234)).toBe('1000:00:01.23');
+    const year = 365.25 * 24 * 3_600_000;
+    expect(formatStopwatch(100 * year)).toBe('876600:00:00.00');
+  });
+
+  it('counts negative and non-finite times as zero', () => {
+    expect(formatStopwatch(-5)).toBe('0:00:00.00');
+    expect(formatStopwatch(Number.NaN)).toBe('0:00:00.00');
+    expect(formatStopwatch(Number.POSITIVE_INFINITY)).toBe('0:00:00.00');
   });
 });

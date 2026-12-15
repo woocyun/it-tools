@@ -131,3 +131,25 @@ export function formatNearby(ms: number, now: number, zone: TimeZone): string | 
   const year = fields.year === today.year ? '' : ` ${fields.year}`;
   return `${weekday} ${fields.day} ${MONTH_NAMES[fields.month - 1]}${year}, ${clock}`;
 }
+
+/**
+ * Whole hundredths of a second in a stopwatch time, rounded down, as stopwatches do: a second shows only once it has
+ * fully passed. The time is first rounded to the microsecond, so that a sum such as 0.1 + 0.2 seconds does not come
+ * out one hundredth short. Negative and non-finite times count as zero. Exact for up to about 285 years.
+ */
+export function stopwatchHundredths(ms: number): number {
+  return Number.isFinite(ms) && ms > 0 ? Math.floor(Math.round(ms * 1000) / 10_000) : 0;
+}
+
+/**
+ * A stopwatch reading, `h:mm:ss.cc` in hundredths of a second and rounded down, such as `0:01:05.42` or
+ * `27:46:40.00`. The hours are not capped.
+ */
+export function formatStopwatch(ms: number): string {
+  const total = stopwatchHundredths(ms);
+  const hundredths = total % 100;
+  const seconds = Math.floor(total / 100) % 60;
+  const minutes = Math.floor(total / 6000) % 60;
+  const hours = Math.floor(total / 360_000);
+  return `${hours}:${pad(minutes)}:${pad(seconds)}.${pad(hundredths)}`;
+}

@@ -7,6 +7,7 @@ import { bip39Generator } from './bip39-generator';
 import { caseConverter } from './case-converter';
 import { categories } from './categories';
 import { chmodCalculator } from './chmod-calculator';
+import { chronometer } from './chronometer';
 import { colorConverter } from './color-converter';
 import { crontabGenerator } from './crontab-generator';
 import { dateTimeConverter } from './date-time-converter';
@@ -84,6 +85,7 @@ const registered: readonly Tool[] = [
   bip39Generator,
   caseConverter,
   chmodCalculator,
+  chronometer,
   colorConverter,
   crontabGenerator,
   dateTimeConverter,
