@@ -62,6 +62,20 @@
         "pattern": "VENDOR_DATA_DATE: string = '(\\d{4}-\\d{2}-\\d{2})'"
       },
       "note": "Organization names from the IEEE Registration Authority's public MA-L, MA-M and MA-S listings. The IEEE publishes them for lookup and states no licence."
+    },
+    {
+      "id": "data:bip39-english",
+      "name": "BIP39 English word list",
+      "usedFor": "BIP39 generator",
+      "url": "https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt",
+      "licence": "MIT",
+      "file": "bip39.txt",
+      "version": {
+        "label": "Commit",
+        "from": "src/tools/bip39-generator/english-wordlist.ts",
+        "pattern": "at commit ([0-9a-f]{7})"
+      },
+      "note": "The 2,048 words of BIP39 from the Bitcoin Improvement Proposals repository. BIP39 states its licence as MIT without a copyright line; the MIT text here names the BIP's authors."
     }
   ],
   "credits": [
