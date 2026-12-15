@@ -1,4 +1,5 @@
 import { base64Text } from './base64-text';
+import { basicAuthGenerator } from './basic-auth-generator';
 import { caseConverter } from './case-converter';
 import { categories } from './categories';
 import { chmodCalculator } from './chmod-calculator';
@@ -32,6 +33,7 @@ import { wifiQrCodeGenerator } from './wifi-qr-code-generator';
 /** Every tool in the app. To add one, create its folder and list it here. */
 const registered: readonly Tool[] = [
   base64Text,
+  basicAuthGenerator,
   caseConverter,
   chmodCalculator,
   colorConverter,
