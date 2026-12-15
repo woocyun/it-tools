@@ -1,4 +1,6 @@
-import { formatIpv4, ipv4Octets, MAX_IPV4 } from '@/network/ipv4';
+import { formatIpv4, IPV4_ADDRESSES, ipv4Octets } from '@/network/ipv4';
+
+const MAX_IPV4 = IPV4_ADDRESSES - 1;
 
 /** The ways of writing an IPv4 address that the converter reads and writes. */
 export type AddressForm = 'dotted-decimal' | 'decimal' | 'hex' | 'dotted-hex' | 'binary' | 'ipv4-mapped';

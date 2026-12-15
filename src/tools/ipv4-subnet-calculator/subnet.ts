@@ -1,4 +1,13 @@
-import { formatIpv4, IPV4_SIZE, parseIpv4 } from '@/network/ipv4';
+import {
+  blockSize,
+  formatCidr,
+  formatIpv4,
+  IPV4_ADDRESSES,
+  maskForPrefix,
+  networkAddress,
+  parseIpv4,
+  prefixForMask,
+} from '@/network/ipv4';
 
 export type Subnet = {
   /** The address as entered, in dotted decimal. */
@@ -20,18 +29,6 @@ export type Subnet = {
 };
 
 export type SubnetResult = { ok: true; subnet: Subnet } | { ok: false; error: string };
-
-function maskForPrefix(prefix: number): number {
-  return IPV4_SIZE - 2 ** (32 - prefix);
-}
-
-/** Prefix length for a dotted-decimal netmask, or `null` if its one bits are not contiguous. */
-export function prefixForMask(mask: number): number | null {
-  for (let prefix = 0; prefix <= 32; prefix++) {
-    if (maskForPrefix(prefix) === mask) return prefix;
-  }
-  return null;
-}
 
 /**
  * Works out the subnet that contains an address.
@@ -77,8 +74,8 @@ export function calculateSubnet(input: string): SubnetResult {
   }
 
   const netmask = maskForPrefix(prefix);
-  const totalAddresses = 2 ** (32 - prefix);
-  const network = address - (address % totalAddresses);
+  const totalAddresses = blockSize(prefix);
+  const network = networkAddress(address, prefix);
   const last = network + totalAddresses - 1;
 
   let firstHost = network + 1;
@@ -101,10 +98,10 @@ export function calculateSubnet(input: string): SubnetResult {
     subnet: {
       address: formatIpv4(address),
       prefix,
-      cidr: `${formatIpv4(network)}/${prefix}`,
+      cidr: formatCidr(network, prefix),
       network: formatIpv4(network),
       netmask: formatIpv4(netmask),
-      wildcard: formatIpv4(IPV4_SIZE - 1 - netmask),
+      wildcard: formatIpv4(IPV4_ADDRESSES - 1 - netmask),
       broadcast: broadcast === null ? null : formatIpv4(broadcast),
       firstHost: formatIpv4(firstHost),
       lastHost: formatIpv4(lastHost),
