@@ -54,6 +54,7 @@ import { rsaKeyPairGenerator } from './rsa-key-pair-generator';
 import { safelinkDecoder } from './safelink-decoder';
 import { slugify } from './slugify';
 import { sqlPrettify } from './sql-prettify';
+import { stringObfuscator } from './string-obfuscator';
 import { svgPlaceholderGenerator } from './svg-placeholder-generator';
 import { temperatureConverter } from './temperature-converter';
 import { textDiff } from './text-diff';
@@ -135,6 +136,7 @@ const registered: readonly Tool[] = [
   safelinkDecoder,
   slugify,
   sqlPrettify,
+  stringObfuscator,
   svgPlaceholderGenerator,
   temperatureConverter,
   textDiff,
