@@ -2,6 +2,7 @@ import { useDeferredValue, useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
@@ -70,11 +71,7 @@ export function JsonFormatterScreen() {
           placeholder="Type or paste JSON"
           placeholderTextColor={colors.textSecondary}
           multiline
-          autoCapitalize="none"
-          autoCorrect={false}
-          spellCheck={false}
-          // The only way to keep iOS from curling typed quotes, which JSON cannot have.
-          keyboardType="ascii-capable"
+          {...literalTextInput}
           style={[styles.input, { color: colors.text }]}
         />
       </Section>
