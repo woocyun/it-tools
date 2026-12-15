@@ -8,6 +8,7 @@ Every tool runs on the device. The app has no accounts, ads or analytics, collec
 
 | Tool | Category | What it does |
 | --- | --- | --- |
+| Markdown to HTML | Converter | Converts CommonMark to HTML as you type, with GitHub's tables, strikethrough, task lists and autolinks as options, raw HTML escaped unless allowed, an optional full HTML document to copy, and a preview that runs no scripts and loads nothing from the internet |
 | PDF signature checker | Crypto | Picks a PDF from Files and checks each digital signature in it on the device: whether the signed bytes still match (SHA-1 to SHA-512), whether the signature value is valid for the signer's certificate (RSA PKCS #1 v1.5 and PSS, ECDSA P-256, P-384 and P-521), and whether changes were added after signing; shows the signer, claimed time, reason, location and the certificates included. It does not check trust or revocation. Files up to 20 MB |
 | JSON diff | Web | Compares two JSON documents as data, at any depth and whatever their key order or number format, matching array items by position or by content, and copies the differences as a JSON Patch (RFC 6902) or as text |
 | JSON to CSV | Development | Converts a JSON array of objects, a single object or an array of arrays to RFC 4180 CSV as you type, with nested objects flattened to dotted column names or kept as JSON text, a comma, semicolon or tab delimiter, CRLF or LF line endings, every digit of large numbers kept, a preview table and a warning (and optional escape) for values spreadsheets would read as formulas; also reads CSV back into a JSON array of objects |
@@ -128,6 +129,8 @@ The password strength analyser bundles the 3,000 most common passwords from the 
 The bcrypt tool uses [bcrypt.js](https://github.com/dcodeIO/bcrypt.js) by Daniel Wirtz and contributors, released under the BSD-3-Clause license.
 
 The BIP39 generator bundles the English word list of [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) from the [Bitcoin Improvement Proposals](https://github.com/bitcoin/bips) repository, released under the MIT license, and uses @noble/hashes for its checksum and seed.
+
+The Markdown to HTML tool uses [markdown-it](https://github.com/markdown-it/markdown-it) by Vitaly Puzrin, Alex Kocharin and contributors, released under the MIT license, and shows its preview in [react-native-webview](https://github.com/react-native-webview/react-native-webview), released under the MIT license.
 
 The PDF signature checker uses [@noble/curves](https://github.com/paulmillr/noble-curves) by Paul Miller for ECDSA, audited pure-JavaScript cryptography released under the MIT license.
 
