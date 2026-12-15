@@ -1,6 +1,6 @@
 import { bytesToHex } from '@/encoding/utf8';
 
-import { modifiedEui64, parseMac } from './mac';
+import { formatMac, modifiedEui64, parseMac, parseMacPrefix } from './mac';
 
 const hex = (bytes: Uint8Array | null) => (bytes ? bytesToHex(bytes, '') : null);
 
@@ -53,5 +53,53 @@ describe('modifiedEui64', () => {
     const mac = Uint8Array.of(0, 0, 0x5e, 0, 0x53, 1);
     modifiedEui64(mac);
     expect(hex(mac)).toBe('00005e005301');
+  });
+});
+
+describe('parseMacPrefix', () => {
+  it.each([
+    ['00:00:5e:00:53:01', '00005e005301'],
+    ['00-00-5E-00-53-01', '00005e005301'],
+    ['00 00 5e 00 53 01', '00005e005301'],
+    ['0000.5e00.5301', '00005e005301'],
+    ['00005E005301', '00005e005301'],
+    ['0:0:5e:0:53:1', '00005e005301'],
+    ['00:00:5e:ef:10:00:00:01', '00005eef10000001'],
+    ['0000.5eef.1000.0001', '00005eef10000001'],
+  ])('reads a whole address %j', (text, hex) => {
+    expect(parseMacPrefix(text)).toBe(hex);
+  });
+
+  it.each([
+    ['', ''],
+    ['  ', ''],
+    ['0', '0'],
+    ['00:00:5e', '00005e'],
+    ['00:00:5e:', '00005e'],
+    ['00:00:5e:0', '00005e0'],
+    ['00:00:5e:0:', '00005e00'],
+    ['0:0:5e', '00005e'],
+    ['0000.5e', '00005e'],
+    ['0000.', '0000'],
+    ['00005e0', '00005e0'],
+  ])('reads the start of an address %j', (text, hex) => {
+    expect(parseMacPrefix(text)).toBe(hex);
+  });
+
+  it.each(['00:00-5e', '00:005e', '000:00:5e', '00::5e', '0000.5e00.5301.0000.0', '00005e00530100010', 'mac', '0x00'])(
+    'rejects %j',
+    (text) => {
+      expect(parseMacPrefix(text)).toBeNull();
+    },
+  );
+});
+
+describe('formatMac', () => {
+  it('writes each style', () => {
+    expect(formatMac('00005e005301', 'colons')).toBe('00:00:5e:00:53:01');
+    expect(formatMac('00005e005301', 'hyphens')).toBe('00-00-5E-00-53-01');
+    expect(formatMac('00005E005301', 'dots')).toBe('0000.5e00.5301');
+    expect(formatMac('00005E005301', 'plain')).toBe('00005e005301');
+    expect(formatMac('00005e0', 'hyphens')).toBe('00-00-5E-0');
   });
 });
