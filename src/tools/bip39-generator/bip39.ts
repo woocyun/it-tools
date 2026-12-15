@@ -102,9 +102,17 @@ export function parseEntropyHex(text: string): EntropyResult {
   return { ok: true, entropy };
 }
 
-/** Splits a typed phrase into words: NFKD-normalised, lowercase, any run of spaces or new lines between words. */
+/**
+ * Splits a typed phrase into words, NFKD-normalised and lowercase. Spaces, new lines, digits and ASCII
+ * punctuation all separate words, so a numbered list ("1. abandon 2. ability") and the full stop iOS
+ * types for a double space are read as plain words.
+ */
 export function normaliseWords(text: string): string[] {
-  return text.normalize('NFKD').toLowerCase().split(/\s+/).filter(Boolean);
+  return text
+    .normalize('NFKD')
+    .toLowerCase()
+    .split(/[\s0-9!-/:-@[-`{-~]+/)
+    .filter(Boolean);
 }
 
 /** Edit distance between two short words: insertions, deletions and substitutions each cost one. */

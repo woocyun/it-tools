@@ -239,6 +239,10 @@ describe('normaliseWords', () => {
   it('lowercases and splits on any run of white space', () => {
     expect(normaliseWords('  Legal\tWINNER \n\n thank ')).toEqual(['legal', 'winner', 'thank']);
   });
+
+  it('treats digits and punctuation as separators', () => {
+    expect(normaliseWords('1. Legal. 2) winner, 3-thank;')).toEqual(['legal', 'winner', 'thank']);
+  });
 });
 
 describe('checkMnemonic', () => {

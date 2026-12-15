@@ -176,7 +176,16 @@ function SeedSection({ words }: { words: readonly string[] }) {
 }
 
 /** A phrase with its entropy, and a button that copies the phrase. */
-function PhraseResult({ words, entropy }: { words: readonly string[]; entropy: Uint8Array }) {
+function PhraseResult({
+  words,
+  entropy,
+  onGenerate,
+}: {
+  words: readonly string[];
+  entropy: Uint8Array;
+  /** Shows a Generate button beside the copy button. */
+  onGenerate?: () => void;
+}) {
   const { copiedKey, copy } = useCopy();
   const phrase = words.join(' ');
   const entropyHex = bytesToHex(entropy);
@@ -198,6 +207,7 @@ function PhraseResult({ words, entropy }: { words: readonly string[]; entropy: U
           title={copiedKey === 'phrase' ? 'Copied' : 'Copy phrase'}
           onPress={() => void copy('phrase', phrase)}
         />
+        {onGenerate ? <Button title="Generate" onPress={onGenerate} /> : null}
       </View>
     </>
   );
@@ -224,10 +234,7 @@ function GenerateMode() {
           />
         </OptionRow>
       </Section>
-      <PhraseResult words={generated.words} entropy={generated.entropy} />
-      <View style={styles.actions}>
-        <Button title="Generate" onPress={() => generate(count)} />
-      </View>
+      <PhraseResult words={generated.words} entropy={generated.entropy} onGenerate={() => generate(count)} />
       <SeedSection words={generated.words} />
     </>
   );
