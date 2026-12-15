@@ -103,6 +103,20 @@
         "pattern": "MIME_DB_COMMIT: string = '([0-9a-f]{7})'"
       },
       "note": "File name extensions for media types, and common types that are not registered, compiled by mime-db from the IANA registry and the mime.types files of Apache and nginx."
+    },
+    {
+      "id": "data:figlet-fonts",
+      "name": "FIGlet fonts",
+      "usedFor": "ASCII art text",
+      "url": "https://github.com/cmatsuoka/figlet",
+      "licence": "BSD-3-Clause",
+      "file": "figlet.txt",
+      "version": {
+        "label": "FIGlet",
+        "from": "src/tools/ascii-art-text/font-table.ts",
+        "pattern": "FIGLET_VERSION: string = '([0-9.]+)'"
+      },
+      "note": "The Standard, Big, Slant, Small, Small Slant, Shadow, Block, Lean, Script and Mini fonts distributed with FIGlet, by Glenn Chappell and Ian Chai, with changes by John Cowan and Paul Burton, cut down to printable ASCII and the German letters. The fonts also allow changes as long as the modifier's name is placed on a comment line, which the cut adds."
     }
   ],
   "credits": [
