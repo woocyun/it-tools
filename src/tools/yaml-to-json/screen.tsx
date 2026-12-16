@@ -4,12 +4,11 @@ import { StyleSheet, TextInput } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
-import { preview } from '@/json/preview';
 import type { Indent } from '@/json/print';
 import { monoFont, useTheme } from '@/theme';
 import type { YamlVersion } from '@/yaml/parse';
@@ -57,33 +56,13 @@ export function YamlToJsonScreen() {
     [text, version, style, indent],
   );
   const output = result.kind === 'ok' ? result : null;
-  const shown = useMemo(() => (output ? preview(output.json) : ''), [output]);
 
   const warnings = result.warnings.slice(0, MAX_WARNINGS);
   const moreWarnings = result.warnings.length - warnings.length;
-  const footer = output
-    ? [
-        ...describeNotes(output.documents, output.notes),
-        ...(shown === output.json ? [] : ['Only the start is shown. Copying takes all of it.']),
-      ].join('\n')
-    : '';
+  const footer = output ? describeNotes(output.documents, output.notes).join('\n') : null;
 
   return (
     <Screen>
-      <Section title="Options" footer={VERSION_NOTES[version]}>
-        <OptionRow label="Read as">
-          <SegmentedControl label="YAML version" options={VERSIONS} value={version} onChange={setVersion} />
-        </OptionRow>
-        <OptionRow label="Style">
-          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
-        </OptionRow>
-        {style === 'pretty' ? (
-          <OptionRow label="Indent">
-            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
-          </OptionRow>
-        ) : null}
-      </Section>
-
       <Section title="YAML">
         <TextInput
           accessibilityLabel="YAML to convert"
@@ -118,10 +97,28 @@ export function YamlToJsonScreen() {
       </ButtonRow>
 
       {output ? (
-        <Section title="JSON" footer={footer || undefined}>
-          <ValueRow value={shown} copied={copiedKey === 'output'} onCopy={() => copy('output', output.json)} />
-        </Section>
+        <ResultSection
+          title="JSON"
+          value={output.json}
+          footer={footer}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', output.json)}
+        />
       ) : null}
+
+      <Section title="Options" footer={VERSION_NOTES[version]}>
+        <OptionRow label="Read as">
+          <SegmentedControl label="YAML version" options={VERSIONS} value={version} onChange={setVersion} />
+        </OptionRow>
+        <OptionRow label="Style">
+          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
+        </OptionRow>
+        {style === 'pretty' ? (
+          <OptionRow label="Indent">
+            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
+          </OptionRow>
+        ) : null}
+      </Section>
     </Screen>
   );
 }

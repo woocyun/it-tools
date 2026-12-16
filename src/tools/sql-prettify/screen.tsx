@@ -6,13 +6,12 @@ import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { MenuButton } from '@/components/menu-button';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
-import { preview } from '@/json/preview';
 import { monoFont, useTheme } from '@/theme';
 
 import { DIALECTS, dialectById, type DialectId } from './dialects';
@@ -57,36 +56,10 @@ export function SqlPrettifyScreen() {
     [text, dialect, indent, keywordCase, minify, removeComments],
   );
   const ok = result.kind === 'ok' ? result : null;
-  const shown = useMemo(() => (ok ? preview(ok.output) : ''), [ok]);
   const { parameters } = dialectById(dialect);
 
   return (
     <Screen>
-      <Section
-        title="Options"
-        footer={
-          `Parameters such as ${parameters} are kept as written. ` +
-          'Only spaces, line breaks and the case of keywords and data types change.' +
-          (keywordCase === 'preserve' ? '' : ' A name that is also a keyword may change case too.')
-        }>
-        <OptionRow label="Dialect">
-          <MenuButton label="Dialect" options={DIALECT_OPTIONS} value={dialect} onChange={setDialect} />
-        </OptionRow>
-        <OptionRow label="Style">
-          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
-        </OptionRow>
-        {minify ? (
-          <SwitchRow label="Remove comments" value={removeComments} onChange={setRemoveComments} />
-        ) : (
-          <OptionRow label="Indent">
-            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
-          </OptionRow>
-        )}
-        <OptionRow label="Keywords">
-          <SegmentedControl label="Keywords" options={CASES} value={keywordCase} onChange={setKeywordCase} />
-        </OptionRow>
-      </Section>
-
       <Section title="SQL">
         <TextInput
           accessibilityLabel="SQL to format"
@@ -113,22 +86,44 @@ export function SqlPrettifyScreen() {
       </ButtonRow>
 
       {ok ? (
-        <Section
+        <ResultSection
           title={minify ? 'Minified' : 'Formatted'}
+          value={ok.output}
           footer={
-            [
-              minify
-                ? 'One line per statement. A comment that runs to the end of its line still ends it. ' +
-                  'Optimizer hints are kept even when comments are removed.'
-                : null,
-              shown === ok.output ? null : 'Only the start is shown. Copying takes all of it.',
-            ]
-              .filter(Boolean)
-              .join('\n\n') || undefined
-          }>
-          <ValueRow value={shown} copied={copiedKey === 'output'} onCopy={() => copy('output', ok.output)} />
-        </Section>
+            minify
+              ? 'One line per statement. A comment that runs to the end of its line still ends it. ' +
+                'Optimizer hints are kept even when comments are removed.'
+              : null
+          }
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', ok.output)}
+        />
       ) : null}
+
+      <Section
+        title="Options"
+        footer={
+          `Parameters such as ${parameters} are kept as written. ` +
+          'Only spaces, line breaks and the case of keywords and data types change.' +
+          (keywordCase === 'preserve' ? '' : ' A name that is also a keyword may change case too.')
+        }>
+        <OptionRow label="Dialect">
+          <MenuButton label="Dialect" options={DIALECT_OPTIONS} value={dialect} onChange={setDialect} />
+        </OptionRow>
+        <OptionRow label="Style">
+          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
+        </OptionRow>
+        {minify ? (
+          <SwitchRow label="Remove comments" value={removeComments} onChange={setRemoveComments} />
+        ) : (
+          <OptionRow label="Indent">
+            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
+          </OptionRow>
+        )}
+        <OptionRow label="Keywords">
+          <SegmentedControl label="Keywords" options={CASES} value={keywordCase} onChange={setKeywordCase} />
+        </OptionRow>
+      </Section>
     </Screen>
   );
 }

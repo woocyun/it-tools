@@ -4,11 +4,11 @@ import { StyleSheet, TextInput } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
 import { monoFont, useTheme } from '@/theme';
 
 import { decodeEntities, encodeEntities, type EscapeScope, type ReferenceStyle } from './html-entities';
@@ -64,20 +64,10 @@ export function HtmlEntitiesScreen() {
 
   return (
     <Screen>
-      <Section title="Options" footer={optionsFooter(mode, scope, style)}>
+      <Section title="Direction">
         <OptionRow label="Mode">
           <SegmentedControl label="Mode" options={MODES} value={mode} onChange={setMode} />
         </OptionRow>
-        {encoding ? (
-          <OptionRow label="Escape">
-            <SegmentedControl label="Escape" options={SCOPES} value={scope} onChange={setScope} />
-          </OptionRow>
-        ) : null}
-        {encoding && scope === 'non-ascii' ? (
-          <OptionRow label="Write as">
-            <SegmentedControl label="Write as" options={STYLES} value={style} onChange={setStyle} />
-          </OptionRow>
-        ) : null}
       </Section>
 
       <Section title={encoding ? 'Text' : 'HTML'}>
@@ -94,15 +84,31 @@ export function HtmlEntitiesScreen() {
       </Section>
 
       {result !== null ? (
-        <Section title={encoding ? 'Escaped' : 'Unescaped'}>
-          <ValueRow value={result} copied={copiedKey === 'output'} onCopy={() => copy('output', result)} />
-        </Section>
+        <ResultSection
+          title={encoding ? 'Escaped' : 'Unescaped'}
+          value={result}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', result)}
+        />
       ) : null}
 
       <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
         <Button title={encoding ? 'Decode result' : 'Encode result'} disabled={result === null} onPress={swap} />
       </ButtonRow>
+
+      <Section title="Options" footer={optionsFooter(mode, scope, style)}>
+        {encoding ? (
+          <OptionRow label="Escape">
+            <SegmentedControl label="Escape" options={SCOPES} value={scope} onChange={setScope} />
+          </OptionRow>
+        ) : null}
+        {encoding && scope === 'non-ascii' ? (
+          <OptionRow label="Write as">
+            <SegmentedControl label="Write as" options={STYLES} value={style} onChange={setStyle} />
+          </OptionRow>
+        ) : null}
+      </Section>
     </Screen>
   );
 }

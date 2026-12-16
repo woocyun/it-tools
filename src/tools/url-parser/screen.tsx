@@ -54,6 +54,7 @@ export function UrlParserScreen() {
           submitBehavior="blurAndSubmit"
           returnKeyType="done"
           {...literalTextInput}
+          keyboardType="url"
           style={[styles.input, { color: colors.text }]}
         />
       </Section>

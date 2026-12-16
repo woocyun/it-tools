@@ -4,11 +4,11 @@ import { StyleSheet, TextInput } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
 import { monoFont, useTheme } from '@/theme';
 
 import { decodeText, encodeText, type Base64Variant } from './convert';
@@ -69,15 +69,10 @@ export function Base64TextScreen() {
 
   return (
     <Screen>
-      <Section title="Options">
+      <Section title="Direction">
         <OptionRow label="Mode">
           <SegmentedControl label="Mode" options={MODES} value={mode} onChange={setMode} />
         </OptionRow>
-        {mode === 'encode' ? (
-          <OptionRow label="Alphabet">
-            <SegmentedControl label="Alphabet" options={VARIANTS} value={variant} onChange={setVariant} />
-          </OptionRow>
-        ) : null}
       </Section>
 
       <Section
@@ -102,15 +97,27 @@ export function Base64TextScreen() {
       {output && 'error' in output ? (
         <SectionFooter danger>{output.error}</SectionFooter>
       ) : output ? (
-        <Section title={output.title} footer={output.footer}>
-          <ValueRow value={output.value} copied={copiedKey === 'output'} onCopy={() => copy('output', output.value)} />
-        </Section>
+        <ResultSection
+          title={output.title}
+          value={output.value}
+          footer={output.footer}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', output.value)}
+        />
       ) : null}
 
       <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
         <Button title={mode === 'encode' ? 'Decode result' : 'Encode result'} disabled={!canSwap} onPress={swap} />
       </ButtonRow>
+
+      {mode === 'encode' ? (
+        <Section title="Options">
+          <OptionRow label="Alphabet">
+            <SegmentedControl label="Alphabet" options={VARIANTS} value={variant} onChange={setVariant} />
+          </OptionRow>
+        </Section>
+      ) : null}
     </Screen>
   );
 }

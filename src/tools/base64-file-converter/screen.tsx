@@ -196,11 +196,6 @@ function EncodeSide() {
 
       {state.kind === 'error' ? <SectionFooter danger>{state.message}</SectionFooter> : null}
 
-      <Section title="Options">
-        <SwitchRow label="URL-safe alphabet" value={urlSafe} onChange={setUrlSafe} />
-        <SwitchRow label="Line breaks every 76" value={lineBreaks} onChange={setLineBreaks} />
-      </Section>
-
       {done ? (
         <>
           <Section
@@ -215,6 +210,11 @@ function EncodeSide() {
           </Section>
         </>
       ) : null}
+
+      <Section title="Options">
+        <SwitchRow label="URL-safe alphabet" value={urlSafe} onChange={setUrlSafe} />
+        <SwitchRow label="Line breaks every 76" value={lineBreaks} onChange={setLineBreaks} />
+      </Section>
     </>
   );
 }

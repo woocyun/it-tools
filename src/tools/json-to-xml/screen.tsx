@@ -5,13 +5,12 @@ import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { useLargeText } from '@/components/large-text';
 import { OptionRow, stackedField } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
-import { preview } from '@/json/preview';
 import { monoFont, useTheme } from '@/theme';
 import type { Indent } from '@/xml/print';
 
@@ -53,7 +52,6 @@ export function JsonToXmlScreen() {
     [text, name, style, indent, declaration],
   );
   const ok = result.kind === 'ok' ? result : null;
-  const shown = useMemo(() => (ok ? preview(ok.xml) : ''), [ok]);
   const notes = ok
     ? [
         ok.wrapped ? `The JSON is not one object with a single key, so it is inside <${ok.root}>.` : null,
@@ -63,30 +61,6 @@ export function JsonToXmlScreen() {
 
   return (
     <Screen>
-      <Section title="Options">
-        <OptionRow label="Style">
-          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
-        </OptionRow>
-        {style === 'pretty' ? (
-          <OptionRow label="Indent">
-            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
-          </OptionRow>
-        ) : null}
-        <SwitchRow label="XML declaration" value={declaration} onChange={setDeclaration} />
-        <OptionRow label="Root element">
-          <TextInput
-            accessibilityLabel="Root element name"
-            value={rootName}
-            onChangeText={setRootName}
-            placeholder="root"
-            placeholderTextColor={colors.textSecondary}
-            returnKeyType="done"
-            {...literalTextInput}
-            style={[styles.rootInput, largeText && stackedField, { color: colors.text }]}
-          />
-        </OptionRow>
-      </Section>
-
       <Section title="JSON" footer={MAPPING}>
         <TextInput
           accessibilityLabel="JSON to convert"
@@ -114,12 +88,37 @@ export function JsonToXmlScreen() {
       </ButtonRow>
 
       {ok ? (
-        <Section
+        <ResultSection
           title="XML"
-          footer={shown === ok.xml ? undefined : 'Only the start is shown. Copying takes all of it.'}>
-          <ValueRow value={shown} copied={copiedKey === 'output'} onCopy={() => copy('output', ok.xml)} />
-        </Section>
+          value={ok.xml}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', ok.xml)}
+        />
       ) : null}
+
+      <Section title="Options">
+        <OptionRow label="Style">
+          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
+        </OptionRow>
+        {style === 'pretty' ? (
+          <OptionRow label="Indent">
+            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
+          </OptionRow>
+        ) : null}
+        <SwitchRow label="XML declaration" value={declaration} onChange={setDeclaration} />
+        <OptionRow label="Root element">
+          <TextInput
+            accessibilityLabel="Root element name"
+            value={rootName}
+            onChangeText={setRootName}
+            placeholder="root"
+            placeholderTextColor={colors.textSecondary}
+            returnKeyType="done"
+            {...literalTextInput}
+            style={[styles.rootInput, largeText && stackedField, { color: colors.text }]}
+          />
+        </OptionRow>
+      </Section>
     </Screen>
   );
 }

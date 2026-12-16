@@ -4,13 +4,13 @@ import { StyleSheet, TextInput } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
 import { ValueRow } from '@/components/value-row';
-import { preview } from '@/json/preview';
 import { monoFont, useTheme } from '@/theme';
 import type { Indent } from '@/xml/print';
 
@@ -44,24 +44,11 @@ export function XmlFormatterScreen() {
     [text, style, indent, collapseEmpty],
   );
   const ok = result.kind === 'ok' ? result : null;
-  const shown = useMemo(() => (ok ? preview(ok.output) : ''), [ok]);
   const warnings = result.kind === 'empty' ? [] : result.warnings;
   const kept = ok ? keptNote(ok.keptAsWritten) : null;
 
   return (
     <Screen>
-      <Section title="Options">
-        <OptionRow label="Style">
-          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
-        </OptionRow>
-        {style === 'pretty' ? (
-          <OptionRow label="Indent">
-            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
-          </OptionRow>
-        ) : null}
-        <SwitchRow label="Collapse empty elements" value={collapseEmpty} onChange={setCollapseEmpty} />
-      </Section>
-
       <Section title="XML">
         <TextInput
           accessibilityLabel="XML to format"
@@ -78,6 +65,26 @@ export function XmlFormatterScreen() {
       {result.kind === 'error' ? <SectionFooter danger>{problemText(result.error)}</SectionFooter> : null}
       {warnings.length > 0 ? (
         <SectionFooter>{warnings.map((warning) => `Warning: ${problemText(warning)}`).join('\n')}</SectionFooter>
+      ) : null}
+
+      {/* Above the result, which can be many screens long. */}
+      <ButtonRow>
+        <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
+        <Button
+          title={copiedKey === 'output' ? 'Copied' : 'Copy result'}
+          disabled={!ok}
+          onPress={() => ok && copy('output', ok.output)}
+        />
+      </ButtonRow>
+
+      {ok ? (
+        <ResultSection
+          title={style === 'pretty' ? 'Formatted' : 'Minified'}
+          value={ok.output}
+          footer={kept}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', ok.output)}
+        />
       ) : null}
 
       {ok ? (
@@ -97,25 +104,17 @@ export function XmlFormatterScreen() {
         </Section>
       ) : null}
 
-      {/* Above the result, which can be many screens long. */}
-      <ButtonRow>
-        <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
-        <Button
-          title={copiedKey === 'output' ? 'Copied' : 'Copy result'}
-          disabled={!ok}
-          onPress={() => ok && copy('output', ok.output)}
-        />
-      </ButtonRow>
-
-      {ok ? (
-        <Section
-          title={style === 'pretty' ? 'Formatted' : 'Minified'}
-          footer={[kept, shown === ok.output ? null : 'Only the start is shown. Copying takes all of it.']
-            .filter(Boolean)
-            .join('\n\n') || undefined}>
-          <ValueRow value={shown} copied={copiedKey === 'output'} onCopy={() => copy('output', ok.output)} />
-        </Section>
-      ) : null}
+      <Section title="Options">
+        <OptionRow label="Style">
+          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
+        </OptionRow>
+        {style === 'pretty' ? (
+          <OptionRow label="Indent">
+            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
+          </OptionRow>
+        ) : null}
+        <SwitchRow label="Collapse empty elements" value={collapseEmpty} onChange={setCollapseEmpty} />
+      </Section>
     </Screen>
   );
 }

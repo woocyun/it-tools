@@ -4,13 +4,12 @@ import { StyleSheet, TextInput } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
-import { preview } from '@/json/preview';
 import { monoFont, useTheme } from '@/theme';
 import type { YamlVersion } from '@/yaml/parse';
 
@@ -53,21 +52,12 @@ export function YamlToTomlScreen() {
     [text, version, inlineSmallTables, multilineStrings],
   );
   const ok = result.kind === 'ok' ? result : null;
-  const shown = useMemo(() => (ok ? preview(ok.toml) : ''), [ok]);
 
   const warnings = result.warnings.slice(0, MAX_WARNINGS);
   const moreWarnings = result.warnings.length - warnings.length;
 
   return (
     <Screen>
-      <Section title="Options" footer={`${VERSION_NOTES[version]}\n${OPTIONS_FOOTER}`}>
-        <OptionRow label="Read as">
-          <SegmentedControl label="YAML version" options={VERSIONS} value={version} onChange={setVersion} />
-        </OptionRow>
-        <SwitchRow label="Small tables inline" value={inlineSmallTables} onChange={setInlineSmallTables} />
-        <SwitchRow label="Multi-line strings" value={multilineStrings} onChange={setMultilineStrings} />
-      </Section>
-
       <Section title="YAML" footer={INPUT_FOOTER}>
         <TextInput
           accessibilityLabel="YAML to convert"
@@ -103,12 +93,21 @@ export function YamlToTomlScreen() {
       </ButtonRow>
 
       {ok && ok.toml !== '' ? (
-        <Section
+        <ResultSection
           title="TOML"
-          footer={shown === ok.toml ? undefined : 'Only the start is shown. Copying takes all of it.'}>
-          <ValueRow value={shown} copied={copiedKey === 'output'} onCopy={() => copy('output', ok.toml)} />
-        </Section>
+          value={ok.toml}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', ok.toml)}
+        />
       ) : null}
+
+      <Section title="Options" footer={`${VERSION_NOTES[version]}\n${OPTIONS_FOOTER}`}>
+        <OptionRow label="Read as">
+          <SegmentedControl label="YAML version" options={VERSIONS} value={version} onChange={setVersion} />
+        </OptionRow>
+        <SwitchRow label="Small tables inline" value={inlineSmallTables} onChange={setInlineSmallTables} />
+        <SwitchRow label="Multi-line strings" value={multilineStrings} onChange={setMultilineStrings} />
+      </Section>
     </Screen>
   );
 }

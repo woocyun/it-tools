@@ -4,14 +4,13 @@ import { StyleSheet, TextInput } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
 import type { Indent } from '@/json/print';
-import { preview } from '@/json/preview';
 import { monoFont, useTheme } from '@/theme';
 
 import { convertXmlToJson, leftOutNote, problemText } from './xml-to-json';
@@ -50,7 +49,6 @@ export function XmlToJsonScreen() {
     [text, types, alwaysArrays, style, indent],
   );
   const ok = result.kind === 'ok' ? result : null;
-  const shown = useMemo(() => (ok ? preview(ok.json) : ''), [ok]);
   const warnings = result.kind === 'empty' ? [] : result.warnings;
   const notes = [
     ...warnings.map((warning) => `Warning: ${problemText(warning)}`),
@@ -59,19 +57,6 @@ export function XmlToJsonScreen() {
 
   return (
     <Screen>
-      <Section title="Options">
-        <OptionRow label="Style">
-          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
-        </OptionRow>
-        {style === 'pretty' ? (
-          <OptionRow label="Indent">
-            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
-          </OptionRow>
-        ) : null}
-        <SwitchRow label="Detect numbers and booleans" value={types} onChange={setTypes} />
-        <SwitchRow label="Always use arrays" value={alwaysArrays} onChange={setAlwaysArrays} />
-      </Section>
-
       <Section title="XML" footer={MAPPING}>
         <TextInput
           accessibilityLabel="XML to convert"
@@ -99,12 +84,26 @@ export function XmlToJsonScreen() {
       </ButtonRow>
 
       {ok ? (
-        <Section
+        <ResultSection
           title="JSON"
-          footer={shown === ok.json ? undefined : 'Only the start is shown. Copying takes all of it.'}>
-          <ValueRow value={shown} copied={copiedKey === 'output'} onCopy={() => copy('output', ok.json)} />
-        </Section>
+          value={ok.json}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', ok.json)}
+        />
       ) : null}
+
+      <Section title="Options">
+        <OptionRow label="Style">
+          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
+        </OptionRow>
+        {style === 'pretty' ? (
+          <OptionRow label="Indent">
+            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
+          </OptionRow>
+        ) : null}
+        <SwitchRow label="Detect numbers and booleans" value={types} onChange={setTypes} />
+        <SwitchRow label="Always use arrays" value={alwaysArrays} onChange={setAlwaysArrays} />
+      </Section>
     </Screen>
   );
 }

@@ -4,14 +4,13 @@ import { StyleSheet, TextInput } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
 import { parseJson } from '@/json/parse';
-import { preview } from '@/json/preview';
 import { printJson, type Indent } from '@/json/print';
 import { monoFont, useTheme } from '@/theme';
 
@@ -42,26 +41,12 @@ export function JsonFormatterScreen() {
   const output = useMemo(() => {
     if (!parsed.ok || parsed.node === null) return null;
     const value = printJson(parsed.node, { indent: style === 'pretty' ? indent : null, sortKeys });
-    return value === null ? { tooLong: true as const } : { tooLong: false as const, value, shown: preview(value) };
+    return value === null ? { tooLong: true as const } : { tooLong: false as const, value };
   }, [parsed, style, indent, sortKeys]);
   const result = output && !output.tooLong ? output : null;
 
   return (
     <Screen>
-      <Section
-        title="Options"
-        footer={sortKeys ? 'Keys are sorted by character code, so capital letters come first.' : undefined}>
-        <OptionRow label="Style">
-          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
-        </OptionRow>
-        {style === 'pretty' ? (
-          <OptionRow label="Indent">
-            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
-          </OptionRow>
-        ) : null}
-        <SwitchRow label="Sort keys" value={sortKeys} onChange={setSortKeys} />
-      </Section>
-
       <Section title="JSON">
         <TextInput
           accessibilityLabel="JSON to format"
@@ -94,12 +79,27 @@ export function JsonFormatterScreen() {
       </ButtonRow>
 
       {result ? (
-        <Section
+        <ResultSection
           title={style === 'pretty' ? 'Formatted' : 'Minified'}
-          footer={result.shown === result.value ? undefined : 'Only the start is shown. Copying takes all of it.'}>
-          <ValueRow value={result.shown} copied={copiedKey === 'output'} onCopy={() => copy('output', result.value)} />
-        </Section>
+          value={result.value}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', result.value)}
+        />
       ) : null}
+
+      <Section
+        title="Options"
+        footer={sortKeys ? 'Keys are sorted by character code, so capital letters come first.' : undefined}>
+        <OptionRow label="Style">
+          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
+        </OptionRow>
+        {style === 'pretty' ? (
+          <OptionRow label="Indent">
+            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
+          </OptionRow>
+        ) : null}
+        <SwitchRow label="Sort keys" value={sortKeys} onChange={setSortKeys} />
+      </Section>
     </Screen>
   );
 }
