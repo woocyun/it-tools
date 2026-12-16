@@ -94,9 +94,14 @@ export function Base64TextScreen() {
         />
       </Section>
 
-      {output && 'error' in output ? (
-        <SectionFooter danger>{output.error}</SectionFooter>
-      ) : output ? (
+      {output && 'error' in output ? <SectionFooter danger>{output.error}</SectionFooter> : null}
+
+      <ButtonRow>
+        <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
+        <Button title={mode === 'encode' ? 'Decode result' : 'Encode result'} disabled={!canSwap} onPress={swap} />
+      </ButtonRow>
+
+      {output && !('error' in output) ? (
         <ResultSection
           title={output.title}
           value={output.value}
@@ -105,11 +110,6 @@ export function Base64TextScreen() {
           onCopy={() => copy('output', output.value)}
         />
       ) : null}
-
-      <ButtonRow>
-        <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
-        <Button title={mode === 'encode' ? 'Decode result' : 'Encode result'} disabled={!canSwap} onPress={swap} />
-      </ButtonRow>
 
       {mode === 'encode' ? (
         <Section title="Options">

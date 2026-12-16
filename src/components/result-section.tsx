@@ -1,11 +1,11 @@
 import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions } from 'react-native';
 
 import { preview } from '@/json/preview';
 import { useTheme } from '@/theme';
 
-import { collapse } from './collapse';
+import { CHARACTERS_PER_ROW, collapse } from './collapse';
 import { Section } from './section';
 import { ValueRow } from './value-row';
 
@@ -27,7 +27,10 @@ type ResultSectionProps = {
 export function ResultSection({ title, value, footer, copied, onCopy }: ResultSectionProps) {
   const colors = useTheme();
   const [expanded, setExpanded] = useState(false);
-  const start = useMemo(() => collapse(value), [value]);
+  // With larger text fewer characters fit on a row, so the collapsed result keeps about the same number of rows.
+  const { fontScale } = useWindowDimensions();
+  const perRow = Math.max(8, Math.floor(CHARACTERS_PER_ROW / Math.max(1, fontScale)));
+  const start = useMemo(() => collapse(value, perRow), [value, perRow]);
   const most = useMemo(() => preview(value), [value]);
   const collapsible = start !== value;
   const shown = expanded ? most : start;

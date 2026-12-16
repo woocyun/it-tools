@@ -168,6 +168,17 @@ describe('parsePhone problems', () => {
     expect(parsePhone('+1 555 0100', 'GB')).toMatchObject({ state: 'incomplete', error: 'Too short for a number in +1.' });
   });
 
+  it('reads an extension mark without digits as unfinished', () => {
+    expect(parsePhone('2015550123#', 'US')).toEqual({
+      state: 'incomplete',
+      progress: 'Type the digits of the extension.',
+      error: 'The extension has no digits.',
+    });
+    expect(parsePhone('201-555-0123 ext.', 'US').state).toBe('incomplete');
+    expect(parsePhone('(201) 555-0123 x', 'US').state).toBe('incomplete');
+    expect(parsePhone('2015550123#12', 'US').state).toBe('parsed');
+  });
+
   it('says when a number is too long', () => {
     expect(parsePhone('07700 900123 4567', 'GB')).toEqual({
       state: 'invalid',

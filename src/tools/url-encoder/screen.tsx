@@ -80,9 +80,14 @@ export function UrlEncoderScreen() {
         />
       </Section>
 
-      {result && !result.ok ? (
-        <SectionFooter danger>{result.error}</SectionFooter>
-      ) : result ? (
+      {result && !result.ok ? <SectionFooter danger>{result.error}</SectionFooter> : null}
+
+      <ButtonRow>
+        <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
+        <Button title={encoding ? 'Decode result' : 'Encode result'} disabled={!result?.ok} onPress={swap} />
+      </ButtonRow>
+
+      {result?.ok ? (
         <ResultSection
           title={encoding ? 'Encoded' : 'Decoded'}
           value={result.value}
@@ -90,11 +95,6 @@ export function UrlEncoderScreen() {
           onCopy={() => copy('output', result.value)}
         />
       ) : null}
-
-      <ButtonRow>
-        <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
-        <Button title={encoding ? 'Decode result' : 'Encode result'} disabled={!result?.ok} onPress={swap} />
-      </ButtonRow>
 
       <Section title="Options" footer={encoding ? SCOPE_FOOTERS[scope] : undefined}>
         {encoding ? (

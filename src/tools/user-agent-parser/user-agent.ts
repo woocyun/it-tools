@@ -577,7 +577,7 @@ export function parseUserAgent(input: string): UserAgent | null {
       );
     } else if (!safari) {
       notes.push(
-        `Since version 26, iOS and iPadOS keep saying 18.6 or 18.7 (the version is frozen), so this device may run a newer version than ${frozen[0]}.`,
+        `Since version 26, iOS and iPadOS keep saying 18.6 or 18.7 (the version is frozen), so the device may run a newer version than ${frozen[0]}.`,
       );
     }
   }
