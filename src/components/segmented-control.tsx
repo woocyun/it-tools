@@ -8,6 +8,8 @@ type SegmentedControlProps<T extends string> = {
   options: readonly { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  /** Share the width of the container equally instead of fitting the labels. */
+  fullWidth?: boolean;
 };
 
 /** Picks one of a few short options. */
@@ -16,6 +18,7 @@ export function SegmentedControl<T extends string>({
   options,
   value,
   onChange,
+  fullWidth = false,
 }: SegmentedControlProps<T>) {
   const colors = useTheme();
   return (
@@ -31,7 +34,11 @@ export function SegmentedControl<T extends string>({
             accessibilityRole="radio"
             accessibilityState={{ selected }}
             onPress={() => onChange(option.value)}
-            style={[styles.segment, selected && { backgroundColor: colors.controlSelected }]}>
+            style={[
+              styles.segment,
+              fullWidth && styles.equalSegment,
+              selected && { backgroundColor: colors.controlSelected },
+            ]}>
             <Text style={[styles.label, { color: colors.text }]}>{option.label}</Text>
           </Pressable>
         );
@@ -55,6 +62,9 @@ const styles = StyleSheet.create({
     borderCurve: 'continuous',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  equalSegment: {
+    flex: 1,
   },
   label: {
     fontSize: 15,

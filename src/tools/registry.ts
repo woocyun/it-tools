@@ -177,7 +177,7 @@ export function toolsInCategory(id: CategoryId): Tool[] {
   return tools.filter((tool) => tool.category === id);
 }
 
-/** Categories that have at least one tool, in listing order. */
+/** Categories that have at least one tool, ordered by name. */
 export function categoriesWithTools(): Category[] {
   return categories.filter((category) => tools.some((tool) => tool.category === category.id));
 }
