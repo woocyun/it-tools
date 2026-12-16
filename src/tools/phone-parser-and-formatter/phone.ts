@@ -239,6 +239,15 @@ export function parsePhone(input: string, defaultCountry: CountryCode): PhoneRes
     };
   }
 
+  // The extension mark is typed before its digits, so on its own it is unfinished, not wrong.
+  if (/[\d)]\s*(#|ext\.?|x)$/i.test(text)) {
+    return {
+      state: 'incomplete',
+      progress: 'Type the digits of the extension.',
+      error: 'The extension has no digits.',
+    };
+  }
+
   const { found, prefix } = withInternationalPrefix(text, defaultCountry);
   const { number, problem } = found;
   const where = wherePhrase(text, defaultCountry, number);

@@ -27,6 +27,11 @@ const CASES: [string, string, Expected][] = [
     { browser: 'Safari', browserVersion: '26.0', os: 'iOS', osVersion: '18.6', note: /suggests iOS 26/ },
   ],
   [
+    'web view in an iPhone app with the frozen system version',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148',
+    { engine: 'WebKit', os: 'iOS', osVersion: '18.7', type: 'phone', note: /may run a newer version than 18\.7/ },
+  ],
+  [
     'Safari on iPad (mobile site)',
     'Mozilla/5.0 (iPad; CPU OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1',
     { browser: 'Safari', os: 'iPadOS', osVersion: '16.6', type: 'tablet', vendor: 'Apple', model: 'iPad' },
@@ -525,5 +530,22 @@ describe('cleanUserAgent', () => {
     expect(cleanUserAgent('user-agent:curl/8.7.1')).toBe('curl/8.7.1');
     expect(cleanUserAgent('"Mozilla/5.0 (X11; Linux x86_64)"')).toBe('Mozilla/5.0 (X11; Linux x86_64)');
     expect(cleanUserAgent('Mozilla/5.0\n(X11;\r\nLinux x86_64)')).toBe('Mozilla/5.0 (X11; Linux x86_64)');
+  });
+});
+
+describe('the frozen iOS version', () => {
+  const frozenNote = /the version is frozen/;
+  const notes = (ua: string) => parseUserAgent(ua)?.notes.join('\n') ?? '';
+
+  it('is not mentioned for Safari 18, whose own version says the system is not newer', () => {
+    expect(
+      notes('Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1'),
+    ).not.toMatch(frozenNote);
+  });
+
+  it('is not mentioned for other iOS versions', () => {
+    expect(
+      notes('Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'),
+    ).not.toMatch(frozenNote);
   });
 });

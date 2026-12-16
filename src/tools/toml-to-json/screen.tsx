@@ -4,12 +4,11 @@ import { StyleSheet, TextInput } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
-import { preview } from '@/json/preview';
 import type { Indent } from '@/json/print';
 import { monoFont, useTheme } from '@/theme';
 
@@ -46,21 +45,9 @@ export function TomlToJsonScreen() {
     [text, style, indent],
   );
   const ok = result.kind === 'ok' ? result : null;
-  const shown = useMemo(() => (ok ? preview(ok.json) : ''), [ok]);
 
   return (
     <Screen>
-      <Section title="Options">
-        <OptionRow label="Style">
-          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
-        </OptionRow>
-        {style === 'pretty' ? (
-          <OptionRow label="Indent">
-            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
-          </OptionRow>
-        ) : null}
-      </Section>
-
       <Section title="TOML" footer={INPUT_FOOTER}>
         <TextInput
           accessibilityLabel="TOML to convert"
@@ -88,10 +75,24 @@ export function TomlToJsonScreen() {
       </ButtonRow>
 
       {ok ? (
-        <Section title="JSON" footer={shown === ok.json ? undefined : 'Only the start is shown. Copying takes all of it.'}>
-          <ValueRow value={shown} copied={copiedKey === 'output'} onCopy={() => copy('output', ok.json)} />
-        </Section>
+        <ResultSection
+          title="JSON"
+          value={ok.json}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', ok.json)}
+        />
       ) : null}
+
+      <Section title="Options">
+        <OptionRow label="Style">
+          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
+        </OptionRow>
+        {style === 'pretty' ? (
+          <OptionRow label="Indent">
+            <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
+          </OptionRow>
+        ) : null}
+      </Section>
     </Screen>
   );
 }

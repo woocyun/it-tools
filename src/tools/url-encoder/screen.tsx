@@ -4,12 +4,12 @@ import { StyleSheet, TextInput } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
 import { percentDecode, percentEncode, type EncodeScope } from '@/encoding/percent';
 import { monoFont, useTheme } from '@/theme';
 
@@ -55,20 +55,10 @@ export function UrlEncoderScreen() {
 
   return (
     <Screen>
-      <Section title="Options" footer={encoding ? SCOPE_FOOTERS[scope] : undefined}>
+      <Section title="Direction">
         <OptionRow label="Mode">
           <SegmentedControl label="Mode" options={MODES} value={mode} onChange={setMode} />
         </OptionRow>
-        {encoding ? (
-          <OptionRow label="Scope">
-            <SegmentedControl label="Scope" options={SCOPES} value={scope} onChange={setScope} />
-          </OptionRow>
-        ) : null}
-        {encoding && scope === 'component' ? (
-          <SwitchRow label="Space as +" value={plus} onChange={setPlus} />
-        ) : !encoding ? (
-          <SwitchRow label="+ as space" value={plus} onChange={setPlus} />
-        ) : null}
       </Section>
 
       <Section
@@ -90,18 +80,34 @@ export function UrlEncoderScreen() {
         />
       </Section>
 
-      {result && !result.ok ? (
-        <SectionFooter danger>{result.error}</SectionFooter>
-      ) : result ? (
-        <Section title={encoding ? 'Encoded' : 'Decoded'}>
-          <ValueRow value={result.value} copied={copiedKey === 'output'} onCopy={() => copy('output', result.value)} />
-        </Section>
-      ) : null}
+      {result && !result.ok ? <SectionFooter danger>{result.error}</SectionFooter> : null}
 
       <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
         <Button title={encoding ? 'Decode result' : 'Encode result'} disabled={!result?.ok} onPress={swap} />
       </ButtonRow>
+
+      {result?.ok ? (
+        <ResultSection
+          title={encoding ? 'Encoded' : 'Decoded'}
+          value={result.value}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', result.value)}
+        />
+      ) : null}
+
+      <Section title="Options" footer={encoding ? SCOPE_FOOTERS[scope] : undefined}>
+        {encoding ? (
+          <OptionRow label="Scope">
+            <SegmentedControl label="Scope" options={SCOPES} value={scope} onChange={setScope} />
+          </OptionRow>
+        ) : null}
+        {encoding && scope === 'component' ? (
+          <SwitchRow label="Space as +" value={plus} onChange={setPlus} />
+        ) : !encoding ? (
+          <SwitchRow label="+ as space" value={plus} onChange={setPlus} />
+        ) : null}
+      </Section>
     </Screen>
   );
 }

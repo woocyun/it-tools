@@ -4,11 +4,11 @@ import { StyleSheet, TextInput } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
 import { monoFont, useTheme } from '@/theme';
 
 import { decodeEntities, encodeEntities, type EscapeScope, type ReferenceStyle } from './html-entities';
@@ -37,10 +37,10 @@ const STYLE_FOOTERS: Readonly<Record<ReferenceStyle, string>> = {
   hex: 'Characters outside ASCII are written as hexadecimal references, such as &#xE9; for é.',
 };
 
-function optionsFooter(mode: Mode, scope: EscapeScope, style: ReferenceStyle): string {
-  if (mode === 'decode') {
-    return 'Reads every named reference in the HTML Standard, and decimal and hexadecimal ones, as a browser does in the text of a page.';
-  }
+const DECODE_FOOTER =
+  'Reads every named reference in the HTML Standard, and decimal and hexadecimal ones, as a browser does in the text of a page.';
+
+function optionsFooter(scope: EscapeScope, style: ReferenceStyle): string {
   const required = 'Escapes & < > " and \' so the text shows as it is in HTML.';
   return scope === 'required' ? `${required} Everything else is kept.` : `${required} ${STYLE_FOOTERS[style]}`;
 }
@@ -64,23 +64,13 @@ export function HtmlEntitiesScreen() {
 
   return (
     <Screen>
-      <Section title="Options" footer={optionsFooter(mode, scope, style)}>
+      <Section title="Direction">
         <OptionRow label="Mode">
           <SegmentedControl label="Mode" options={MODES} value={mode} onChange={setMode} />
         </OptionRow>
-        {encoding ? (
-          <OptionRow label="Escape">
-            <SegmentedControl label="Escape" options={SCOPES} value={scope} onChange={setScope} />
-          </OptionRow>
-        ) : null}
-        {encoding && scope === 'non-ascii' ? (
-          <OptionRow label="Write as">
-            <SegmentedControl label="Write as" options={STYLES} value={style} onChange={setStyle} />
-          </OptionRow>
-        ) : null}
       </Section>
 
-      <Section title={encoding ? 'Text' : 'HTML'}>
+      <Section title={encoding ? 'Text' : 'HTML'} footer={encoding ? undefined : DECODE_FOOTER}>
         <TextInput
           accessibilityLabel={encoding ? 'Text to escape' : 'HTML to unescape'}
           value={input}
@@ -93,16 +83,32 @@ export function HtmlEntitiesScreen() {
         />
       </Section>
 
-      {result !== null ? (
-        <Section title={encoding ? 'Escaped' : 'Unescaped'}>
-          <ValueRow value={result} copied={copiedKey === 'output'} onCopy={() => copy('output', result)} />
-        </Section>
-      ) : null}
-
       <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
         <Button title={encoding ? 'Decode result' : 'Encode result'} disabled={result === null} onPress={swap} />
       </ButtonRow>
+
+      {result !== null ? (
+        <ResultSection
+          title={encoding ? 'Escaped' : 'Unescaped'}
+          value={result}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', result)}
+        />
+      ) : null}
+
+      {encoding ? (
+        <Section title="Options" footer={optionsFooter(scope, style)}>
+          <OptionRow label="Escape">
+            <SegmentedControl label="Escape" options={SCOPES} value={scope} onChange={setScope} />
+          </OptionRow>
+          {scope === 'non-ascii' ? (
+            <OptionRow label="Write as">
+              <SegmentedControl label="Write as" options={STYLES} value={style} onChange={setStyle} />
+            </OptionRow>
+          ) : null}
+        </Section>
+      ) : null}
     </Screen>
   );
 }

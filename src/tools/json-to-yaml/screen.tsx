@@ -4,13 +4,12 @@ import { StyleSheet, TextInput } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
-import { preview } from '@/json/preview';
 import { monoFont, useTheme } from '@/theme';
 import type { YamlIndent } from '@/yaml/stringify';
 
@@ -50,20 +49,9 @@ export function JsonToYamlScreen() {
     [text, indent, style, quoteYaml11],
   );
   const ok = result.kind === 'ok' ? result : null;
-  const shown = useMemo(() => (ok ? preview(ok.yaml) : ''), [ok]);
 
   return (
     <Screen>
-      <Section title="Options" footer={OPTIONS_FOOTER}>
-        <OptionRow label="Indent">
-          <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
-        </OptionRow>
-        <OptionRow label="Style">
-          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
-        </OptionRow>
-        <SwitchRow label="Quote for YAML 1.1" value={quoteYaml11} onChange={setQuoteYaml11} />
-      </Section>
-
       <Section title="JSON" footer={INPUT_FOOTER}>
         <TextInput
           accessibilityLabel="JSON to convert"
@@ -90,12 +78,23 @@ export function JsonToYamlScreen() {
       </ButtonRow>
 
       {ok ? (
-        <Section
+        <ResultSection
           title="YAML"
-          footer={shown === ok.yaml ? undefined : 'Only the start is shown. Copying takes all of it.'}>
-          <ValueRow value={shown} copied={copiedKey === 'output'} onCopy={() => copy('output', ok.yaml)} />
-        </Section>
+          value={ok.yaml}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', ok.yaml)}
+        />
       ) : null}
+
+      <Section title="Options" footer={OPTIONS_FOOTER}>
+        <OptionRow label="Indent">
+          <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
+        </OptionRow>
+        <OptionRow label="Style">
+          <SegmentedControl label="Style" options={STYLES} value={style} onChange={setStyle} />
+        </OptionRow>
+        <SwitchRow label="Quote for YAML 1.1" value={quoteYaml11} onChange={setQuoteYaml11} />
+      </Section>
     </Screen>
   );
 }

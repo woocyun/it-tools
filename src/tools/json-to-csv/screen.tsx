@@ -4,16 +4,15 @@ import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
 import { readCsv } from '@/csv/read';
 import type { Delimiter, LineEnding } from '@/csv/write';
 import { parseJson } from '@/json/parse';
-import { preview } from '@/json/preview';
 import { printJson } from '@/json/print';
 import { monoFont, useTheme, type ThemeColors } from '@/theme';
 
@@ -79,7 +78,7 @@ export function JsonToCsvScreen() {
     if (!result.ok) return result;
     const { table } = result;
     const output = tableToCsv(table, withHeader, { delimiter, lineEnding });
-    return { ok: true as const, table, output, shown: preview(output) };
+    return { ok: true as const, table, output };
   }, [jsonText, nested, nullAsEmpty, escapeFormulas, withHeader, delimiter, lineEnding]);
 
   const toJson = useMemo(() => {
@@ -92,7 +91,7 @@ export function JsonToCsvScreen() {
     const result = rowsToJson(read.rows, { detectTypes });
     const output = printJson(result.node, { indent: '2', sortKeys: false });
     if (output === null) return { ok: false as const, message: 'This CSV is too long to write as indented JSON.' };
-    return { ok: true as const, result, output, shown: preview(output) };
+    return { ok: true as const, result, output };
   }, [csvText, delimiter, detectTypes]);
 
   const converted = direction === 'json' ? toCsv : toJson;
@@ -100,28 +99,10 @@ export function JsonToCsvScreen() {
 
   return (
     <Screen>
-      <Section title="Options">
+      <Section title="Direction">
         <OptionRow label="Convert">
           <SegmentedControl label="Convert" options={DIRECTIONS} value={direction} onChange={setDirection} />
         </OptionRow>
-        <OptionRow label="Delimiter">
-          <SegmentedControl label="Delimiter" options={DELIMITERS} value={delimiter} onChange={setDelimiter} />
-        </OptionRow>
-        {direction === 'json' ? (
-          <>
-            <OptionRow label="Line endings">
-              <SegmentedControl label="Line endings" options={LINE_ENDINGS} value={lineEnding} onChange={setLineEnding} />
-            </OptionRow>
-            <OptionRow label="Nested objects">
-              <SegmentedControl label="Nested objects" options={NESTED} value={nested} onChange={setNested} />
-            </OptionRow>
-            <SwitchRow label="Header row" value={withHeader} onChange={setWithHeader} />
-            <SwitchRow label="Null as empty cell" value={nullAsEmpty} onChange={setNullAsEmpty} />
-            <SwitchRow label="Escape formulas" value={escapeFormulas} onChange={setEscapeFormulas} />
-          </>
-        ) : (
-          <SwitchRow label="Detect numbers and true/false" value={detectTypes} onChange={setDetectTypes} />
-        )}
       </Section>
 
       <Section
@@ -170,12 +151,34 @@ export function JsonToCsvScreen() {
       ) : null}
 
       {output ? (
-        <Section
+        <ResultSection
           title={direction === 'json' ? 'CSV' : 'JSON'}
-          footer={output.shown === output.output ? undefined : 'Only the start is shown. Copying takes all of it.'}>
-          <ValueRow value={output.shown} copied={copiedKey === 'output'} onCopy={() => copy('output', output.output)} />
-        </Section>
+          value={output.output}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', output.output)}
+        />
       ) : null}
+
+      <Section title="Options">
+        <OptionRow label="Delimiter">
+          <SegmentedControl label="Delimiter" options={DELIMITERS} value={delimiter} onChange={setDelimiter} />
+        </OptionRow>
+        {direction === 'json' ? (
+          <>
+            <OptionRow label="Line endings">
+              <SegmentedControl label="Line endings" options={LINE_ENDINGS} value={lineEnding} onChange={setLineEnding} />
+            </OptionRow>
+            <OptionRow label="Nested objects">
+              <SegmentedControl label="Nested objects" options={NESTED} value={nested} onChange={setNested} />
+            </OptionRow>
+            <SwitchRow label="Header row" value={withHeader} onChange={setWithHeader} />
+            <SwitchRow label="Null as empty cell" value={nullAsEmpty} onChange={setNullAsEmpty} />
+            <SwitchRow label="Escape formulas" value={escapeFormulas} onChange={setEscapeFormulas} />
+          </>
+        ) : (
+          <SwitchRow label="Detect numbers and true/false" value={detectTypes} onChange={setDetectTypes} />
+        )}
+      </Section>
     </Screen>
   );
 }

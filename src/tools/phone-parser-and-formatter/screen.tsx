@@ -20,8 +20,9 @@ function Status({ result, editing }: { result: PhoneResult; editing: boolean }) 
     case 'empty':
       return (
         <SectionFooter>
-          Numbers without a plus sign are read as numbers of the default country. Spaces, dashes, dots, brackets, a
-          leading 00 or 011 and extensions such as ext. 12 or x12 are fine. What you type is not stored or sent.
+          Numbers without a plus sign are read as numbers of the default country. Spaces, dashes, dots, brackets and
+          a leading 00 or 011 are fine. Type an extension after #, such as #12; a pasted one can also read ext. 12 or
+          x12. What you type is not stored or sent.
         </SectionFooter>
       );
     case 'incomplete':

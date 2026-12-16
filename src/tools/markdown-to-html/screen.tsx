@@ -5,13 +5,12 @@ import { WebView, type WebViewNavigation } from 'react-native-webview';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
-import { preview } from '@/json/preview';
 import { monoFont, useTheme } from '@/theme';
 
 import { defaultOptions, markdownToHtml, type MarkdownOptions } from './markdown-to-html';
@@ -58,7 +57,6 @@ export function MarkdownToHtmlScreen() {
   // Clearing takes effect at once.
   const markdown = input === '' ? '' : settled;
   const result = useMemo(() => (markdown === '' ? null : markdownToHtml(markdown, options)), [markdown, options]);
-  const shown = result ? preview(result.html) : '';
   const page = useMemo(
     () =>
       result && view === 'preview'
@@ -84,27 +82,6 @@ export function MarkdownToHtmlScreen() {
 
   return (
     <Screen>
-      <Section title="GitHub extensions" footer="Tables, ~~strikethrough~~, - [ ] task lists and bare links such as www.example.com. Without them the Markdown is read as plain CommonMark.">
-        <SwitchRow label="Tables" value={options.tables} onChange={set('tables')} />
-        <SwitchRow label="Strikethrough" value={options.strikethrough} onChange={set('strikethrough')} />
-        <SwitchRow label="Task lists" value={options.taskLists} onChange={set('taskLists')} />
-        <SwitchRow label="Autolinks" value={options.autolinks} onChange={set('autolinks')} />
-      </Section>
-
-      <Section
-        title="Output"
-        footer={
-          options.rawHtml
-            ? 'HTML in the Markdown is kept as it is. The preview still runs no scripts and loads nothing from the internet.'
-            : 'HTML in the Markdown is escaped, so it shows as text.'
-        }>
-        <SwitchRow label="Allow raw HTML" value={options.rawHtml} onChange={set('rawHtml')} />
-        <SwitchRow label="Full HTML document" value={options.fullDocument} onChange={set('fullDocument')} />
-        <OptionRow label="Show">
-          <SegmentedControl label="Show" options={VIEWS} value={view} onChange={setView} />
-        </OptionRow>
-      </Section>
-
       <Section title="Markdown">
         <TextInput
           accessibilityLabel="Markdown to convert"
@@ -127,11 +104,20 @@ export function MarkdownToHtmlScreen() {
         />
       </ButtonRow>
 
+      <Section>
+        <OptionRow label="Show">
+          <SegmentedControl label="Show" options={VIEWS} value={view} onChange={setView} />
+        </OptionRow>
+      </Section>
+
       {result ? (
         view === 'html' ? (
-          <Section footer={shown === result.html ? undefined : 'Only the start is shown. Copying takes all of it.'}>
-            <ValueRow value={shown} copied={copiedKey === 'output'} onCopy={() => copy('output', result.html)} />
-          </Section>
+          <ResultSection
+            title="HTML"
+            value={result.html}
+            copied={copiedKey === 'output'}
+            onCopy={() => copy('output', result.html)}
+          />
         ) : (
           <Section footer="Links do not open. Images show only when written as data: URLs.">
             <WebView
@@ -152,6 +138,24 @@ export function MarkdownToHtmlScreen() {
           </Section>
         )
       ) : null}
+
+      <Section
+        title="Output"
+        footer={
+          options.rawHtml
+            ? 'HTML in the Markdown is kept as it is. The preview still runs no scripts and loads nothing from the internet.'
+            : 'HTML in the Markdown is escaped, so it shows as text.'
+        }>
+        <SwitchRow label="Allow raw HTML" value={options.rawHtml} onChange={set('rawHtml')} />
+        <SwitchRow label="Full HTML document" value={options.fullDocument} onChange={set('fullDocument')} />
+      </Section>
+
+      <Section title="GitHub extensions" footer="Tables, ~~strikethrough~~, - [ ] task lists and bare links such as www.example.com. Without them the Markdown is read as plain CommonMark.">
+        <SwitchRow label="Tables" value={options.tables} onChange={set('tables')} />
+        <SwitchRow label="Strikethrough" value={options.strikethrough} onChange={set('strikethrough')} />
+        <SwitchRow label="Task lists" value={options.taskLists} onChange={set('taskLists')} />
+        <SwitchRow label="Autolinks" value={options.autolinks} onChange={set('autolinks')} />
+      </Section>
     </Screen>
   );
 }

@@ -566,12 +566,18 @@ export function parseUserAgent(input: string): UserAgent | null {
     type = 'bot';
   }
 
-  // iOS 26 froze the version Safari sends at 18.6; Safari's own version still follows the system.
-  if (os?.family === 'ios' && os.version?.startsWith('18.6')) {
+  // iOS 26 froze the version that Safari and web views send at 18.6 or 18.7. Safari's own version still follows the
+  // system, but a web view in an app does not send one.
+  const frozen = os?.family === 'ios' ? /^18\.[67]/.exec(os.version ?? '') : null;
+  if (os && frozen) {
     const safari = /\bVersion\/(\d+)/.exec(ua);
     if (safari && Number(safari[1]) >= 26) {
       notes.push(
-        `Since version 26, iOS and iPadOS keep saying 18.6 (the version is frozen); Version/${safari[1]} suggests ${os.name} ${safari[1]}.`,
+        `Since version 26, iOS and iPadOS keep saying ${frozen[0]} (the version is frozen); Version/${safari[1]} suggests ${os.name} ${safari[1]}.`,
+      );
+    } else if (!safari) {
+      notes.push(
+        `Since version 26, iOS and iPadOS keep saying 18.6 or 18.7 (the version is frozen), so the device may run a newer version than ${frozen[0]}.`,
       );
     }
   }

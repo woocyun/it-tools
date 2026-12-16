@@ -5,13 +5,12 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
+import { ResultSection } from '@/components/result-section';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
 import { SwitchRow } from '@/components/switch-row';
 import { useCopy } from '@/components/use-copy';
-import { ValueRow } from '@/components/value-row';
-import { preview } from '@/json/preview';
 import { monoFont, useTheme } from '@/theme';
 import type { YamlVersion } from '@/yaml/parse';
 import type { YamlIndent } from '@/yaml/stringify';
@@ -54,7 +53,6 @@ export function YamlViewerScreen() {
     [text, version, indent, expandFlow],
   );
   const result = view.state === 'ok' ? view : null;
-  const shown = useMemo(() => (result ? preview(result.output) : ''), [result]);
   const level = useMemo(
     () => (result ? treeLevel(result.documents, opened.path, opened.crumbs) : null),
     [result, opened],
@@ -65,16 +63,6 @@ export function YamlViewerScreen() {
 
   return (
     <Screen>
-      <Section title="Options" footer={VERSION_NOTES[version]}>
-        <OptionRow label="Read as">
-          <SegmentedControl label="YAML version" options={VERSIONS} value={version} onChange={setVersion} />
-        </OptionRow>
-        <OptionRow label="Indent">
-          <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
-        </OptionRow>
-        <SwitchRow label="Expand flow style" value={expandFlow} onChange={setExpandFlow} />
-      </Section>
-
       <Section title="YAML">
         <TextInput
           accessibilityLabel="YAML to view"
@@ -133,12 +121,23 @@ export function YamlViewerScreen() {
       ) : null}
 
       {result ? (
-        <Section
+        <ResultSection
           title="Formatted"
-          footer={shown === result.output ? undefined : 'Only the start is shown. Copying takes all of it.'}>
-          <ValueRow value={shown} copied={copiedKey === 'output'} onCopy={() => copy('output', result.output)} />
-        </Section>
+          value={result.output}
+          copied={copiedKey === 'output'}
+          onCopy={() => copy('output', result.output)}
+        />
       ) : null}
+
+      <Section title="Options" footer={VERSION_NOTES[version]}>
+        <OptionRow label="Read as">
+          <SegmentedControl label="YAML version" options={VERSIONS} value={version} onChange={setVersion} />
+        </OptionRow>
+        <OptionRow label="Indent">
+          <SegmentedControl label="Indent" options={INDENTS} value={indent} onChange={setIndent} />
+        </OptionRow>
+        <SwitchRow label="Expand flow style" value={expandFlow} onChange={setExpandFlow} />
+      </Section>
     </Screen>
   );
 }
