@@ -99,6 +99,24 @@ export function stepText(decimals: number): string {
   return decimals === 0 ? '1' : `0.${'0'.repeat(decimals - 1)}1`;
 }
 
+/**
+ * The note under the range: what the ends may be and, once the range is known to hold `size` numbers, how many it holds.
+ * With decimal places set the ends are still whole numbers, but the numbers drawn between them are not.
+ */
+export function rangeNote(decimals: number, size?: number): string {
+  const limits = `from ${group(-LIMIT)} to ${group(LIMIT)}`;
+  const first =
+    decimals === 0
+      ? `Whole numbers ${limits}, both ends included.`
+      : `The ends are whole numbers ${limits}. Numbers are drawn between them with ${decimals} decimal ${
+          decimals === 1 ? 'place' : 'places'
+        }, both ends included.`;
+  if (size === undefined) return first;
+  const holds = size === 1 ? '1 number' : `${group(size)} numbers`;
+  const steps = decimals === 0 ? '' : ` in steps of ${stepText(decimals)}`;
+  return `${first} This range holds ${holds}${steps}.`;
+}
+
 /** Checks the fields, giving the first problem found, or the settings and how many numbers the range holds. */
 export function check(input: Input): Check {
   const minText = input.minText.trim();
