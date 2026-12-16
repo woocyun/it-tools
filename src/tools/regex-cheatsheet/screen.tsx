@@ -1,12 +1,14 @@
 import { useRouter } from 'expo-router';
 
 import { CheatsheetList, type CheatsheetEntryAction } from '@/components/cheatsheet-list';
+import { useToolHref } from '@/components/tool-href';
 import { regexTester } from '@/tools/regex-tester';
 
 import { regexSections, type RegexEntry } from './regex-syntax';
 
 export function RegexCheatsheetScreen() {
   const router = useRouter();
+  const toolHref = useToolHref();
 
   const tryInTester: CheatsheetEntryAction<RegexEntry> = {
     label: 'Try in regex tester',
@@ -14,16 +16,14 @@ export function RegexCheatsheetScreen() {
     available: (entry) => entry.tryIt !== undefined,
     onPress: ({ command, tryIt }) => {
       if (!tryIt) return;
-      router.push({
-        pathname: '/tool/[id]',
-        params: {
-          id: regexTester.id,
+      router.push(
+        toolHref(regexTester.id, {
           pattern: tryIt.pattern ?? command,
           text: tryIt.text,
           ...(tryIt.flags === undefined ? {} : { flags: tryIt.flags }),
           ...(tryIt.replacement === undefined ? {} : { replacement: tryIt.replacement }),
-        },
-      });
+        }),
+      );
     },
   };
 

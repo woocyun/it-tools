@@ -1,4 +1,5 @@
 import { ListRow } from '@/components/list-row';
+import { useToolHref } from '@/components/tool-href';
 import { categoryName } from '@/tools/categories';
 import type { Tool } from '@/tools/types';
 
@@ -8,14 +9,15 @@ type ToolRowProps = {
   detail?: 'category' | 'summary';
 };
 
-/** A list row that opens a tool. */
+/** A list row that opens a tool, in the tab it is shown in. */
 export function ToolRow({ tool, detail = 'category' }: ToolRowProps) {
+  const toolHref = useToolHref();
   return (
     <ListRow
       title={tool.name}
       subtitle={detail === 'summary' ? tool.summary : categoryName(tool.category)}
       icon={tool.icon}
-      href={{ pathname: '/tool/[id]', params: { id: tool.id } }}
+      href={toolHref(tool.id)}
     />
   );
 }
