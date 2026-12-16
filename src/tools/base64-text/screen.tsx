@@ -44,7 +44,10 @@ function convert(mode: Mode, input: string, variant: Base64Variant): Output {
   return {
     title: 'Bytes',
     value: result.value,
-    footer: `The ${result.byteCount} decoded bytes are not UTF-8 text, so they are shown as hex.`,
+    footer:
+      result.byteCount === 1
+        ? 'The decoded byte is not UTF-8 text, so it is shown as hex.'
+        : `The ${result.byteCount} decoded bytes are not UTF-8 text, so they are shown as hex.`,
   };
 }
 
