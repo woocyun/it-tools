@@ -49,6 +49,7 @@ import { pdfSignatureChecker } from './pdf-signature-checker';
 import { percentageCalculator } from './percentage-calculator';
 import { phoneParserAndFormatter } from './phone-parser-and-formatter';
 import { qrCodeGenerator } from './qr-code-generator';
+import { randomNumberGenerator } from './random-number-generator';
 import { randomPortGenerator } from './random-port-generator';
 import { regexCheatsheet } from './regex-cheatsheet';
 import { regexTester } from './regex-tester';
@@ -134,6 +135,7 @@ const registered: readonly Tool[] = [
   percentageCalculator,
   phoneParserAndFormatter,
   qrCodeGenerator,
+  randomNumberGenerator,
   randomPortGenerator,
   regexCheatsheet,
   regexTester,
