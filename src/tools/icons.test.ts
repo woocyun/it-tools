@@ -14,9 +14,22 @@ function toolIcons(): { id: string; icon: string }[] {
     });
 }
 
+// Reads categories.ts as text for the same reason.
+function categoryIcons(): { id: string; icon: string }[] {
+  const source = readFileSync(join(__dirname, 'categories.ts'), 'utf8');
+  return [...source.matchAll(/\{\s*id:\s*'([^']+)'[^}]*?\bicon:\s*'([^']+)'/g)].map(([, id, icon]) => ({ id, icon }));
+}
+
 describe('tool icons', () => {
   it('finds an icon for every tool', () => {
     expect(toolIcons().length).toBeGreaterThan(0);
+  });
+
+  it('finds an icon for every category', () => {
+    const source = readFileSync(join(__dirname, 'categories.ts'), 'utf8');
+    const declared = source.match(/\{\s*id:\s*'/g) ?? [];
+    expect(categoryIcons().length).toBeGreaterThan(0);
+    expect(categoryIcons()).toHaveLength(declared.length);
   });
 
   it('gives every tool its own icon', () => {
@@ -27,6 +40,14 @@ describe('tool icons', () => {
     const shared = [...toolsByIcon]
       .filter(([, ids]) => ids.length > 1)
       .map(([icon, ids]) => `${icon}: ${ids.join(', ')}`);
+    expect(shared).toEqual([]);
+  });
+
+  it('gives no tool the icon of a category', () => {
+    const categoryByIcon = new Map(categoryIcons().map(({ id, icon }) => [icon, id]));
+    const shared = toolIcons()
+      .filter(({ icon }) => categoryByIcon.has(icon))
+      .map(({ id, icon }) => `${icon}: tool ${id}, category ${categoryByIcon.get(icon)}`);
     expect(shared).toEqual([]);
   });
 });

@@ -19,6 +19,6 @@ export const htmlEntities: Tool = {
     '&amp;',
     'xml',
   ],
-  icon: 'chevron.left.forwardslash.chevron.right',
+  icon: 'lessthan.square',
   Screen: HtmlEntitiesScreen,
 };
