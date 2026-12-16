@@ -18,7 +18,7 @@
         {
           "backgroundColor": "#0B5CC4",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 120
         }
       ],
       "expo-localization"
