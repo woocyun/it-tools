@@ -1,4 +1,5 @@
 import { COMMON_PASSWORDS } from './common-passwords';
+import { ENDING_GUESSES, everydayWords, MIN_WORD_LENGTH, wordBase } from './words';
 
 /**
  * A part of the password that a guesser would try early, with the number of guesses it takes to reach it.
@@ -15,6 +16,18 @@ export type Match = { start: number; end: number; token: string; guesses: number
       /** Some characters were look-alike symbols, such as `@` for `a`. */
       leet: boolean;
       reversed: boolean;
+    }
+  | {
+      kind: 'word';
+      /** The listed word, lowercase, before any ending such as `-ing` or `-s`. */
+      word: string;
+      leet: boolean;
+      /** The word carries an ending, such as `-ing` or `-s`. */
+      ending: boolean;
+    }
+  | {
+      /** Letters that read like a word or name that is not on the bundled list. */
+      kind: 'wordlike';
     }
   | { kind: 'repeat'; unit: string; count: number }
   | { kind: 'sequence'; order: 'alphabetical' | 'numeric'; descending: boolean }
@@ -152,6 +165,151 @@ export function findCommonPasswords(chars: readonly string[]): Match[] {
         }
       }
       if (best) matches.push(best);
+    }
+  }
+  return matches;
+}
+
+// ----- Words -----
+
+/** Characters people put between words, such as `blue-sky` or `blue sky`. One after a word is counted with it. */
+const WORD_SEPARATORS = new Set([' ', '-', '_', '.']);
+
+/** A match, and a copy of it that also takes a separator right after it. */
+function withSeparator(match: Match, chars: readonly string[]): Match[] {
+  const next = chars[match.end];
+  if (next === undefined || !WORD_SEPARATORS.has(next)) return [match];
+  return [
+    match,
+    { ...match, end: match.end + 1, token: match.token + next, guesses: match.guesses * WORD_SEPARATORS.size },
+  ];
+}
+
+/**
+ * Finds everyday words, in any common capitalization, with an ending such as `-ing` or `-s`, and with look-alike
+ * symbols swapped in. A word costs as many guesses as the bundled list holds, times the variations a guesser tries.
+ */
+export function findWords(chars: readonly string[]): Match[] {
+  const listSize = everydayWords().size;
+  const matches: Match[] = [];
+  const n = chars.length;
+  // Long enough for every listed word with an ending.
+  const longest = 20;
+  // A word runs over letters and look-alike symbols only.
+  const wordChar = chars.map((char) => /^[a-z]$/i.test(char) || LEET[char] !== undefined);
+  for (let start = 0; start < n; start++) {
+    let reach = start;
+    while (reach < Math.min(n, start + longest) && wordChar[reach]) reach++;
+    for (let end = start + MIN_WORD_LENGTH; end <= reach; end++) {
+      const token = chars.slice(start, end).join('');
+      const lower = token.toLowerCase();
+      if (!/[a-z]/.test(lower)) continue;
+      const capitals = capitalisationGuesses(token);
+      const swaps = Array.from(lower).filter((char) => LEET[char]).length;
+      const readings: { word: string; leet: boolean }[] = /^[a-z]+$/.test(lower)
+        ? [{ word: lower, leet: false }]
+        : swaps > 0
+          ? unleet(lower)
+              .filter((reading) => /^[a-z]+$/.test(reading))
+              .map((reading) => ({ word: reading, leet: true }))
+          : [];
+      let best: Match | undefined;
+      for (const { word, leet } of readings) {
+        const found = wordBase(word);
+        if (!found) continue;
+        const guesses = listSize * capitals * (found.ending ? ENDING_GUESSES : 1) * (leet ? 2 ** swaps : 1);
+        if (!best || guesses < best.guesses) {
+          best = { kind: 'word', start, end, token, guesses, word: found.base, leet, ending: found.ending };
+        }
+      }
+      if (best) matches.push(...withSeparator(best, chars));
+    }
+  }
+  return matches;
+}
+
+/** Shorter runs of letters are left to the other detectors and to random characters. */
+const MIN_WORDLIKE_LENGTH = 5;
+
+/**
+ * Longer runs are covered by several matches, which costs about the same per letter. The limit keeps the analysis
+ * quick on every keystroke.
+ */
+const MAX_WORDLIKE_LENGTH = 16;
+
+/**
+ * log10 of the guesses per letter of a word the bundled list does not hold. Words run to about 5 to 9 letters, and
+ * a guesser's list of words and names holds about 10^5 to 10^7 of them, so a letter is worth about 0.75 of a power
+ * of ten: much less than a random lowercase letter (log10 26, about 1.41).
+ */
+const WORDLIKE_LOG10_PER_LETTER = 0.75;
+
+/** The least an unknown word costs: about the size of a large dictionary. */
+const WORDLIKE_MIN_GUESSES = 1e5;
+
+const VOWELS = new Set(['a', 'e', 'i', 'o', 'u', 'y']);
+
+/** The least share of vowels (y included) in letters that read like a word. Random letters have about 23%. */
+const MIN_VOWEL_SHARE = 0.28;
+
+/** The same for letters read through look-alike symbols, which random characters would otherwise pass too often. */
+const MIN_LEET_VOWEL_SHARE = 1 / 3;
+
+/**
+ * Whether lowercase letters read like a word or name: about as many vowels as English words have, no long run of
+ * consonants, and no letter three times in a row. Random letters seldom pass; when they do, the estimate is lower
+ * than it could be, which errs on the safe side.
+ */
+export function readsLikeWord(lower: string, minVowelShare = MIN_VOWEL_SHARE): boolean {
+  if (!/^[a-z]+$/.test(lower)) return false;
+  let vowels = 0;
+  let consonantRun = 0;
+  for (let i = 0; i < lower.length; i++) {
+    const char = lower[i];
+    if (VOWELS.has(char)) {
+      vowels++;
+      consonantRun = 0;
+    } else if (++consonantRun > 4) {
+      return false;
+    }
+    if (i >= 2 && char === lower[i - 1] && char === lower[i - 2]) return false;
+  }
+  const share = vowels / lower.length;
+  return share >= minVowelShare && share <= 0.7;
+}
+
+/** At most this share of an unknown word's characters can be look-alike symbols, as in `Tr0ub4dor`. */
+const WORDLIKE_MAX_LEET_SHARE = 1 / 3;
+
+/**
+ * Finds runs of letters that read like a word or name the bundled list does not hold, such as `quarterly` or a
+ * surname, also with a few look-alike symbols swapped in. They are estimated per letter, as a guesser with a larger
+ * dictionary would reach them.
+ */
+export function findWordlike(chars: readonly string[]): Match[] {
+  const matches: Match[] = [];
+  const n = chars.length;
+  for (let start = 0; start < n; start++) {
+    if (!/^[a-z]$/i.test(chars[start])) continue;
+    let swaps = 0;
+    for (let end = start + 1; end <= Math.min(n, start + MAX_WORDLIKE_LENGTH); end++) {
+      const char = chars[end - 1];
+      if (LEET[char]) swaps++;
+      else if (!/^[a-z]$/i.test(char)) break;
+      const length = end - start;
+      if (length < MIN_WORDLIKE_LENGTH || swaps > length * WORDLIKE_MAX_LEET_SHARE) continue;
+      const token = chars.slice(start, end).join('');
+      const lower = token.toLowerCase();
+      const wordlike =
+        swaps === 0
+          ? readsLikeWord(lower)
+          : unleet(lower).some((reading) => readsLikeWord(reading, MIN_LEET_VOWEL_SHARE));
+      if (!wordlike) continue;
+      const guesses =
+        Math.max(WORDLIKE_MIN_GUESSES, 10 ** (WORDLIKE_LOG10_PER_LETTER * length)) *
+        capitalisationGuesses(token) *
+        2 ** swaps;
+      matches.push(...withSeparator({ kind: 'wordlike', start, end, token, guesses }, chars));
     }
   }
   return matches;
