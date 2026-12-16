@@ -8,7 +8,6 @@ import {
   DYNAMIC_PORTS,
   generatePorts,
   MAX_QUANTITY,
-  randomBelow,
   readPort,
   USER_PORTS,
 } from './ports';
@@ -119,44 +118,6 @@ describe('candidatePorts', () => {
   it('lists the range in order without the skipped ports', () => {
     expect(candidatePorts({ min: 2999, max: 3002 }, COMMON_PORT_NUMBERS)).toEqual([2999, 3002]);
     expect(candidatePorts({ min: 2999, max: 3002 }, none)).toEqual([2999, 3000, 3001, 3002]);
-  });
-});
-
-describe('randomBelow', () => {
-  it('maps two bytes, high byte first, to a number below the bound', () => {
-    expect(randomBelow(1000, () => Uint8Array.of(0x01, 0x02))).toBe(258);
-    expect(randomBelow(256, () => Uint8Array.of(0x01, 0x02))).toBe(2);
-    expect(randomBelow(65536, ones)).toBe(65535);
-  });
-
-  it('throws away numbers that would favor the low results', () => {
-    // 65536 = 3 * 21845 + 1, so 65535 is the one number thrown away for a bound of 3.
-    let call = 0;
-    const source: RandomBytes = () => (call++ === 0 ? Uint8Array.of(0xff, 0xff) : Uint8Array.of(0x00, 0x05));
-    expect(randomBelow(3, source)).toBe(2);
-    expect(call).toBe(2);
-  });
-
-  it('gives every result exactly equally often over every 16-bit number', () => {
-    for (const bound of [3, 7, 1000, 48128]) {
-      const source = counting();
-      const usable = 65536 - (65536 % bound);
-      const counts = new Map<number, number>();
-      for (let draw = 0; draw < usable; draw++) {
-        const value = randomBelow(bound, source);
-        counts.set(value, (counts.get(value) ?? 0) + 1);
-      }
-      expect(counts.size).toBe(bound);
-      for (const count of counts.values()) expect(count).toBe(usable / bound);
-    }
-  });
-
-  it('gives up on a random source that never returns a usable number', () => {
-    expect(() => randomBelow(3, ones)).toThrow('no usable bytes');
-  });
-
-  it('rejects a bound it cannot draw from', () => {
-    for (const bound of [0, -1, 1.5, 65537]) expect(() => randomBelow(bound, zeros)).toThrow('Invalid bound');
   });
 });
 

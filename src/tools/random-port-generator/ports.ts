@@ -1,4 +1,4 @@
-import type { RandomBytes } from '@/crypto/random';
+import { randomBelow, type RandomBytes } from '@/crypto/random';
 
 /** The lowest and highest TCP and UDP port numbers. Port 0 asks the system for any free port, so it is never picked. */
 export const PORT_MIN = 1;
@@ -91,30 +91,6 @@ export function checkRange(
     return { ok: false, error: `The range has ${free}${skippedNote}, fewer than the ${quantity} asked for.` };
   }
   return { ok: true, available };
-}
-
-/**
- * How many rounds of random bytes may yield nothing before the source is taken to be broken. A working source wastes
- * a draw less than half the time.
- */
-const MAX_EMPTY_ROUNDS = 64;
-
-/**
- * A uniform random whole number from 0 to `bound - 1`, for a bound from 1 to 65536.
- *
- * Two random bytes make a number from 0 to 65535. It is used only if it falls below the largest multiple of `bound`
- * that fits, and is otherwise drawn again: taking every number modulo `bound` would make the low results more likely.
- */
-export function randomBelow(bound: number, randomBytes: RandomBytes): number {
-  if (!Number.isInteger(bound) || bound < 1 || bound > 65536) throw new Error(`Invalid bound: ${bound}`);
-  const limit = 65536 - (65536 % bound);
-  for (let round = 0; round < MAX_EMPTY_ROUNDS; round++) {
-    const bytes = randomBytes(2);
-    if (bytes.length !== 2) throw new Error(`Expected 2 random bytes, got ${bytes.length}`);
-    const value = (bytes[0] << 8) | bytes[1];
-    if (value < limit) return value % bound;
-  }
-  throw new Error('The random source returned no usable bytes');
 }
 
 /**
