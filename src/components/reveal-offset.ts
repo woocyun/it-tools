@@ -19,3 +19,16 @@ export function revealOffset(
   const room = field.top - (visibleTop + REVEAL_MARGIN);
   return Math.max(0, Math.min(overlap, room));
 }
+
+/**
+ * The scroll position that shows the end of the content, without the keyboard: the content
+ * height less the scroll view's height, plus the safe area at the bottom (tab bar and home
+ * indicator). Never above the start, which sits below the safe area at the top.
+ */
+export function endOffset(
+  contentHeight: number,
+  scrollHeight: number,
+  safeArea: { top: number; bottom: number },
+): number {
+  return Math.max(contentHeight - scrollHeight + safeArea.bottom, -safeArea.top);
+}

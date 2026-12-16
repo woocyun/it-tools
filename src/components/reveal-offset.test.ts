@@ -1,4 +1,4 @@
-import { REVEAL_MARGIN, revealOffset } from './reveal-offset';
+import { endOffset, REVEAL_MARGIN, revealOffset } from './reveal-offset';
 
 describe('revealOffset', () => {
   it('does not scroll when the field is clear of the keyboard', () => {
@@ -20,5 +20,15 @@ describe('revealOffset', () => {
 
   it('does not scroll back down a field already under the header', () => {
     expect(revealOffset({ top: 50, bottom: 600 }, 100, 500)).toBe(0);
+  });
+});
+
+describe('endOffset', () => {
+  it('puts the end of the content just above the tab bar', () => {
+    expect(endOffset(2000, 800, { top: 100, bottom: 80 })).toBe(1280);
+  });
+
+  it('keeps short content at its start, below the header', () => {
+    expect(endOffset(300, 800, { top: 100, bottom: 80 })).toBe(-100);
   });
 });
