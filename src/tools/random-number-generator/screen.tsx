@@ -1,9 +1,10 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, KeyboardAvoidingView, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { MenuButton } from '@/components/menu-button';
-import { OptionRow } from '@/components/option-row';
+import { useLargeText } from '@/components/large-text';
+import { OptionRow, stackedField } from '@/components/option-row';
 import { Section, SectionFooter } from '@/components/section';
 import { Stepper } from '@/components/stepper';
 import { SwitchRow } from '@/components/switch-row';
@@ -90,6 +91,7 @@ const ResultRow = memo(function ResultRow({ text, index, last, copied, onCopy }:
 
 export function RandomNumberGeneratorScreen() {
   const colors = useTheme();
+  const largeText = useLargeText();
   const [input, setInput] = useState(INITIAL);
   const [drawn, setDrawn] = useState(() => generate(INITIAL));
   const [order, setOrder] = useState<Order>('drawn');
@@ -123,7 +125,7 @@ export function RandomNumberGeneratorScreen() {
     placeholderTextColor: colors.textSecondary,
     clearButtonMode: 'while-editing',
     returnKeyType: 'done',
-    style: [styles.number, { color: colors.text }],
+    style: [styles.number, largeText && stackedField, { color: colors.text }],
   } as const;
 
   const header = (
@@ -194,7 +196,7 @@ export function RandomNumberGeneratorScreen() {
         </OptionRow>
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title={copiedKey === 'all' ? 'Copied' : texts.length > 1 ? 'Copy all' : 'Copy'}
@@ -202,7 +204,7 @@ export function RandomNumberGeneratorScreen() {
           onPress={() => copy('all', joinNumbers(texts, separator))}
         />
         <Button title="Generate" disabled={!result.ok} onPress={() => setDrawn(generate(input))} />
-      </View>
+      </ButtonRow>
 
       {texts.length > 0 ? (
         <Text accessibilityRole="header" style={[styles.title, { color: colors.textSecondary }]}>
@@ -265,16 +267,12 @@ const styles = StyleSheet.create({
   },
   number: {
     flex: 1,
-    minHeight: 56,
+    minHeight: 44,
     paddingLeft: 14,
     paddingRight: 6,
     fontFamily: monoFont,
     fontSize: 17,
     textAlign: 'right',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
   title: {
     marginLeft: 12,

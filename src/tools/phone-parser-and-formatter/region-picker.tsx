@@ -177,7 +177,7 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     flex: 1,
-    height: 40,
+    minHeight: 40,
     fontSize: 16,
   },
   list: {

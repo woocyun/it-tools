@@ -109,6 +109,6 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
   },
   key: {
-    height: 48,
+    minHeight: 48,
   },
 });

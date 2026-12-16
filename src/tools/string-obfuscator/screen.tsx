@@ -4,7 +4,8 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { Button } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { MenuButton } from '@/components/menu-button';
-import { OptionRow } from '@/components/option-row';
+import { useLargeText } from '@/components/large-text';
+import { OptionRow, stackedField } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
@@ -62,6 +63,7 @@ const DISPLAY_ONLY =
 
 export function StringObfuscatorScreen() {
   const colors = useTheme();
+  const largeText = useLargeText();
   const [input, setInput] = useState('');
   const [options, setOptions] = useState<Omit<ObfuscateOptions, 'mask'>>(defaultOptions);
   const [maskChoice, setMaskChoice] = useState<MaskChoice>('*');
@@ -161,7 +163,7 @@ export function StringObfuscatorScreen() {
               placeholderTextColor={colors.textSecondary}
               {...literalTextInput}
               returnKeyType="done"
-              style={[styles.mask, { color: colors.text }]}
+              style={[styles.mask, largeText && stackedField, { color: colors.text }]}
             />
           </OptionRow>
         ) : null}
@@ -227,7 +229,7 @@ const styles = StyleSheet.create({
   },
   mask: {
     flex: 1,
-    minHeight: 56,
+    minHeight: 44,
     paddingLeft: 14,
     paddingRight: 6,
     fontFamily: monoFont,

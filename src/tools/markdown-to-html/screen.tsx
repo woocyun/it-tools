@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, TextInput, useColorScheme, View } from 'react-native';
+import { StyleSheet, TextInput, useColorScheme } from 'react-native';
 import { WebView, type WebViewNavigation } from 'react-native-webview';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
@@ -118,14 +118,14 @@ export function MarkdownToHtmlScreen() {
         />
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
         <Button
           title={copiedKey === 'output' ? 'Copied' : 'Copy HTML'}
           disabled={!result}
           onPress={() => result && copy('output', result.html)}
         />
-      </View>
+      </ButtonRow>
 
       {result ? (
         view === 'html' ? (
@@ -166,10 +166,6 @@ const styles = StyleSheet.create({
     fontFamily: monoFont,
     fontSize: 15,
     textAlignVertical: 'top',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
   preview: {
     height: 420,

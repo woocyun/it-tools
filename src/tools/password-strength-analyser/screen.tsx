@@ -2,7 +2,7 @@ import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { ListRow } from '@/components/list-row';
 import { literalTextInput } from '@/components/literal-text-input';
 import { Screen } from '@/components/screen';
@@ -146,9 +146,9 @@ export function PasswordStrengthAnalyserScreen() {
         </>
       ) : null}
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={password === ''} onPress={() => setPassword('')} />
-      </View>
+      </ButtonRow>
 
       <SectionFooter>
         This is an estimate, not a guarantee. It cannot tell whether the password has appeared in a data breach: a
@@ -210,9 +210,5 @@ const styles = StyleSheet.create({
   wideValue: {
     maxWidth: '45%',
     textAlign: 'right',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

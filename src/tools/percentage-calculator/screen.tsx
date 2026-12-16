@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
-import { OptionRow } from '@/components/option-row';
+import { useLargeText } from '@/components/large-text';
+import { OptionRow, stackedField } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { useCopy } from '@/components/use-copy';
@@ -43,6 +44,7 @@ function describeChange(change: Decimal): Result {
 
 export function PercentageCalculatorScreen() {
   const colors = useTheme();
+  const largeText = useLargeText();
   const [input, setInput] = useState(EMPTY);
   const { copiedKey, copy } = useCopy();
 
@@ -64,7 +66,7 @@ export function PercentageCalculatorScreen() {
           spellCheck={false}
           clearButtonMode="while-editing"
           returnKeyType="done"
-          style={[styles.input, { color: colors.text }]}
+          style={[styles.input, largeText && stackedField, { color: colors.text }]}
         />
       </OptionRow>
     );
@@ -148,7 +150,7 @@ export function PercentageCalculatorScreen() {
 const styles = StyleSheet.create({
   input: {
     flex: 1,
-    minHeight: 56,
+    minHeight: 44,
     paddingLeft: 14,
     paddingRight: 6,
     fontFamily: monoFont,

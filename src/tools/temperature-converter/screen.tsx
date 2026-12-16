@@ -3,7 +3,8 @@ import { StyleSheet, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { MenuButton } from '@/components/menu-button';
-import { OptionRow } from '@/components/option-row';
+import { useLargeText } from '@/components/large-text';
+import { OptionRow, stackedField } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { useCopy } from '@/components/use-copy';
@@ -24,6 +25,7 @@ function scaleLabel({ name, symbol }: Scale): string {
 
 export function TemperatureConverterScreen() {
   const colors = useTheme();
+  const largeText = useLargeText();
   const [input, setInput] = useState('');
   const [scaleId, setScaleId] = useState<ScaleId>('celsius');
   const { copiedKey, copy } = useCopy();
@@ -82,7 +84,7 @@ export function TemperatureConverterScreen() {
             spellCheck={false}
             clearButtonMode="while-editing"
             returnKeyType="done"
-            style={[styles.input, { color: colors.text }]}
+            style={[styles.input, largeText && stackedField, { color: colors.text }]}
           />
         </OptionRow>
       </Section>
@@ -109,7 +111,7 @@ export function TemperatureConverterScreen() {
 const styles = StyleSheet.create({
   input: {
     flex: 1,
-    minHeight: 56,
+    minHeight: 44,
     paddingLeft: 14,
     paddingRight: 6,
     fontFamily: monoFont,

@@ -1,7 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { ListRow } from '@/components/list-row';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
@@ -73,9 +73,9 @@ export function JwtParserScreen() {
         </SectionFooter>
       ) : null}
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
-      </View>
+      </ButtonRow>
 
       {result?.kind === 'signed' ? (
         <Section title="Status">
@@ -240,9 +240,9 @@ function JsonPart({
   return (
     <>
       {/* Above the JSON, which can be long. */}
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button title={copied ? 'Copied' : `Copy ${title.toLowerCase()}`} onPress={onCopy} />
-      </View>
+      </ButtonRow>
       <Section title={title} footer={shown === part.json ? undefined : 'Only the start is shown. Copying takes all of it.'}>
         <ValueRow value={shown} copied={copied} onCopy={onCopy} />
       </Section>
@@ -260,9 +260,5 @@ const styles = StyleSheet.create({
     fontFamily: monoFont,
     fontSize: 15,
     textAlignVertical: 'top',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
-import { OptionRow } from '@/components/option-row';
+import { useLargeText } from '@/components/large-text';
+import { OptionRow, stackedField } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
@@ -119,6 +120,7 @@ function RangeFooter({ settings, result }: { settings: Settings; result: RangeCh
 
 export function RandomPortGeneratorScreen() {
   const colors = useTheme();
+  const largeText = useLargeText();
   const [settings, setSettings] = useState(INITIAL);
   const [ports, setPorts] = useState(() => generate(INITIAL));
   const { copiedKey, copy } = useCopy();
@@ -139,7 +141,7 @@ export function RandomPortGeneratorScreen() {
     clearButtonMode: 'while-editing',
     returnKeyType: 'done',
     maxLength: 5,
-    style: [styles.number, { color: colors.text }],
+    style: [styles.number, largeText && stackedField, { color: colors.text }],
   } as const;
 
   return (
@@ -195,7 +197,7 @@ export function RandomPortGeneratorScreen() {
         </Section>
       ) : null}
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title={copiedKey === 'all' ? 'Copied' : 'Copy all'}
@@ -203,7 +205,7 @@ export function RandomPortGeneratorScreen() {
           onPress={() => copy('all', texts.join('\n'))}
         />
         <Button title="Generate" disabled={!result.ok} onPress={() => setPorts(generate(settings))} />
-      </View>
+      </ButtonRow>
     </Screen>
   );
 }
@@ -211,15 +213,11 @@ export function RandomPortGeneratorScreen() {
 const styles = StyleSheet.create({
   number: {
     flex: 1,
-    minHeight: 56,
+    minHeight: 44,
     paddingLeft: 14,
     paddingRight: 6,
     fontFamily: monoFont,
     fontSize: 17,
     textAlign: 'right',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

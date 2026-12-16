@@ -1,7 +1,7 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
@@ -62,14 +62,14 @@ export function JsonToTomlScreen() {
       {ok?.notes.map((note) => <SectionFooter key={note}>{describeNote(note)}</SectionFooter>)}
 
       {/* Above the result, which can be many screens long. */}
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
         <Button
           title={copiedKey === 'output' ? 'Copied' : 'Copy TOML'}
           disabled={!ok || ok.toml === ''}
           onPress={() => ok && copy('output', ok.toml)}
         />
-      </View>
+      </ButtonRow>
 
       {ok && ok.toml !== '' ? (
         <Section
@@ -92,9 +92,5 @@ const styles = StyleSheet.create({
     fontFamily: monoFont,
     fontSize: 15,
     textAlignVertical: 'top',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

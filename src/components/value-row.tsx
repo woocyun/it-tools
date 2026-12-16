@@ -3,13 +3,24 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { monoFont, useTheme } from '@/theme';
 
+import { useLargeText } from './large-text';
+
+/** Values longer than this go under their label, as in the stacked layout. */
+const INLINE_MAX_LENGTH = 24;
+
+/** Whether a value is shown under its label rather than beside it. */
+export function stacksValue(layout: 'inline' | 'stacked', value: string, largeText: boolean): boolean {
+  return layout === 'stacked' || largeText || value.length > INLINE_MAX_LENGTH || value.includes('\n');
+}
+
 type ValueRowProps = {
   /** Name of the value. Leave out when the value stands alone. */
   label?: string;
   value: string;
   /**
    * `inline` puts the label and value side by side. `stacked` puts the label
-   * above the value, for long values such as hashes.
+   * above the value, for long values such as hashes. An inline value that is long,
+   * or shown at the larger accessibility text sizes, is stacked too.
    */
   layout?: 'inline' | 'stacked';
   /** A line under the value, such as what it means. Shown in the stacked layout only. */
@@ -19,10 +30,11 @@ type ValueRowProps = {
   onCopy: () => void;
 };
 
-/** A result value in monospace. Pressing the row copies it. */
+/** A result value in monospace, in the primary text color. Pressing the row copies it. */
 export function ValueRow({ label, value, layout = 'inline', note, copied, onCopy }: ValueRowProps) {
   const colors = useTheme();
-  const stacked = layout === 'stacked' && label;
+  const largeText = useLargeText();
+  const stacked = Boolean(label) && stacksValue(layout, value, largeText);
   return (
     <Pressable
       accessibilityRole="button"
@@ -41,9 +53,7 @@ export function ValueRow({ label, value, layout = 'inline', note, copied, onCopy
       ) : (
         <>
           {label ? <Text style={[styles.label, { color: colors.text }]}>{label}</Text> : null}
-          <Text
-            selectable
-            style={[styles.value, { color: label ? colors.textSecondary : colors.text }, label ? styles.valueEnd : null]}>
+          <Text selectable style={[styles.value, { color: colors.text }, label ? styles.valueEnd : null]}>
             {value}
           </Text>
         </>
@@ -76,7 +86,7 @@ const styles = StyleSheet.create({
   value: {
     flex: 1,
     fontFamily: monoFont,
-    fontSize: 13,
+    fontSize: 16,
   },
   stack: {
     flex: 1,
@@ -87,7 +97,7 @@ const styles = StyleSheet.create({
   },
   stackedValue: {
     fontFamily: monoFont,
-    fontSize: 13,
+    fontSize: 15,
   },
   valueEnd: {
     textAlign: 'right',

@@ -2,7 +2,7 @@ import { SymbolView } from 'expo-symbols';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
@@ -180,13 +180,13 @@ export function RsaKeyPairGeneratorScreen() {
         />
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         {running ? (
           <Button title="Cancel" variant="secondary" onPress={cancel} />
         ) : (
           <Button title={result ? 'Generate another key pair' : 'Generate key pair'} onPress={generate} />
         )}
-      </View>
+      </ButtonRow>
       <SectionFooter>{PRIVACY_NOTE}</SectionFooter>
 
       {state.kind === 'running' ? (
@@ -262,10 +262,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     fontFamily: monoFont,
     fontSize: 17,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
   progress: {
     flexDirection: 'row',

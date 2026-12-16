@@ -3,7 +3,8 @@ import { StyleSheet, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
-import { OptionRow } from '@/components/option-row';
+import { useLargeText } from '@/components/large-text';
+import { OptionRow, stackedField } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
@@ -38,6 +39,7 @@ function parseLimit(text: string): number | null | undefined {
 
 export function SlugifyScreen() {
   const colors = useTheme();
+  const largeText = useLargeText();
   const [input, setInput] = useState('');
   const [separator, setSeparator] = useState<Separator>('-');
   const [lowercase, setLowercase] = useState(true);
@@ -105,7 +107,7 @@ export function SlugifyScreen() {
             spellCheck={false}
             clearButtonMode="while-editing"
             returnKeyType="done"
-            style={[styles.limit, { color: colors.text }]}
+            style={[styles.limit, largeText && stackedField, { color: colors.text }]}
           />
         </OptionRow>
       </Section>
@@ -130,7 +132,7 @@ const styles = StyleSheet.create({
   },
   limit: {
     flex: 1,
-    minHeight: 56,
+    minHeight: 44,
     paddingLeft: 14,
     paddingRight: 6,
     fontFamily: monoFont,

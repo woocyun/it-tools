@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
@@ -141,7 +141,7 @@ export function MacAddressGeneratorScreen() {
         </Section>
       ) : null}
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title={copiedKey === 'all' ? 'Copied' : 'Copy all'}
@@ -153,7 +153,7 @@ export function MacAddressGeneratorScreen() {
           disabled={prefix.kind === 'invalid'}
           onPress={() => setMacs(generate(quantity, prefix))}
         />
-      </View>
+      </ButtonRow>
     </Screen>
   );
 }
@@ -164,9 +164,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     fontFamily: monoFont,
     fontSize: 17,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

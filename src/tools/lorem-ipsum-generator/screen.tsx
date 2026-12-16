@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section } from '@/components/section';
@@ -88,21 +87,14 @@ export function LoremIpsumGeneratorScreen() {
         <ValueRow value={output} copied={copiedKey === 'output'} onCopy={() => copy('output', output)} />
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title={copiedKey === 'output' ? 'Copied' : 'Copy'}
           onPress={() => copy('output', output)}
         />
         <Button title="Generate" onPress={() => update(options)} />
-      </View>
+      </ButtonRow>
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-});

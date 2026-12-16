@@ -2,7 +2,7 @@ import { SymbolView } from 'expo-symbols';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
@@ -210,9 +210,9 @@ export function BcryptScreen() {
             </OptionRow>
           </Section>
 
-          <View style={styles.actions}>
+          <ButtonRow>
             <Button title={busy ? busyTitle : 'Hash'} disabled={busy} onPress={onHash} />
-          </View>
+          </ButtonRow>
 
           {hashResult ? (
             <Section
@@ -264,13 +264,13 @@ export function BcryptScreen() {
           </Section>
           {parsed && !parsed.ok ? <SectionFooter danger>{parsed.error}</SectionFooter> : null}
 
-          <View style={styles.actions}>
+          <ButtonRow>
             <Button
               title={busy ? busyTitle : 'Compare'}
               disabled={busy || !parsed?.ok}
               onPress={onCompare}
             />
-          </View>
+          </ButtonRow>
 
           {compareResult && 'match' in compareResult ? (
             <Section
@@ -364,10 +364,6 @@ const styles = StyleSheet.create({
   eye: {
     paddingHorizontal: 14,
     paddingVertical: 12,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
   resultRow: {
     flexDirection: 'row',

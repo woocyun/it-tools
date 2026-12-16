@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { QrCodeBox, qrImageBase64 } from '@/components/qr-code-box';
-import { OptionRow } from '@/components/option-row';
+import { useLargeText } from '@/components/large-text';
+import { OptionRow, stackedField } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
@@ -180,7 +181,7 @@ export function OtpCodeGeneratorScreen() {
         />
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title={copiedKey === 'secret' ? 'Copied' : 'Copy'}
@@ -188,7 +189,7 @@ export function OtpCodeGeneratorScreen() {
           onPress={() => secret.ok && copy('secret', normalizeSecret(secretText))}
         />
         <Button title="Generate" onPress={() => changeSecret(generateSecret(deviceRandomBytes))} />
-      </View>
+      </ButtonRow>
 
       <Section title="Options">
         <OptionRow label="Type">
@@ -241,10 +242,10 @@ export function OtpCodeGeneratorScreen() {
               <Text style={[styles.caption, { color: colors.textSecondary }]}>Counter {counter.value}</Text>
             </CodeDisplay>
           </Section>
-          <View style={styles.actions}>
+          <ButtonRow>
             <Button variant="secondary" title="Previous" disabled={counter.value === 0} onPress={() => stepCounter(-1)} />
             <Button variant="secondary" title="Next" onPress={() => stepCounter(1)} />
-          </View>
+          </ButtonRow>
         </>
       ) : null}
 
@@ -283,7 +284,7 @@ export function OtpCodeGeneratorScreen() {
         />
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title={copiedKey === 'uri' ? 'Copied' : 'Copy link'}
@@ -295,7 +296,7 @@ export function OtpCodeGeneratorScreen() {
           disabled={qrCode === null}
           onPress={() => qrCode && copyImage('qr', qrImageBase64(qrCode))}
         />
-      </View>
+      </ButtonRow>
     </Screen>
   );
 }
@@ -418,6 +419,7 @@ function TextRow({
   placeholder: string;
 }) {
   const colors = useTheme();
+  const largeText = useLargeText();
   return (
     <OptionRow label={label}>
       <TextInput
@@ -428,7 +430,7 @@ function TextRow({
         placeholderTextColor={colors.textSecondary}
         {...literalTextInput}
         clearButtonMode="while-editing"
-        style={[styles.textRowInput, { color: colors.text }]}
+        style={[styles.textRowInput, largeText && stackedField, { color: colors.text }]}
       />
     </OptionRow>
   );
@@ -441,11 +443,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   field: {
-    height: 48,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
+    minHeight: 48,
   },
   codeBox: {
     alignItems: 'center',
@@ -486,7 +484,7 @@ const styles = StyleSheet.create({
   },
   number: {
     minWidth: 72,
-    height: 34,
+    minHeight: 34,
     paddingHorizontal: 10,
     borderRadius: 8,
     fontFamily: monoFont,
@@ -499,7 +497,7 @@ const styles = StyleSheet.create({
   textRowInput: {
     flex: 1,
     marginLeft: 16,
-    height: 44,
+    minHeight: 44,
     paddingRight: 6,
     fontSize: 16,
     textAlign: 'right',

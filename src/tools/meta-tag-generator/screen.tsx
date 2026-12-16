@@ -2,7 +2,7 @@ import { SymbolView } from 'expo-symbols';
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { MenuButton } from '@/components/menu-button';
 import { OptionRow } from '@/components/option-row';
@@ -218,14 +218,14 @@ export function MetaTagGeneratorScreen() {
         <SectionFooter>Fill in a field to see the tags.</SectionFooter>
       )}
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title="Clear"
           disabled={tags.length === 0 && htmlTag === ''}
           onPress={() => setFields(emptyFields)}
         />
-      </View>
+      </ButtonRow>
     </Screen>
   );
 }
@@ -438,9 +438,5 @@ const styles = StyleSheet.create({
   },
   imageNote: {
     fontSize: 13,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });
