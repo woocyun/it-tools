@@ -129,6 +129,7 @@ src/
   diff/         Shared Myers diff of two sequences, used by the text diff and JSON diff
   encoding/     Shared byte encodings: Base64, Base32, UTF-8, percent-encoding
   favorites/    Favorite tools, saved on the device
+  home/         The Tools screen's saved view: by category or A–Z
   json/         Shared JSON parser and printer that keep numbers as written
   math/         Shared expression parser and evaluator, with exact decimal arithmetic where it can
   network/      Shared IPv4 and IPv6 address parsing and formatting, CIDR block arithmetic and MAC addresses
