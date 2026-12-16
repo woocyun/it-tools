@@ -130,5 +130,10 @@ describe('slugify', () => {
     it('gives nothing for a limit of zero', () => {
       expect(slug('hello', { maxLength: 0 })).toBe('');
     });
+
+    it('marks a slug emptied by a limit of zero as shortened, so the screen can say why it is empty', () => {
+      expect(slugify('hello', { ...defaultOptions, maxLength: 0 })).toMatchObject({ slug: '', shortened: true });
+      expect(slugify('!!', { ...defaultOptions, maxLength: 0 })).toMatchObject({ slug: '', shortened: false });
+    });
   });
 });

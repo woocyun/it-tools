@@ -23,9 +23,9 @@ import {
   MAX_DECIMALS,
   joinNumbers,
   type Order,
+  rangeNote,
   type Separator,
   sortNumbers,
-  stepText,
 } from './random-numbers';
 
 const ORDERS = [
@@ -58,16 +58,7 @@ function generate(input: Input): Draw {
 function RangeFooter({ result, decimals }: { result: Check; decimals: number }) {
   if (!result.ok && result.part === 'range') return <SectionFooter danger>{result.error}</SectionFooter>;
   // The options are at fault, so the range itself is fine but its size is not known here: describe the limits only.
-  if (!result.ok) return <SectionFooter>Whole numbers from -1,000,000 to 1,000,000, both ends included.</SectionFooter>;
-  const size = result.size.toLocaleString('en-US');
-  const steps = decimals === 0 ? '' : ` in steps of ${stepText(decimals)}`;
-  return (
-    <SectionFooter>
-      Whole numbers from -1,000,000 to 1,000,000, both ends included. This range holds{' '}
-      {result.size === 1 ? '1 number' : `${size} numbers`}
-      {steps}.
-    </SectionFooter>
-  );
+  return <SectionFooter>{rangeNote(decimals, result.ok ? result.size : undefined)}</SectionFooter>;
 }
 
 type ResultRowProps = {

@@ -15,6 +15,7 @@ import {
   type Settings,
   sortNumbers,
   stepText,
+  rangeNote,
 } from './random-numbers';
 
 const zeros: RandomBytes = (count) => new Uint8Array(count);
@@ -156,6 +157,24 @@ describe('rangeSize and stepText', () => {
     expect(stepText(0)).toBe('1');
     expect(stepText(1)).toBe('0.1');
     expect(stepText(3)).toBe('0.001');
+  });
+});
+
+describe('rangeNote', () => {
+  it('says whole numbers when no decimal places are set', () => {
+    expect(rangeNote(0)).toBe('Whole numbers from -1,000,000 to 1,000,000, both ends included.');
+    expect(rangeNote(0, 100)).toBe(
+      'Whole numbers from -1,000,000 to 1,000,000, both ends included. This range holds 100 numbers.',
+    );
+    expect(rangeNote(0, 1)).toMatch(/holds 1 number\.$/);
+  });
+
+  it('does not call the numbers drawn whole when decimal places are set', () => {
+    expect(rangeNote(2, 9901)).toBe(
+      'The ends are whole numbers from -1,000,000 to 1,000,000. Numbers are drawn between them with 2 decimal places, both ends included. This range holds 9,901 numbers in steps of 0.01.',
+    );
+    expect(rangeNote(1)).toContain('with 1 decimal place,');
+    expect(rangeNote(3)).not.toMatch(/^Whole numbers/);
   });
 });
 

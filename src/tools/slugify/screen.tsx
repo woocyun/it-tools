@@ -83,7 +83,9 @@ export function SlugifyScreen() {
         </Section>
       ) : result ? (
         <SectionFooter>
-          {result.dropped
+          {result.shortened
+            ? 'The slug is empty: a maximum length of 0 leaves no room for it.'
+            : result.dropped
             ? 'The slug is empty: the text has no letters or digits from A to Z and 0 to 9. Turn off ASCII only to keep letters from other scripts.'
             : 'The slug is empty: the text has no letters or digits. Emoji and symbols are dropped.'}
         </SectionFooter>
