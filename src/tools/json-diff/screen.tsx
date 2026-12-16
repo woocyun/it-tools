@@ -1,7 +1,7 @@
 import { memo, useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
@@ -127,7 +127,7 @@ export function JsonDiffScreen() {
       </Section>
 
       {/* Above the result, which can be many screens long. */}
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title="Clear"
@@ -147,7 +147,7 @@ export function JsonDiffScreen() {
           disabled={!result || identical}
           onPress={() => result && copy('text', changesText(result.changes))}
         />
-      </View>
+      </ButtonRow>
 
       {!result ? null : identical ? (
         <Section title="Difference">
@@ -302,10 +302,6 @@ const styles = StyleSheet.create({
     fontFamily: monoFont,
     fontSize: 15,
     textAlignVertical: 'top',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
   message: {
     paddingHorizontal: 14,

@@ -2,7 +2,7 @@ import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { QrCodeBox, qrImageBase64 } from '@/components/qr-code-box';
@@ -124,7 +124,7 @@ export function WifiQrCodeGeneratorScreen() {
         />
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title="Clear"
@@ -140,7 +140,7 @@ export function WifiQrCodeGeneratorScreen() {
           disabled={!code}
           onPress={() => code && copyImage('code', qrImageBase64(code))}
         />
-      </View>
+      </ButtonRow>
 
       {text && shownText ? (
         <Section title="Encoded text" footer="What the code holds, in the format phone cameras read.">
@@ -169,9 +169,5 @@ const styles = StyleSheet.create({
   eye: {
     paddingHorizontal: 14,
     paddingVertical: 12,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

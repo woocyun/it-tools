@@ -20,7 +20,7 @@ import {
 import { Button } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { Section, SectionFooter } from '@/components/section';
-import { useCopy } from '@/components/use-copy';
+import { announceCopied, useCopy } from '@/components/use-copy';
 import { ValueRow } from '@/components/value-row';
 import { useTheme, type ThemeColors } from '@/theme';
 
@@ -60,6 +60,11 @@ const HAND = String.fromCodePoint(0x270b);
 const PADDING = 16;
 const HEADER_HEIGHT = 44;
 const MIN_CELL = 44;
+/**
+ * Group headers have a fixed height, so the grid can jump to a group without measuring, and
+ * their text grows with the text size only up to this: 1.6 times 13 points fits in 44.
+ */
+const HEADER_MAX_FONT_SCALE = 1.6;
 
 type Item =
   | { kind: 'header'; key: string; title: string; count: number }
@@ -364,6 +369,7 @@ export function EmojiPickerScreen() {
 
   const copyVariant = useCallback((variant: EmojiVariant) => {
     void Clipboard.setStringAsync(variant.text);
+    announceCopied(variant.name);
     setRecent((current) => addRecent(current, variant));
     setCopied(variant);
     if (timer.current) clearTimeout(timer.current);
@@ -452,10 +458,18 @@ export function EmojiPickerScreen() {
         renderItem={({ item }) =>
           item.kind === 'header' ? (
             <View style={styles.groupHeader}>
-              <Text accessibilityRole="header" style={[styles.groupTitle, { color: colors.textSecondary }]}>
+              <Text
+                accessibilityRole="header"
+                numberOfLines={1}
+                maxFontSizeMultiplier={HEADER_MAX_FONT_SCALE}
+                style={[styles.groupTitle, { color: colors.textSecondary }]}>
                 {item.title}
               </Text>
-              <Text style={[styles.groupCount, { color: colors.textSecondary }]}>{item.count.toLocaleString('en-US')}</Text>
+              <Text
+                maxFontSizeMultiplier={HEADER_MAX_FONT_SCALE}
+                style={[styles.groupCount, { color: colors.textSecondary }]}>
+                {item.count.toLocaleString('en-US')}
+              </Text>
             </View>
           ) : (
             <EmojiRow emoji={item.emoji} tone={tone} cell={cell} onCopy={copyVariant} onDetails={openDetails} />
@@ -500,7 +514,7 @@ export function EmojiPickerScreen() {
 
       {copied ? (
         <View pointerEvents="none" style={styles.toastWrap}>
-          <View style={[styles.toast, { backgroundColor: colors.neutralFill }]} accessibilityLiveRegion="polite">
+          <View style={[styles.toast, { backgroundColor: colors.neutralFill }]}>
             <Text allowFontScaling={false} style={styles.toastEmoji}>
               {copied.text}
             </Text>
@@ -554,14 +568,18 @@ const styles = StyleSheet.create({
   separator: {
     height: StyleSheet.hairlineWidth,
   },
+  // The choices go under the label when they do not fit beside it.
   toneRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: 8,
+    columnGap: 8,
+    rowGap: 4,
     minHeight: 48,
     paddingLeft: 14,
     paddingRight: 6,
+    paddingVertical: 4,
   },
   toneLabel: {
     fontSize: 16,

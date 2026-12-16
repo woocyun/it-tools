@@ -1,7 +1,7 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInput } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
@@ -46,14 +46,14 @@ export function DockerRunToComposeScreen() {
       {result.kind === 'error' ? <SectionFooter danger>{result.message}</SectionFooter> : null}
 
       {/* Above the result, which can be many screens long. */}
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
         <Button
           title={copiedKey === 'output' ? 'Copied' : 'Copy YAML'}
           disabled={!ok}
           onPress={() => ok && copy('output', ok.yaml)}
         />
-      </View>
+      </ButtonRow>
 
       {ok ? (
         <Section
@@ -86,10 +86,6 @@ const styles = StyleSheet.create({
     fontFamily: monoFont,
     fontSize: 15,
     textAlignVertical: 'top',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
   note: {
     paddingHorizontal: 14,

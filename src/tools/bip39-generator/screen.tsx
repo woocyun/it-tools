@@ -2,7 +2,7 @@ import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
@@ -150,9 +150,9 @@ function SeedSection({ words }: { words: readonly string[] }) {
       <Section title="Seed" footer={SEED_NOTE}>
         <PassphraseField value={passphrase} onChange={setPassphrase} />
       </Section>
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button title={busy ? 'Deriving\u2026' : 'Derive seed'} disabled={busy} onPress={() => void derive()} />
-      </View>
+      </ButtonRow>
       {busy ? (
         <View style={styles.busy}>
           <ActivityIndicator />
@@ -201,14 +201,14 @@ function PhraseResult({
           onCopy={() => copy('entropy', entropyHex)}
         />
       </Section>
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title={copiedKey === 'phrase' ? 'Copied' : 'Copy phrase'}
           onPress={() => void copy('phrase', phrase)}
         />
         {onGenerate ? <Button title="Generate" onPress={onGenerate} /> : null}
-      </View>
+      </ButtonRow>
     </>
   );
 }
@@ -416,10 +416,6 @@ const styles = StyleSheet.create({
   eye: {
     paddingHorizontal: 14,
     paddingVertical: 12,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
   busy: {
     flexDirection: 'row',

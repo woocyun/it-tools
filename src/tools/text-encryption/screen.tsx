@@ -2,9 +2,10 @@ import { SymbolView } from 'expo-symbols';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
-import { OptionRow } from '@/components/option-row';
+import { useLargeText } from '@/components/large-text';
+import { OptionRow, stackedField } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
@@ -128,6 +129,7 @@ function PassphraseField({ value, onChange }: { value: string; onChange: (value:
 
 function IterationsField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   const colors = useTheme();
+  const largeText = useLargeText();
   return (
     <OptionRow label="Iterations">
       <TextInput
@@ -136,7 +138,7 @@ function IterationsField({ value, onChange }: { value: string; onChange: (value:
         onChangeText={onChange}
         keyboardType="number-pad"
         {...{ autoCorrect: false, spellCheck: false }}
-        style={[styles.iterations, { color: colors.text }]}
+        style={[styles.iterations, largeText && stackedField, { color: colors.text }]}
       />
     </OptionRow>
   );
@@ -307,7 +309,7 @@ export function TextEncryptionScreen() {
         <PassphraseField value={passphrase} onChange={setPassphrase} />
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           title={busy ? (mode === 'encrypt' ? 'Encrypting\u2026' : 'Decrypting\u2026') : mode === 'encrypt' ? 'Encrypt' : 'Decrypt'}
           disabled={!canRun}
@@ -323,7 +325,7 @@ export function TextEncryptionScreen() {
             setPassphrase('');
           }}
         />
-      </View>
+      </ButtonRow>
 
       {busy ? (
         <Busy label={`Deriving the key with ${groupDigits(iterations)} iterations\u2026`} />
@@ -379,10 +381,6 @@ const styles = StyleSheet.create({
     fontFamily: monoFont,
     fontSize: 16,
     textAlign: 'right',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
   busy: {
     flexDirection: 'row',

@@ -3,10 +3,11 @@ import { StyleSheet, Text, TextInput, type TextInputProps, useColorScheme, View 
 import { WebView, type WebViewNavigation } from 'react-native-webview';
 
 import { type Color, formatHex } from '@/color/color';
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { MenuButton } from '@/components/menu-button';
-import { OptionRow } from '@/components/option-row';
+import { useLargeText } from '@/components/large-text';
+import { OptionRow, stackedField } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { useCopy } from '@/components/use-copy';
@@ -67,6 +68,7 @@ function Swatch({ color }: { color: Color | null }) {
 
 export function SvgPlaceholderGeneratorScreen() {
   const colors = useTheme();
+  const largeText = useLargeText();
   const dark = useColorScheme() === 'dark';
   const [widthText, setWidthText] = useState('640');
   const [heightText, setHeightText] = useState('480');
@@ -136,7 +138,7 @@ export function SvgPlaceholderGeneratorScreen() {
         clearButtonMode="while-editing"
         returnKeyType="done"
         {...literalTextInput}
-        style={[styles.input, { color: colors.text }]}
+        style={[styles.input, largeText && stackedField, { color: colors.text }]}
         {...props}
       />
     );
@@ -297,7 +299,7 @@ export function SvgPlaceholderGeneratorScreen() {
         </Section>
       ) : null}
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title="Reset"
@@ -316,7 +318,7 @@ export function SvgPlaceholderGeneratorScreen() {
           disabled={!result}
           onPress={() => result && copy('svg', result.svg)}
         />
-      </View>
+      </ButtonRow>
     </Screen>
   );
 }
@@ -324,7 +326,7 @@ export function SvgPlaceholderGeneratorScreen() {
 const styles = StyleSheet.create({
   input: {
     flex: 1,
-    minHeight: 56,
+    minHeight: 44,
     paddingLeft: 14,
     paddingRight: 6,
     fontFamily: monoFont,
@@ -347,9 +349,5 @@ const styles = StyleSheet.create({
   message: {
     padding: 14,
     fontSize: 15,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

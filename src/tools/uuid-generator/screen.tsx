@@ -1,8 +1,7 @@
 import * as Crypto from 'expo-crypto';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section } from '@/components/section';
@@ -71,21 +70,14 @@ export function UuidGeneratorScreen() {
         ))}
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title={copiedKey === 'all' ? 'Copied' : 'Copy all'}
           onPress={() => copy('all', uuids.join('\n'))}
         />
         <Button title="Generate" onPress={() => update(version, quantity)} />
-      </View>
+      </ButtonRow>
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-});

@@ -2,7 +2,7 @@ import { SymbolView } from 'expo-symbols';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { Screen } from '@/components/screen';
 import { Section } from '@/components/section';
@@ -47,14 +47,14 @@ export function EmailNormalizerScreen() {
         />
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
         <Button
           title={copiedKey === 'all' ? 'Copied' : 'Copy all'}
           disabled={result.addresses.length === 0}
           onPress={() => copy('all', output)}
         />
-      </View>
+      </ButtonRow>
 
       {result.entries.length > 0 ? (
         <Section
@@ -191,10 +191,6 @@ const styles = StyleSheet.create({
     fontFamily: monoFont,
     fontSize: 15,
     textAlignVertical: 'top',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
   row: {
     flexDirection: 'row',

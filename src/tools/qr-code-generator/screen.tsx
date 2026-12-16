@@ -1,7 +1,7 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { QrCodeBox, qrImageBase64 } from '@/components/qr-code-box';
@@ -54,14 +54,14 @@ export function QrCodeGeneratorScreen() {
         />
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
         <Button
           title={copiedKey === 'code' ? 'Copied' : 'Copy image'}
           disabled={!code}
           onPress={() => code && copyImage('code', qrImageBase64(code))}
         />
-      </View>
+      </ButtonRow>
 
       <Section
         title="Error correction"
@@ -84,9 +84,5 @@ const styles = StyleSheet.create({
     fontFamily: monoFont,
     fontSize: 15,
     textAlignVertical: 'top',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

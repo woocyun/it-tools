@@ -2,7 +2,7 @@ import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
@@ -138,7 +138,7 @@ export function BasicAuthGeneratorScreen() {
             <SectionFooter>{SAFETY}</SectionFooter>
           )}
 
-          <View style={styles.actions}>
+          <ButtonRow>
             <Button
               variant="secondary"
               title="Clear"
@@ -148,7 +148,7 @@ export function BasicAuthGeneratorScreen() {
                 setPassword('');
               }}
             />
-          </View>
+          </ButtonRow>
         </>
       ) : (
         <>
@@ -197,9 +197,9 @@ export function BasicAuthGeneratorScreen() {
 
           <SectionFooter>{SAFETY}</SectionFooter>
 
-          <View style={styles.actions}>
+          <ButtonRow>
             <Button variant="secondary" title="Clear" disabled={header === ''} onPress={() => setHeader('')} />
-          </View>
+          </ButtonRow>
         </>
       )}
     </Screen>
@@ -229,9 +229,5 @@ const styles = StyleSheet.create({
   eye: {
     paddingHorizontal: 14,
     paddingVertical: 12,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

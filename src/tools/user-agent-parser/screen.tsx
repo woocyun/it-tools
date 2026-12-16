@@ -1,8 +1,8 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { ActionSheetIOS, StyleSheet, TextInput, View } from 'react-native';
+import { ActionSheetIOS, StyleSheet, TextInput } from 'react-native';
 import { WebView, type WebViewMessageEvent, type WebViewNavigation } from 'react-native-webview';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { ListRow } from '@/components/list-row';
 import { literalTextInput } from '@/components/literal-text-input';
 import { Screen } from '@/components/screen';
@@ -110,18 +110,18 @@ export function UserAgentParserScreen() {
         <SectionFooter danger>Nothing in this string looks like a known browser, system, device or bot.</SectionFooter>
       ) : null}
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button title="Try a sample" onPress={pickSample} />
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
-      </View>
-      <View style={styles.actions}>
+      </ButtonRow>
+      <ButtonRow>
         <Button
           variant="secondary"
           title="Use this app's web view"
           disabled={askingWebView}
           onPress={() => setAskingWebView(true)}
         />
-      </View>
+      </ButtonRow>
 
       {askingWebView ? (
         <WebView
@@ -189,10 +189,6 @@ const styles = StyleSheet.create({
     fontFamily: monoFont,
     fontSize: 15,
     textAlignVertical: 'top',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
   hidden: {
     position: 'absolute',

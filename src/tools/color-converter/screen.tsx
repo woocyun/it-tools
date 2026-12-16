@@ -123,28 +123,6 @@ export function ColorConverterScreen() {
         />
       </Section>
 
-      <Section title="Adjust">
-        {CHANNELS.map(({ key, label }) => (
-          <SliderRow
-            key={key}
-            label={label}
-            value={sliderColor[key]}
-            text={String(sliderColor[key])}
-            max={255}
-            onChange={(value) => value !== sliderColor[key] && pick({ ...sliderColor, [key]: value })}
-          />
-        ))}
-        <SliderRow
-          label="Alpha"
-          value={Math.round(sliderColor.alpha * 100)}
-          text={`${Math.round(sliderColor.alpha * 100)}%`}
-          max={100}
-          onChange={(value) =>
-            value !== Math.round(sliderColor.alpha * 100) && pick({ ...sliderColor, alpha: value / 100 })
-          }
-        />
-      </Section>
-
       {color ? (
         <>
           <Section
@@ -173,6 +151,29 @@ export function ColorConverterScreen() {
           </Section>
         </>
       ) : null}
+
+      {/* Under the result, so a color typed in shows its result without scrolling past the sliders. */}
+      <Section title="Adjust">
+        {CHANNELS.map(({ key, label }) => (
+          <SliderRow
+            key={key}
+            label={label}
+            value={sliderColor[key]}
+            text={String(sliderColor[key])}
+            max={255}
+            onChange={(value) => value !== sliderColor[key] && pick({ ...sliderColor, [key]: value })}
+          />
+        ))}
+        <SliderRow
+          label="Alpha"
+          value={Math.round(sliderColor.alpha * 100)}
+          text={`${Math.round(sliderColor.alpha * 100)}%`}
+          max={100}
+          onChange={(value) =>
+            value !== Math.round(sliderColor.alpha * 100) && pick({ ...sliderColor, alpha: value / 100 })
+          }
+        />
+      </Section>
 
       <View style={styles.actions}>
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />

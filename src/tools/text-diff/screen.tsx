@@ -2,7 +2,7 @@ import { SymbolView } from 'expo-symbols';
 import { memo, useCallback, useDeferredValue, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
@@ -145,7 +145,7 @@ export function TextDiffScreen() {
       </Section>
 
       {/* Above the result, which can be many screens long. */}
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title="Clear"
@@ -160,7 +160,7 @@ export function TextDiffScreen() {
           disabled={identical}
           onPress={() => copy('diff', unifiedDiff(result))}
         />
-      </View>
+      </ButtonRow>
 
       {empty ? null : identical ? (
         <Section title="Difference">
@@ -395,10 +395,6 @@ const styles = StyleSheet.create({
     fontFamily: monoFont,
     fontSize: 15,
     textAlignVertical: 'top',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
   message: {
     paddingHorizontal: 14,

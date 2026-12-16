@@ -79,7 +79,7 @@ function TypeRow({ entry, note, copy }: { entry: MediaType; note?: string; copy:
       <View style={styles.icon}>
         <SymbolView name={copied ? 'checkmark' : 'doc.on.doc'} size={16} tintColor={colors.accent} weight="medium" />
         {copied ? (
-          <Text accessibilityLiveRegion="polite" style={[styles.copied, { color: colors.accent }]}>
+          <Text style={[styles.copied, { color: colors.accent }]}>
             Copied
           </Text>
         ) : null}

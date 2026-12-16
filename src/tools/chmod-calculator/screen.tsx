@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
@@ -126,7 +126,7 @@ export function ChmodCalculatorScreen() {
         ))}
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title="Reset"
@@ -136,12 +136,18 @@ export function ChmodCalculatorScreen() {
             setLastMode(START_MODE);
           }}
         />
-      </View>
+      </ButtonRow>
     </Screen>
   );
 }
 
 /** Read, write and execute toggles for owner, group and others, as a 3 by 3 grid. */
+/**
+ * The grid's text grows with the text size only up to this, so the three columns and the row
+ * labels still fit on a phone and no word is split. 1.3 times 16 points is about 21 points.
+ */
+const GRID_MAX_FONT_SCALE = 1.3;
+
 function PermissionGrid({ mode, onChange }: { mode: number; onChange: (mode: number) => void }) {
   const colors = useTheme();
   return (
@@ -149,14 +155,14 @@ function PermissionGrid({ mode, onChange }: { mode: number; onChange: (mode: num
       <View style={styles.gridRow}>
         <View style={styles.gridLabel} />
         {ACCESS.map((access) => (
-          <Text key={access} style={[styles.columnLabel, { color: colors.textSecondary }]}>
+          <Text key={access} maxFontSizeMultiplier={GRID_MAX_FONT_SCALE} style={[styles.columnLabel, { color: colors.textSecondary }]}>
             {ACCESS_LABELS[access]}
           </Text>
         ))}
       </View>
       {WHO.map((who) => (
         <View key={who} style={styles.gridRow}>
-          <Text style={[styles.gridLabel, { color: colors.text }]}>{WHO_LABELS[who]}</Text>
+          <Text maxFontSizeMultiplier={GRID_MAX_FONT_SCALE} style={[styles.gridLabel, { color: colors.text }]}>{WHO_LABELS[who]}</Text>
           {ACCESS.map((access) => {
             const bit = permissionBit(who, access);
             const on = (mode & bit) !== 0;
@@ -172,7 +178,7 @@ function PermissionGrid({ mode, onChange }: { mode: number; onChange: (mode: num
                   { backgroundColor: on ? colors.accentFill : colors.control },
                   pressed && styles.pressed,
                 ]}>
-                <Text style={[styles.cellText, { color: on ? colors.onFill : colors.textSecondary }]}>
+                <Text maxFontSizeMultiplier={GRID_MAX_FONT_SCALE} style={[styles.cellText, { color: on ? colors.onFill : colors.textSecondary }]}>
                   {on ? ACCESS_LETTERS[access] : '-'}
                 </Text>
               </Pressable>
@@ -203,7 +209,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   gridLabel: {
-    width: 64,
+    width: 72,
     fontSize: 16,
   },
   columnLabel: {
@@ -213,7 +219,7 @@ const styles = StyleSheet.create({
   },
   cell: {
     flex: 1,
-    height: 44,
+    minHeight: 44,
     borderRadius: 10,
     borderCurve: 'continuous',
     alignItems: 'center',
@@ -226,9 +232,5 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.6,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

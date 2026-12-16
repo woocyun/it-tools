@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, TextInput, type TextInputProps, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { MenuButton } from '@/components/menu-button';
-import { OptionRow } from '@/components/option-row';
+import { useLargeText } from '@/components/large-text';
+import { OptionRow, stackedField } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
@@ -133,6 +134,7 @@ function Results({ work, timing, zone }: { work: Work; timing: Timing; zone: Tim
 
 export function EtaCalculatorScreen() {
   const colors = useTheme();
+  const largeText = useLargeText();
   const [zone] = useState(deviceTimeZone);
   const [unit, setUnit] = useState<WorkUnit>('items');
   const [base, setBase] = useState<ByteBase>(1000);
@@ -194,7 +196,7 @@ export function EtaCalculatorScreen() {
         clearButtonMode="while-editing"
         returnKeyType="done"
         {...literalTextInput}
-        style={[styles.input, { color: colors.text }]}
+        style={[styles.input, largeText && stackedField, { color: colors.text }]}
         {...props}
       />
     );
@@ -299,7 +301,7 @@ export function EtaCalculatorScreen() {
         ) : null}
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         {mode === 'start' ? (
           <Button title="Now" onPress={() => changeStart(formatStartInput(Date.now(), Date.now(), zone))} />
         ) : null}
@@ -315,7 +317,7 @@ export function EtaCalculatorScreen() {
             setRateText('');
           }}
         />
-      </View>
+      </ButtonRow>
 
       {work && timing ? <Results work={work} timing={timing} zone={zone} /> : null}
     </Screen>
@@ -325,7 +327,7 @@ export function EtaCalculatorScreen() {
 const styles = StyleSheet.create({
   input: {
     flex: 1,
-    minHeight: 56,
+    minHeight: 44,
     paddingLeft: 14,
     paddingRight: 6,
     fontFamily: monoFont,
@@ -334,10 +336,6 @@ const styles = StyleSheet.create({
   },
   modes: {
     padding: 8,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
   barRow: {
     paddingHorizontal: 14,

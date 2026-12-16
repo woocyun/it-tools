@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { MenuButton } from '@/components/menu-button';
 import { OptionRow } from '@/components/option-row';
@@ -186,7 +186,7 @@ export function DateTimeConverterScreen() {
         />
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           title="Now"
           onPress={() => {
@@ -196,7 +196,7 @@ export function DateTimeConverterScreen() {
           }}
         />
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
-      </View>
+      </ButtonRow>
 
       {results}
     </Screen>
@@ -211,9 +211,5 @@ const styles = StyleSheet.create({
     paddingBottom: 14,
     fontFamily: monoFont,
     fontSize: 15,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

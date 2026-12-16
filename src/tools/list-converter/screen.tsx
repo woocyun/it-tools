@@ -1,7 +1,7 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { StyleSheet, TextInput, type TextInputProps } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { literalTextInput } from '@/components/literal-text-input';
 import { MenuButton } from '@/components/menu-button';
 import { OptionRow } from '@/components/option-row';
@@ -130,14 +130,14 @@ export function ListConverterScreen() {
       </Section>
 
       {/* Above the result, which can be many screens long. */}
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={input === ''} onPress={() => setInput('')} />
         <Button
           title={copiedKey === 'output' ? 'Copied' : 'Copy result'}
           disabled={result.items.length === 0}
           onPress={() => copy('output', result.output)}
         />
-      </View>
+      </ButtonRow>
 
       {result.items.length > 0 ? (
         <Section
@@ -230,9 +230,5 @@ const styles = StyleSheet.create({
     fontFamily: monoFont,
     fontSize: 15,
     textAlign: 'right',
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

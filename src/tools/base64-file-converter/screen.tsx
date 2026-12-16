@@ -3,10 +3,11 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Share, StyleSheet, TextInput, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { ListRow } from '@/components/list-row';
 import { literalTextInput } from '@/components/literal-text-input';
-import { OptionRow } from '@/components/option-row';
+import { useLargeText } from '@/components/large-text';
+import { OptionRow, stackedField } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { SegmentedControl } from '@/components/segmented-control';
@@ -189,9 +190,9 @@ function EncodeSide() {
         {done ? <ValueRow label="Type" layout="stacked" value={done.type.mime} note={typeSourceNote(done.type.source)} copied={copiedKey === 'mime'} onCopy={() => copy('mime', done.type.mime)} /> : null}
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button title={state.kind === 'idle' ? 'Choose file' : 'Choose another file'} disabled={reading} onPress={choose} />
-      </View>
+      </ButtonRow>
 
       {state.kind === 'error' ? <SectionFooter danger>{state.message}</SectionFooter> : null}
 
@@ -228,6 +229,7 @@ type SaveState = { kind: 'idle' } | { kind: 'saving' } | { kind: 'error'; messag
 
 function DecodeSide() {
   const colors = useTheme();
+  const largeText = useLargeText();
   const [input, setInput] = useState('');
   // Very long pasted text is kept here instead of in the field, which slows down with it.
   const [held, setHeld] = useState<string | null>(null);
@@ -352,7 +354,7 @@ function DecodeSide() {
                   placeholderTextColor={colors.textSecondary}
                   {...literalTextInput}
                   returnKeyType="done"
-                  style={[styles.name, { color: colors.text }]}
+                  style={[styles.name, largeText && stackedField, { color: colors.text }]}
                 />
               </OptionRow>
             </Section>
@@ -362,10 +364,10 @@ function DecodeSide() {
 
       {save.kind === 'error' ? <SectionFooter danger>{save.message}</SectionFooter> : null}
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button variant="secondary" title="Clear" disabled={source === ''} onPress={clear} />
         <Button title="Save or share" disabled={!decoded || tooLarge || save.kind === 'saving'} onPress={share} />
-      </View>
+      </ButtonRow>
     </>
   );
 }
@@ -400,9 +402,5 @@ const styles = StyleSheet.create({
   image: {
     width: '100%',
     height: 220,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
   },
 });

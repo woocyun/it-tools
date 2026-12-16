@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { OptionRow } from '@/components/option-row';
 import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
@@ -80,7 +80,7 @@ export function TokenGeneratorScreen() {
         </Section>
       )}
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button
           variant="secondary"
           title={copiedKey === 'token' ? 'Copied' : 'Copy'}
@@ -88,14 +88,7 @@ export function TokenGeneratorScreen() {
           onPress={() => token !== null && copy('token', token)}
         />
         <Button title="Generate" disabled={token === null} onPress={() => update(choice, length)} />
-      </View>
+      </ButtonRow>
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-});

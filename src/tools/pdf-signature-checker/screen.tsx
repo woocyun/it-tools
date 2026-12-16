@@ -2,9 +2,9 @@ import * as DocumentPicker from 'expo-document-picker';
 import { File } from 'expo-file-system';
 import type { SFSymbol } from 'expo-symbols';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator } from 'react-native';
 
-import { Button } from '@/components/button';
+import { Button, ButtonRow } from '@/components/button';
 import { ListRow } from '@/components/list-row';
 import { MenuButton } from '@/components/menu-button';
 import { OptionRow } from '@/components/option-row';
@@ -148,9 +148,9 @@ export function PdfSignatureCheckerScreen() {
         />
       </Section>
 
-      <View style={styles.actions}>
+      <ButtonRow>
         <Button title={state.kind === 'idle' ? 'Choose PDF' : 'Choose another PDF'} disabled={checking} onPress={choose} />
-      </View>
+      </ButtonRow>
 
       {state.kind === 'error' ? <SectionFooter danger>{state.message}</SectionFooter> : null}
 
@@ -305,10 +305,3 @@ function CertificateSection({
     </Section>
   );
 }
-
-const styles = StyleSheet.create({
-  actions: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-});
