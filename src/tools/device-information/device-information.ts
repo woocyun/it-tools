@@ -95,9 +95,14 @@ export type InfoRow = {
   /** Long values, such as the user agent, put the label above the value. */
   long?: boolean;
 };
-export type InfoSection = { title: string; rows: InfoRow[] };
+/** A footer is a note shown under the section on screen; it is not part of the copied text. */
+export type InfoSection = { title: string; rows: InfoRow[]; footer?: string };
 
 export const NOT_AVAILABLE = 'Not available';
+
+/** Since iOS 17 apps get the battery level rounded to 5 %, so it can differ from the status bar. */
+export const BATTERY_ROUNDING_NOTE =
+  'iOS rounds the battery level it gives to apps, so it can differ from the status bar by a few percent.';
 
 const DEVICE_KIND_LABELS: Record<DeviceKind, string> = {
   phone: 'Phone',
@@ -243,8 +248,12 @@ function size(width: number, height: number): string {
   return `${formatNumber(width)} \u00d7 ${formatNumber(height)}`;
 }
 
+function hasBatteryLevel(level: number | null): level is number {
+  return level !== null && level >= 0;
+}
+
 function batteryLevel(level: number | null): string {
-  if (level === null || level < 0) return NOT_AVAILABLE;
+  if (!hasBatteryLevel(level)) return NOT_AVAILABLE;
   return `${Math.round(level * 100)} %`;
 }
 
@@ -406,6 +415,7 @@ export function buildSections(snapshot: DeviceSnapshot): InfoSection[] {
         },
         { key: 'low-power', label: 'Low Power Mode', value: onOff(battery.lowPowerMode) },
       ],
+      ...(hasBatteryLevel(battery.level) ? { footer: BATTERY_ROUNDING_NOTE } : {}),
     },
     {
       title: 'Web view',
