@@ -11,7 +11,8 @@ import { monoFont, useTheme } from '@/theme';
 
 import { textStatistics, type TextStatistics } from './statistics';
 
-function rows(statistics: TextStatistics): { label: string; value: string }[] {
+/** Counts are shown with commas and copied as plain digits. */
+function rows(statistics: TextStatistics): { label: string; count: number }[] {
   return [
     { label: 'Characters', count: statistics.characters },
     { label: 'Without whitespace', count: statistics.charactersWithoutWhitespace },
@@ -20,7 +21,7 @@ function rows(statistics: TextStatistics): { label: string; value: string }[] {
     { label: 'Lines', count: statistics.lines },
     { label: 'Paragraphs', count: statistics.paragraphs },
     { label: 'UTF-8 bytes', count: statistics.bytes },
-  ].map(({ label, count }) => ({ label, value: count.toLocaleString('en-US') }));
+  ];
 }
 
 export function TextStatisticsScreen() {
@@ -51,9 +52,9 @@ export function TextStatisticsScreen() {
           <ValueRow
             key={row.label}
             label={row.label}
-            value={row.value}
+            value={row.count.toLocaleString('en-US')}
             copied={copiedKey === row.label}
-            onCopy={() => copy(row.label, row.value)}
+            onCopy={() => copy(row.label, String(row.count))}
           />
         ))}
       </Section>
