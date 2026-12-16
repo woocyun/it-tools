@@ -106,7 +106,7 @@ export function isProbablePrime(n: bigint, randomBytes: RandomBytes): boolean {
 /** Thrown by `generatePrime` when the search was cancelled. */
 export class CancelledError extends Error {
   constructor() {
-    super('Cancelled');
+    super('Canceled');
     this.name = 'CancelledError';
   }
 }

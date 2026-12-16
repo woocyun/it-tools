@@ -182,6 +182,6 @@ export function typeSourceNote(source: DecodedType['source']): string {
     case 'declared':
       return 'As the data URI declares';
     case 'unknown':
-      return 'Not recognised';
+      return 'Not recognized';
   }
 }

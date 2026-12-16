@@ -52,7 +52,7 @@ export function TextToNatoAlphabetScreen() {
       const read = readNato(text);
       const notes =
         read.unknown.length > 0
-          ? [`Left out, not recognised: ${read.unknown.slice(0, 10).join(', ')}${read.unknown.length > 10 ? ', \u2026' : ''}`]
+          ? [`Left out, not recognized: ${read.unknown.slice(0, 10).join(', ')}${read.unknown.length > 10 ? ', \u2026' : ''}`]
           : [];
       return { value: read.text, notes };
     }
