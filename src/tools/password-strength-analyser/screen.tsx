@@ -9,6 +9,7 @@ import { Screen } from '@/components/screen';
 import { Section, SectionFooter } from '@/components/section';
 import { monoFont, useTheme, type ThemeColors } from '@/theme';
 
+import { commonPasswordCount } from './patterns';
 import {
   analysePassword,
   ATTACK_SPEEDS,
@@ -17,10 +18,12 @@ import {
   formatBits,
   formatCrackTime,
   formatGuesses,
+  groupDigits,
   RATING_TEXT,
   RATINGS,
   type Rating,
 } from './strength';
+import { everydayWords } from './words';
 
 /**
  * What is typed here is someone's password. It lives only in this screen's state: it is not saved, logged or sent.
@@ -150,11 +153,19 @@ export function PasswordStrengthAnalyserScreen() {
         <Button variant="secondary" title="Clear" disabled={password === ''} onPress={() => setPassword('')} />
       </ButtonRow>
 
-      <SectionFooter>
-        This is an estimate, not a guarantee. It cannot tell whether the password has appeared in a data breach: a
-        leaked password is weak whatever its rating here.
-      </SectionFooter>
+      <SectionFooter>{limitsNote()}</SectionFooter>
     </Screen>
+  );
+}
+
+/** What the estimate knows and what it cannot, with the sizes of the bundled lists. */
+function limitsNote(): string {
+  return (
+    `This is an estimate, not a guarantee. It knows the ${groupDigits(commonPasswordCount())} most common passwords ` +
+    `and about ${groupDigits(Math.floor(everydayWords().size / 100) * 100)} everyday English words, and reads other ` +
+    'words by their letters. It does not know names, other languages, well-known phrases or anything about you, and ' +
+    'it cannot tell whether the password has appeared in a data breach. Any of these makes a password far easier to ' +
+    'guess than its rating here.'
   );
 }
 

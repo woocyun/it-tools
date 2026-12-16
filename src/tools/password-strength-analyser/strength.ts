@@ -7,6 +7,8 @@ import {
   findKeyboardRuns,
   findRepeats,
   findSequences,
+  findWordlike,
+  findWords,
   type CharacterClass,
   type Match,
 } from './patterns';
@@ -30,8 +32,14 @@ export const RATING_TEXT: Readonly<Record<Rating, { label: string; description: 
   'very-weak': { label: 'Very weak', description: 'Would be guessed almost at once.' },
   weak: { label: 'Weak', description: 'Would fall quickly once an attacker can guess offline.' },
   fair: { label: 'Fair', description: 'Holds against slow guessing, but not a fast offline attack.' },
-  strong: { label: 'Strong', description: 'Would take a long time to guess, even offline.' },
-  'very-strong': { label: 'Very strong', description: 'Out of reach of guessing attacks.' },
+  strong: {
+    label: 'Strong',
+    description: 'Would take a long time to guess, even offline, if it is as random as this check can tell.',
+  },
+  'very-strong': {
+    label: 'Very strong',
+    description: 'Too many guesses for an attack to get through, if it is as random as this check can tell.',
+  },
 };
 
 /** The rating a number of guesses earns, by its power of ten: under 10^6 is very weak, 10^18 and up very strong. */
@@ -140,6 +148,8 @@ function estimate(chars: readonly string[], depth = 0): Estimate {
   };
   const matches = [
     ...findCommonPasswords(chars),
+    ...findWords(chars),
+    ...findWordlike(chars),
     ...findRepeats(chars, guessUnit),
     ...findSequences(chars),
     ...findKeyboardRuns(chars),
@@ -224,6 +234,19 @@ export function rate(log10Guesses: number): Rating {
   return 'very-strong';
 }
 
+/**
+ * The highest rating for a password with letters that read like a word the bundled list does not hold. Those are
+ * estimated roughly, and a phrase, a name or a word of another language can be far easier to guess than estimated,
+ * so such a password is never called out of reach.
+ */
+export const UNKNOWN_WORDS_MAX_RATING: Rating = 'strong';
+
+function capRating(rating: Rating, matches: readonly Match[]): Rating {
+  if (!matches.some((match) => match.kind === 'wordlike')) return rating;
+  const most = RATINGS.indexOf(UNKNOWN_WORDS_MAX_RATING);
+  return RATINGS.indexOf(rating) > most ? UNKNOWN_WORDS_MAX_RATING : rating;
+}
+
 /** Analyses a password. Returns `null` for an empty one. */
 export function analysePassword(password: string): Analysis | null {
   const all = Array.from(password);
@@ -242,7 +265,7 @@ export function analysePassword(password: string): Analysis | null {
     classes,
     log10Guesses,
     entropyBits: log10Guesses * LOG2_10,
-    rating: rate(log10Guesses),
+    rating: capRating(rate(log10Guesses), matches),
     matches,
     weaknesses,
   };
@@ -284,6 +307,18 @@ function describeMatch(match: Match, whole: boolean): Weakness {
         hidden: `Contains a common password${how}.`,
       };
     }
+    case 'word': {
+      const how = match.leet ? ', with look-alike symbols swapped in' : '';
+      return {
+        revealed: `Contains the everyday word ${quote(match.ending ? match.token.trim() : match.word)}${how}.`,
+        hidden: `Contains an everyday word${how}.`,
+      };
+    }
+    case 'wordlike':
+      return {
+        revealed: `Contains ${quote(match.token.trim())}, which reads like a word or name. Words are guessed long before random letters.`,
+        hidden: `Contains ${length} that read like a word or name. Words are guessed long before random letters.`,
+      };
     case 'repeat':
       return match.unit.length === 1
         ? {
