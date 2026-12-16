@@ -11,7 +11,8 @@ import { calculateSubnet, type Subnet } from './subnet';
 
 const EXAMPLE = '192.0.2.10/26';
 
-function rows(subnet: Subnet): { label: string; value: string }[] {
+/** Rows of the result. Counts are shown with digit grouping but copied as plain digits. */
+function rows(subnet: Subnet): { label: string; value: string; copyValue?: string }[] {
   return [
     { label: 'Network', value: subnet.cidr },
     { label: 'Netmask', value: subnet.netmask },
@@ -19,8 +20,16 @@ function rows(subnet: Subnet): { label: string; value: string }[] {
     { label: 'Broadcast', value: subnet.broadcast ?? 'None' },
     { label: 'First host', value: subnet.firstHost },
     { label: 'Last host', value: subnet.lastHost },
-    { label: 'Usable hosts', value: subnet.usableHosts.toLocaleString('en-US') },
-    { label: 'Addresses', value: subnet.totalAddresses.toLocaleString('en-US') },
+    {
+      label: 'Usable hosts',
+      value: subnet.usableHosts.toLocaleString('en-US'),
+      copyValue: String(subnet.usableHosts),
+    },
+    {
+      label: 'Addresses',
+      value: subnet.totalAddresses.toLocaleString('en-US'),
+      copyValue: String(subnet.totalAddresses),
+    },
   ];
 }
 
@@ -65,7 +74,7 @@ export function Ipv4SubnetCalculatorScreen() {
               label={row.label}
               value={row.value}
               copied={copiedKey === row.label}
-              onCopy={() => copy(row.label, row.value)}
+              onCopy={() => copy(row.label, row.copyValue ?? row.value)}
             />
           ))}
         </Section>

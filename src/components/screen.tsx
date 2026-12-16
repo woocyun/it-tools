@@ -32,6 +32,8 @@ export function Screen({ children }: { children: ReactNode }) {
   const contentHeight = useRef(0);
   const safeArea = useRef({ top: 0, bottom: 0 });
   const tapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Set when a touch scrolls the page, so that lifting the finger after a drag is not taken for a tap.
+  const dragged = useRef(false);
 
   function revealFocusedInput() {
     const input = TextInput.State.currentlyFocusedInput();
@@ -88,8 +90,16 @@ export function Screen({ children }: { children: ReactNode }) {
           contentHeight.current = height;
           revealFocusedInput();
         }}
+        onTouchStart={() => {
+          dragged.current = false;
+        }}
+        onScrollBeginDrag={() => {
+          dragged.current = true;
+        }}
         onTouchEnd={() => {
           if (tapTimer.current) clearTimeout(tapTimer.current);
+          // After a drag the page stays where it was scrolled to, even if that hides the field.
+          if (dragged.current) return;
           tapTimer.current = setTimeout(revealFocusedInput, AFTER_TAP_MS);
         }}>
         {children}

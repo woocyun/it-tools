@@ -94,7 +94,7 @@ function partsFooter(parts: UrlParts): string {
       'The host name is shown in Unicode. It holds characters, such as right-to-left letters or joiners, whose ASCII (Punycode) form this tool cannot work out with certainty.',
     );
   }
-  if (parts.port?.isDefault) notes.push('No port is given, so the default for the scheme applies.');
+  if (parts.port?.isDefault) notes.push('No port, or the default port, is given, so the default for the scheme applies.');
   if (parts.origin === null) notes.push('Only http, https, ws, wss, ftp and blob URLs have an origin.');
   return notes.join(' ');
 }

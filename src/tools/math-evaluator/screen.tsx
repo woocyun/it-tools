@@ -23,7 +23,12 @@ const ANGLE_UNITS: readonly { value: AngleUnit; label: string }[] = [
 /** Keys above the keyboard for what the number and punctuation keyboard keeps on its second page. */
 const KEYS = ['+', '-', '*', '/', '^', '(', ')', '%', '!', '=', ','] as const;
 
-const ACCESSORY_ID = 'math-evaluator-keys';
+/**
+ * Each visit to the tool links its field to the keys above the keyboard with a new ID. React Native reuses the
+ * native views of an earlier visit, and a reused field that is given the same ID again never takes it up, so on
+ * every visit after the first the keys did not appear.
+ */
+let accessoryCount = 0;
 
 const SYNTAX_NOTE =
   'Numbers like 1.5, 2e-3 or 1_000. Operators + - * / and % (remainder), ^ or ** for powers, ! for factorial. ' +
@@ -37,6 +42,7 @@ const PRECISION_NOTE =
 
 export function MathEvaluatorScreen() {
   const colors = useTheme();
+  const [accessoryId] = useState(() => `math-evaluator-keys-${++accessoryCount}`);
   const [input, setInput] = useState('');
   const [angle, setAngle] = useState<AngleUnit>('radians');
   const [history, setHistory] = useState<HistoryEntry[]>([]);
@@ -87,7 +93,7 @@ export function MathEvaluatorScreen() {
             multiline
             {...literalTextInput}
             keyboardType="numbers-and-punctuation"
-            inputAccessoryViewID={ACCESSORY_ID}
+            inputAccessoryViewID={accessoryId}
             style={[styles.input, { color: colors.text }]}
           />
         </Section>
@@ -157,7 +163,12 @@ export function MathEvaluatorScreen() {
         <Text style={[styles.note, { color: colors.text }]}>{SYNTAX_NOTE}</Text>
       </Section>
 
-      <InputAccessoryView nativeID={ACCESSORY_ID} backgroundColor={colors.control}>
+      {/*
+        The keys are drawn above the keyboard, not here. React Native keeps a placeholder view here, hidden, with
+        the same background color; when it reuses that native view for a later visit to this tool, it can show it
+        as an empty bar over the top of the page. The style keeps the placeholder invisible and lets taps through.
+      */}
+      <InputAccessoryView nativeID={accessoryId} backgroundColor={colors.control} style={styles.placeholder}>
         <ScrollView horizontal keyboardShouldPersistTaps="always" contentContainerStyle={styles.keys}>
           {KEYS.map((key) => (
             <Pressable
@@ -212,6 +223,10 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     fontSize: 13,
     lineHeight: 18,
+  },
+  placeholder: {
+    opacity: 0,
+    pointerEvents: 'none',
   },
   keys: {
     flexDirection: 'row',
