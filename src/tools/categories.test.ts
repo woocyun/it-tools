@@ -7,7 +7,7 @@ describe('categories', () => {
       'Crypto',
       'Data',
       'Development',
-      'Images and videos',
+      'Images',
       'Math',
       'Measurement',
       'Network',

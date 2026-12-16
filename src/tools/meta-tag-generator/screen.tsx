@@ -106,7 +106,7 @@ export function MetaTagGeneratorScreen() {
         )}
         {field('canonicalUrl', 'Canonical URL', { placeholder: 'https://example.com/page', ...urlInput })}
         {field('language', 'Language', { placeholder: 'en-US' })}
-        {field('themeColor', 'Theme colour', { placeholder: '#0B5CC4' })}
+        {field('themeColor', 'Theme color', { placeholder: '#0B5CC4' })}
         {ROBOTS_DIRECTIVES.map(({ directive, label }) => (
           <SwitchRow
             key={directive}

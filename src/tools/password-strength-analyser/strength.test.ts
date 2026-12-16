@@ -94,7 +94,7 @@ describe('analysePassword', () => {
     expect(revealed('7qa!7qa!')).toContain("Repeats '7qa!' 2 times.");
     expect(revealed('k7#Qtsrqp')).toContain("Contains the sequence 'tsrqp', in reverse alphabetical order.");
     expect(revealed('k7#Q4567')).toContain("Contains the sequence '4567', in numeric order.");
-    expect(revealed('a7zasdfg')).toContain("Contains 'asdfg', neighbouring keys on a keyboard row.");
+    expect(revealed('a7zasdfg')).toContain("Contains 'asdfg', neighboring keys on a keyboard row.");
     expect(revealed('k7#Q1990')).toContain("Contains the year '1990'.");
     expect(revealed('k7#Q12/31/1990')).toContain("Contains the date '12/31/1990'.");
     expect(revealed('12345678901234')).toContain('Uses only digits.');
@@ -115,7 +115,7 @@ describe('analysePassword', () => {
     expect(analysis.truncated).toBe(true);
     expect(analysis.rating).toBe('very-weak');
     expect(analysis.weaknesses.map((weakness) => weakness.revealed)).toContain(
-      `Only the first ${MAX_ANALYSED_LENGTH} characters were analysed.`,
+      `Only the first ${MAX_ANALYSED_LENGTH} characters were analyzed.`,
     );
   });
 

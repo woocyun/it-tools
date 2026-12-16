@@ -50,7 +50,7 @@ export function PasswordStrengthAnalyserScreen() {
 
   return (
     <Screen>
-      <Section title="Password" footer="Analysed on this device as you type. Nothing you type is stored or sent.">
+      <Section title="Password" footer="Analyzed on this device as you type. Nothing you type is stored or sent.">
         <View style={styles.passwordRow}>
           <TextInput
             accessibilityLabel="Password"

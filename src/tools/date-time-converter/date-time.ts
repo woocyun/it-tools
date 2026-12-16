@@ -93,7 +93,7 @@ export type Parsed =
     };
 
 const OUT_OF_RANGE = `Dates must fall between the years ${MIN_YEAR} and ${MAX_YEAR}.`;
-const UNRECOGNISED =
+const UNRECOGNIZED =
   'This is not a date and time in a format this tool reads, such as 2024-03-10T14:05:09Z or 1710079509. Pick the input format to see what it expects.';
 
 /** Thrown inside a parser to stop it. `progress` is how much of the text was read before it stopped. */
@@ -624,7 +624,7 @@ export function parseDateTime(input: string, format: InputFormatId, zone: TimeZo
   // The format that read furthest before it stopped is the likeliest one.
   const stops = attempts.map((result) => (result.ok ? null : result.stop)).filter((stop) => stop !== null);
   const best = stops.reduce((a, b) => (b.progress > a.progress ? b : a));
-  if (format === 'auto' && best.progress === 0) return { state: 'invalid', error: UNRECOGNISED };
+  if (format === 'auto' && best.progress === 0) return { state: 'invalid', error: UNRECOGNIZED };
   return best.incomplete ? { state: 'incomplete', expected: best.error } : { state: 'invalid', error: best.error };
 }
 

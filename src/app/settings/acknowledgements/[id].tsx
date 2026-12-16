@@ -24,7 +24,7 @@ export default function AcknowledgementScreen() {
   if (!entry) {
     return (
       <Screen>
-        <Stack.Screen options={{ title: 'Acknowledgement' }} />
+        <Stack.Screen options={{ title: 'Acknowledgment' }} />
         <SectionFooter>There is no such entry.</SectionFooter>
       </Screen>
     );
@@ -38,7 +38,7 @@ export default function AcknowledgementScreen() {
         {entry.version ? (
           <ListRow title={entry.versionLabel ?? 'Version'} trailing={<Value>{entry.version}</Value>} />
         ) : null}
-        <ListRow title="Licence" trailing={<Value>{entry.licence}</Value>} />
+        <ListRow title="License" trailing={<Value>{entry.licence}</Value>} />
         {entry.usedFor ? <ListRow title="Used by" trailing={<Value>{entry.usedFor}</Value>} /> : null}
         {entry.url ? (
           <View style={styles.source}>
@@ -50,7 +50,7 @@ export default function AcknowledgementScreen() {
         ) : null}
       </Section>
       {text ? (
-        <Section title="Licence text">
+        <Section title="License text">
           <Text selectable style={[styles.text, { color: colors.text }]}>
             {text}
           </Text>

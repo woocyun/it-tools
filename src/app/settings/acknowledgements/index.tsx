@@ -26,7 +26,7 @@ export default function AcknowledgementsScreen() {
       <Section title="Data" footer="Data sets bundled with the tools, with the date or commit they were taken at.">
         {Rows({ kind: 'data' })}
       </Section>
-      <Section title="Packages" footer="Open-source packages in the app, with their licences.">
+      <Section title="Packages" footer="Open-source packages in the app, with their licenses.">
         {Rows({ kind: 'package' })}
       </Section>
     </Screen>

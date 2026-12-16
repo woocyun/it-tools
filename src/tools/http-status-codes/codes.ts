@@ -184,7 +184,7 @@ export const registeredCodes: readonly StatusCode[] = build([
   [500, 'Internal Server Error', 'RFC 9110, section 15.6.1',
     'The server ran into an unexpected condition that kept it from completing the request.'],
   [501, 'Not Implemented', 'RFC 9110, section 15.6.2',
-    'The server does not support the functionality needed, such as a request method it does not recognise.'],
+    'The server does not support the functionality needed, such as a request method it does not recognize.'],
   [502, 'Bad Gateway', 'RFC 9110, section 15.6.3',
     'A gateway or proxy received an invalid response from the server behind it.'],
   [503, 'Service Unavailable', 'RFC 9110, section 15.6.4',

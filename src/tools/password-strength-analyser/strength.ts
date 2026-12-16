@@ -234,7 +234,7 @@ export function analysePassword(password: string): Analysis | null {
   const { log10Guesses, matches } = estimate(chars);
   const weaknesses = describeWeaknesses(chars.length, classes, matches);
   if (truncated) {
-    weaknesses.push(same(`Only the first ${MAX_ANALYSED_LENGTH} characters were analysed.`));
+    weaknesses.push(same(`Only the first ${MAX_ANALYSED_LENGTH} characters were analyzed.`));
   }
   return {
     length: all.length,
@@ -303,8 +303,8 @@ function describeMatch(match: Match, whole: boolean): Weakness {
     }
     case 'keyboard':
       return {
-        revealed: `Contains ${quote(match.token)}, neighbouring keys on a keyboard row.`,
-        hidden: `Contains ${length} that are neighbouring keys on a keyboard row.`,
+        revealed: `Contains ${quote(match.token)}, neighboring keys on a keyboard row.`,
+        hidden: `Contains ${length} that are neighboring keys on a keyboard row.`,
       };
     case 'year':
       return { revealed: `Contains the year ${quote(match.token)}.`, hidden: 'Contains a year.' };
