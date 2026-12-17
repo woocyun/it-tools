@@ -2,7 +2,7 @@
 
 A free, offline toolbox of small utilities for developers and people who work in IT, as a native iOS app.
 
-Every tool runs on the device. The app has no accounts, ads or analytics, collects no data and makes no network requests. Settings → Privacy policy says what it keeps on the device and how it handles the clipboard, picked files and web views.
+Every tool runs on the device. The app has no accounts, ads or analytics, collects no data and makes no network requests. Settings → Privacy policy says what it keeps on the device and how it handles the clipboard, picked files and web views; [PRIVACY.md](PRIVACY.md) publishes the same text. For help, see [SUPPORT.md](SUPPORT.md).
 
 ## Tools
 
@@ -117,6 +117,28 @@ npm run ios
 
 Pull requests run the typecheck, lint and tests in GitHub Actions.
 
+## Releasing
+
+Store builds are made with [EAS Build](https://docs.expo.dev/build/introduction/) from the `production` profile in `eas.json`, and sent to App Store Connect with EAS Submit. EAS keeps the build number and raises it on every build; the version shown in the App Store and in Settings is `version` in `app.json`.
+
+Once, to link the project to an Expo account (this adds the project's ID to `app.json`):
+
+```bash
+npx eas-cli init
+```
+
+For each release, raise `version` in `app.json` and `package.json`, then:
+
+```bash
+npx eas-cli build --platform ios --profile production
+```
+
+```bash
+npx eas-cli submit --platform ios --profile production --latest
+```
+
+The app sets `ITSAppUsesNonExemptEncryption`, because the text encryption tool encrypts with AES; App Store Connect asks the export compliance questions for it.
+
 ## Project layout
 
 ```
@@ -135,6 +157,7 @@ src/
   json/         Shared JSON parser and printer that keep numbers as written
   math/         Shared expression parser and evaluator, with exact decimal arithmetic where it can
   network/      Shared IPv4 and IPv6 address parsing and formatting, CIDR block arithmetic and MAC addresses
+  privacy/      The privacy policy text, shown in Settings and published in PRIVACY.md
   qr/           Shared QR code encoder and PNG writer
   text/         Shared text pieces: word splitting, visible characters (grapheme clusters) and what each one is
   theme/        Light and dark color roles, and the colors of added and removed lines

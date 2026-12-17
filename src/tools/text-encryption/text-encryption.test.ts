@@ -53,7 +53,8 @@ describe('the app format', () => {
     const encrypted = await encryptText('hi', 'pw', { format: 'app', iterations: STRONG_ITERATIONS, random });
     expect(Array.from(bytesOf(encrypted).slice(1, 5))).toEqual([0x00, 0x09, 0x27, 0xc0]);
     expect(await decryptText(encrypted, 'pw')).toMatchObject({ ok: true, text: 'hi', iterations: 600000 });
-  });
+    // Two runs of 600,000 PBKDF2 rounds in plain JavaScript: a few seconds here, more on a busy CI runner.
+  }, 30_000);
 
   it('gives a different result each time, from a fresh salt and nonce', async () => {
     const first = await encryptText('same', 'pw', FAST);
