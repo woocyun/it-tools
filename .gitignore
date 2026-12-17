@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# App Store screenshots: uploaded to App Store Connect, not kept in git
+/store/screenshots/
