@@ -9,7 +9,7 @@
     "scheme": "ittools",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "io.github.woocyun.ittools",
+      "bundleIdentifier": "com.woocyun.ittools",
       "supportsTablet": false,
       "icon": "./assets/expo.icon",
       "config": {
