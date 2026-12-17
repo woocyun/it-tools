@@ -2,14 +2,19 @@
   "expo": {
     "name": "IT Tools",
     "slug": "it-tools",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "platforms": ["ios"],
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "ittools",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "io.github.woocyun.ittools",
+      "supportsTablet": false,
+      "icon": "./assets/expo.icon",
+      "config": {
+        "usesNonExemptEncryption": true
+      }
     },
     "plugins": [
       "expo-router",
