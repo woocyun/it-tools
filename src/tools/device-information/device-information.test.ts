@@ -192,7 +192,7 @@ describe('buildSections', () => {
   });
 
   it('describes the settings in words', () => {
-    expect(valueOf(SNAPSHOT, 'appearance')).toBe('On');
+    expect(valueOf(SNAPSHOT, 'appearance')).toBe('Dark');
     expect(valueOf(SNAPSHOT, 'first-weekday')).toBe('Monday');
     expect(valueOf(SNAPSHOT, 'clock')).toBe('24-hour');
     expect(valueOf(SNAPSHOT, 'measurement')).toBe('UK');

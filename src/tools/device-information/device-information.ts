@@ -308,8 +308,9 @@ export function buildSections(snapshot: DeviceSnapshot): InfoSection[] {
         },
         {
           key: 'appearance',
-          label: 'Dark mode',
-          value: screen.colorScheme === null ? NOT_AVAILABLE : screen.colorScheme === 'dark' ? 'On' : 'Off',
+          // The app's own appearance, which can be set apart from the system's in Settings.
+          label: 'App appearance',
+          value: screen.colorScheme === null ? NOT_AVAILABLE : screen.colorScheme === 'dark' ? 'Dark' : 'Light',
         },
         { key: 'text-size', label: 'Text size', value: textSizeName(screen.fontScale) },
         { key: 'font-scale', label: 'Font scale', value: `${formatNumber(screen.fontScale)}x` },

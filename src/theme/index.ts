@@ -9,7 +9,7 @@ export { darkColors, lightColors } from './colors';
 /** Monospaced system font, for values the user reads character by character. */
 export const monoFont = 'ui-monospace';
 
-/** Colors for the current system appearance. */
+/** Colors for the current appearance: the system's, or the one chosen in Settings. */
 export function useTheme(): ThemeColors {
   return useColorScheme() === 'dark' ? darkColors : lightColors;
 }
