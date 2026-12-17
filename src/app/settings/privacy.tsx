@@ -12,7 +12,7 @@ const POLICY: readonly { title: string; text: string }[] = [
   },
   {
     title: 'What is stored on your device',
-    text: 'Only two things, in the app’s own storage: the tools you mark as favorites, and whether the Tools tab lists tools by category or from A to Z. To remove them, unmark the favorites or delete the app. What you type into a tool is kept only while its screen is open.',
+    text: 'Only three things, in the app’s own storage: the tools you mark as favorites, whether the Tools tab lists tools by category or from A to Z, and the appearance chosen in Settings. Deleting the app removes all three, and unmarking a favorite removes it from the list. What you type into a tool is kept only while its screen is open.',
   },
   {
     title: 'Clipboard',
