@@ -31,6 +31,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ca2ee5e5-e214-45c2-bdc8-62678c0be70a"
+      }
+    },
+    "owner": "woocyun"
   }
 }
