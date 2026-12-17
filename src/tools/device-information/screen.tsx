@@ -261,8 +261,8 @@ export function DeviceInformationScreen() {
         />
       ) : null}
 
-      {sections.map(({ title, rows }) => (
-        <Section key={title} title={title}>
+      {sections.map(({ title, rows, footer }) => (
+        <Section key={title} title={title} footer={footer}>
           {rows.map(({ key, label, value, long }) => (
             <ValueRow
               key={key}

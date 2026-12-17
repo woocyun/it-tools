@@ -1,4 +1,5 @@
 import {
+  BATTERY_ROUNDING_NOTE,
   buildSections,
   describeSeparator,
   type DeviceSnapshot,
@@ -226,6 +227,16 @@ describe('buildSections', () => {
     expect(valueOf(simulator, 'grayscale')).toBe(NOT_AVAILABLE);
     expect(valueOf(simulator, 'user-agent')).toBe(`Reading${String.fromCodePoint(0x2026)}`);
   });
+
+  it('notes the rounded battery level only when there is a level', () => {
+    const batteryFooter = (snapshot: DeviceSnapshot) =>
+      buildSections(snapshot).find((section) => section.title === 'Battery')?.footer;
+    expect(batteryFooter(SNAPSHOT)).toBe(BATTERY_ROUNDING_NOTE);
+    expect(batteryFooter({ ...SNAPSHOT, battery: { ...SNAPSHOT.battery, level: -1 } })).toBeUndefined();
+    expect(batteryFooter({ ...SNAPSHOT, battery: { ...SNAPSHOT.battery, level: null } })).toBeUndefined();
+    const others = buildSections(SNAPSHOT).filter((section) => section.title !== 'Battery');
+    expect(others.every((section) => section.footer === undefined)).toBe(true);
+  });
 });
 
 describe('summaryText', () => {
@@ -241,5 +252,12 @@ describe('summaryText', () => {
     expect(text).toContain('Reduce Motion: On\n');
     expect(text.endsWith(`\n\nWeb view\nUser agent: ${SNAPSHOT.userAgent}\n`)).toBe(true);
     expect(text).not.toMatch(/undefined|null|NaN/);
+  });
+
+  it('leaves the battery note out of the copied text', () => {
+    const text = summaryText('IT Tools', buildSections(SNAPSHOT));
+    expect(text).toContain('\n\nBattery\nLevel: 73 %\nState: Charging\nLow Power Mode: Off\n\nWeb view\n');
+    expect(text).not.toContain(BATTERY_ROUNDING_NOTE);
+    expect(text).not.toContain('rounds');
   });
 });
