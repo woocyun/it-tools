@@ -110,5 +110,5 @@ Some tools to try: JSON formatter (Development), Hash text and Text encryption (
 
 The PDF signature checker and the Base64 file converter open a file picked from Files; any PDF works. The Markdown to HTML and SVG placeholder previews are shown in a web view built from local content, which loads nothing from the internet.
 
-Text encryption uses AES-256-GCM with a passphrase, as declared in export compliance.
+Text encryption uses AES-256-GCM with a passphrase, from Apple's CryptoKit; its OpenSSL-compatible mode uses AES-256-CBC from CommonCrypto. The app has no encryption of its own, so it needs no export compliance documentation.
 ```
