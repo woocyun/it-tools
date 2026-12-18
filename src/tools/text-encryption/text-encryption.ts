@@ -116,7 +116,7 @@ export async function encryptText(text: string, passphrase: string, options: Enc
   if (format === 'openssl') {
     const salt = randomOf(random, OPENSSL_SALT_BYTES);
     const derived = await pbkdf2Sha256(password, salt, iterations, KEY_BYTES + OPENSSL_IV_BYTES);
-    const ciphertext = aesCbcEncrypt(derived.subarray(0, KEY_BYTES), derived.subarray(KEY_BYTES), plaintext);
+    const ciphertext = await aesCbcEncrypt(derived.subarray(0, KEY_BYTES), derived.subarray(KEY_BYTES), plaintext);
     return bytesToBase64(concat(OPENSSL_MAGIC, salt, ciphertext));
   }
 
@@ -131,7 +131,7 @@ export async function encryptText(text: string, passphrase: string, options: Enc
   header.set(salt, 5);
   header.set(nonce, 5 + SALT_BYTES);
   const key = await pbkdf2Sha256(password, salt, iterations, KEY_BYTES);
-  return bytesToBase64(concat(header, aesGcmEncrypt(key, nonce, plaintext, header)));
+  return bytesToBase64(concat(header, await aesGcmEncrypt(key, nonce, plaintext, header)));
 }
 
 type Parsed =
@@ -201,7 +201,7 @@ export async function decryptText(
       opensslIterations,
       KEY_BYTES + OPENSSL_IV_BYTES,
     );
-    const plaintext = aesCbcDecrypt(derived.subarray(0, KEY_BYTES), derived.subarray(KEY_BYTES), bytes.subarray(saltEnd));
+    const plaintext = await aesCbcDecrypt(derived.subarray(0, KEY_BYTES), derived.subarray(KEY_BYTES), bytes.subarray(saltEnd));
     const text = plaintext && utf8Decode(plaintext);
     if (text == null) return { ok: false, error: WRONG_PASSPHRASE_OPENSSL };
     return { ok: true, text, format: 'openssl', iterations: opensslIterations };
@@ -211,7 +211,7 @@ export async function decryptText(
   const salt = header.subarray(5, 5 + SALT_BYTES);
   const nonce = header.subarray(5 + SALT_BYTES);
   const key = await pbkdf2Sha256(password, salt, parsed.iterations, KEY_BYTES);
-  const plaintext = aesGcmDecrypt(key, nonce, bytes.subarray(HEADER_BYTES), header);
+  const plaintext = await aesGcmDecrypt(key, nonce, bytes.subarray(HEADER_BYTES), header);
   if (!plaintext) return { ok: false, error: WRONG_PASSPHRASE };
   const text = utf8Decode(plaintext);
   if (text == null) {

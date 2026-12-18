@@ -87,6 +87,9 @@ const linked = JSON.parse(
 for (const module of linked.modules) {
   // Debug-only modules, such as the development error overlay, are left out of release builds.
   if (module.debugOnly) continue;
+  // The app's own modules, in modules/, are part of the app and covered by its licence.
+  const local = module.pods?.some((pod) => !relative(join(ROOT, 'modules'), pod.podspecDir).startsWith('..'));
+  if (local) continue;
   folders.add(relative(ROOT, module.packagePath ?? join(ROOT, 'node_modules', module.packageName)));
 }
 

@@ -137,16 +137,20 @@ npx eas-cli build --platform ios --profile production
 npx eas-cli submit --platform ios --profile production --latest
 ```
 
-The app sets `ITSAppUsesNonExemptEncryption`, because the text encryption tool encrypts with AES; App Store Connect asks the export compliance questions for it.
+The app sets `ITSAppUsesNonExemptEncryption`, because the text encryption tool encrypts with AES. All of that AES comes from Apple's own libraries: AES-GCM from CryptoKit, through expo-crypto, and AES-CBC from CommonCrypto, through the app's module in `modules/aes-cbc`. So when App Store Connect asks the export compliance questions for a build, the answer is that the app uses only the encryption in Apple's operating system, which needs no documentation. Keep it that way: an AES or other cipher written in JavaScript, or bundled from a package, would require export compliance documentation, and Apple refuses builds without it.
+
+The app's own native module means the text encryption tool's OpenSSL format works only in a build of the app, such as a development build from `npx expo run:ios`, not in Expo Go; the tool says so if it is tried there.
 
 ## Project layout
 
 ```
+modules/
+  aes-cbc/      The app's own Expo module: AES-CBC from Apple's CommonCrypto, for the OpenSSL format of text encryption
 src/
   app/          Screens and navigation (Expo Router, file-based)
   appearance/   The appearance chosen in Settings: system, light or dark, saved on the device
   components/   Shared UI: sections, rows, controls
-  crypto/       Shared hashing, HMAC, and secure randomness with unbiased whole numbers below a bound
+  crypto/       Shared hashing, HMAC, AES from Apple's libraries, and secure randomness with unbiased whole numbers below a bound
   csv/          Shared RFC 4180 CSV writer and reader
   date/         Shared calendar arithmetic and time zones
   decimal/      Shared exact decimal numbers
@@ -207,7 +211,7 @@ The Markdown to HTML tool uses [markdown-it](https://github.com/markdown-it/mark
 
 The PDF signature checker uses [@noble/curves](https://github.com/paulmillr/noble-curves) by Paul Miller for ECDSA, audited pure-JavaScript cryptography released under the MIT license.
 
-The text encryption tool uses [@noble/ciphers](https://github.com/paulmillr/noble-ciphers) and [@noble/hashes](https://github.com/paulmillr/noble-hashes) by Paul Miller, audited pure-JavaScript cryptography released under the MIT license.
+The text encryption tool derives its keys with [@noble/hashes](https://github.com/paulmillr/noble-hashes) by Paul Miller, audited pure-JavaScript cryptography released under the MIT license, and encrypts with Apple's CryptoKit and CommonCrypto.
 
 The SQL prettify tool uses [sql-formatter](https://github.com/sql-formatter-org/sql-formatter) by ZeroTurnaround, George Leslie-Waksman, inferrinizzard and other contributors, released under the MIT license, which parses with [nearley](https://github.com/kach/nearley) by Kartik Chandra, Tim Radvan and contributors, released under the MIT license.
 

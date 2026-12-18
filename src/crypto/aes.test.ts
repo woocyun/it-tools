@@ -1,7 +1,11 @@
 import { bytesToHex } from '@/encoding/utf8';
 
 import { aesCbcDecrypt, aesCbcEncrypt, aesGcmDecrypt, aesGcmEncrypt } from './aes';
+import * as platform from './aes-platform';
 import { hexToBytes } from './hash';
+
+// In tests, aes-platform.ts is replaced by __mocks__/aes-platform.ts (Node's AES, see jest.setup.ts): these
+// vectors check that stand-in and the wrappers in aes.ts. On the device the same calls reach CryptoKit and CommonCrypto.
 
 const hex = (bytes: Uint8Array) => bytesToHex(bytes, '');
 
@@ -21,13 +25,13 @@ const CASE_16 = {
 };
 
 describe('aesGcmEncrypt', () => {
-  it('matches test case 13: an empty message under a zero key', () => {
-    const sealed = aesGcmEncrypt(new Uint8Array(32), new Uint8Array(12), new Uint8Array(0));
+  it('matches test case 13: an empty message under a zero key', async () => {
+    const sealed = await aesGcmEncrypt(new Uint8Array(32), new Uint8Array(12), new Uint8Array(0));
     expect(hex(sealed)).toBe('530f8afbc74536b9a963b4f1c4cb738b');
   });
 
-  it('matches test case 16, with additional data', () => {
-    const sealed = aesGcmEncrypt(
+  it('matches test case 16, with additional data', async () => {
+    const sealed = await aesGcmEncrypt(
       hexToBytes(CASE_16.key),
       hexToBytes(CASE_16.nonce),
       hexToBytes(CASE_16.plaintext),
@@ -43,26 +47,26 @@ describe('aesGcmDecrypt', () => {
   const aad = hexToBytes(CASE_16.aad);
   const sealed = hexToBytes(CASE_16.ciphertext + CASE_16.tag);
 
-  it('opens test case 16', () => {
-    expect(hex(aesGcmDecrypt(key, nonce, sealed, aad)!)).toBe(CASE_16.plaintext);
+  it('opens test case 16', async () => {
+    expect(hex((await aesGcmDecrypt(key, nonce, sealed, aad))!)).toBe(CASE_16.plaintext);
   });
 
-  it('returns null for a changed ciphertext, tag, nonce, key or additional data', () => {
+  it('returns null for a changed ciphertext, tag, nonce, key or additional data', async () => {
     const flip = (bytes: Uint8Array, index: number) => {
       const copy = bytes.slice();
       copy[index] ^= 1;
       return copy;
     };
-    expect(aesGcmDecrypt(key, nonce, flip(sealed, 0), aad)).toBeNull();
-    expect(aesGcmDecrypt(key, nonce, flip(sealed, sealed.length - 1), aad)).toBeNull();
-    expect(aesGcmDecrypt(key, flip(nonce, 3), sealed, aad)).toBeNull();
-    expect(aesGcmDecrypt(flip(key, 31), nonce, sealed, aad)).toBeNull();
-    expect(aesGcmDecrypt(key, nonce, sealed, flip(aad, 0))).toBeNull();
-    expect(aesGcmDecrypt(key, nonce, sealed)).toBeNull();
+    expect(await aesGcmDecrypt(key, nonce, flip(sealed, 0), aad)).toBeNull();
+    expect(await aesGcmDecrypt(key, nonce, flip(sealed, sealed.length - 1), aad)).toBeNull();
+    expect(await aesGcmDecrypt(key, flip(nonce, 3), sealed, aad)).toBeNull();
+    expect(await aesGcmDecrypt(flip(key, 31), nonce, sealed, aad)).toBeNull();
+    expect(await aesGcmDecrypt(key, nonce, sealed, flip(aad, 0))).toBeNull();
+    expect(await aesGcmDecrypt(key, nonce, sealed)).toBeNull();
   });
 
-  it('returns null for input shorter than a tag', () => {
-    expect(aesGcmDecrypt(key, nonce, new Uint8Array(15))).toBeNull();
+  it('returns null for input shorter than a tag', async () => {
+    expect(await aesGcmDecrypt(key, nonce, new Uint8Array(15))).toBeNull();
   });
 });
 
@@ -72,18 +76,29 @@ describe('AES-CBC', () => {
   const iv = hexToBytes('000102030405060708090a0b0c0d0e0f');
   const block = hexToBytes('6bc1bee22e409f96e93d7e117393172a');
 
-  it('matches NIST SP 800-38A for the first block', () => {
-    expect(hex(aesCbcEncrypt(key, iv, block).slice(0, 16))).toBe('f58c4c04d6e5f1ba779eabfb5f7bfbd6');
+  it('matches NIST SP 800-38A for the first block', async () => {
+    expect(hex((await aesCbcEncrypt(key, iv, block)).slice(0, 16))).toBe('f58c4c04d6e5f1ba779eabfb5f7bfbd6');
   });
 
-  it('round-trips with padding', () => {
-    const sealed = aesCbcEncrypt(key, iv, block);
+  it('round-trips with padding', async () => {
+    const sealed = await aesCbcEncrypt(key, iv, block);
     expect(sealed.length).toBe(32);
-    expect(hex(aesCbcDecrypt(key, iv, sealed)!)).toBe(hex(block));
+    expect(hex((await aesCbcDecrypt(key, iv, sealed))!)).toBe(hex(block));
   });
 
-  it('returns null for a length that is not whole blocks', () => {
-    expect(aesCbcDecrypt(key, iv, new Uint8Array(15))).toBeNull();
-    expect(aesCbcDecrypt(key, iv, new Uint8Array(0))).toBeNull();
+  it('returns null for a length that is not whole blocks', async () => {
+    expect(await aesCbcDecrypt(key, iv, new Uint8Array(15))).toBeNull();
+    expect(await aesCbcDecrypt(key, iv, new Uint8Array(0))).toBeNull();
+  });
+});
+
+describe('a build without AES-CBC, such as Expo Go', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('throws, so a missing module is not reported as a wrong passphrase', async () => {
+    jest.replaceProperty(platform, 'cbcAvailable', false);
+    await expect(aesCbcDecrypt(new Uint8Array(32), new Uint8Array(16), new Uint8Array(16))).rejects.toThrow(
+      platform.CBC_UNAVAILABLE,
+    );
   });
 });
