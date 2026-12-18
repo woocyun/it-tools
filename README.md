@@ -137,7 +137,7 @@ npx eas-cli build --platform ios --profile production
 npx eas-cli submit --platform ios --profile production --latest
 ```
 
-The app sets `ITSAppUsesNonExemptEncryption`, because the text encryption tool encrypts with AES. All of that AES comes from Apple's own libraries: AES-GCM from CryptoKit, through expo-crypto, and AES-CBC from CommonCrypto, through the app's module in `modules/aes-cbc`. So when App Store Connect asks the export compliance questions for a build, the answer is that the app uses only the encryption in Apple's operating system, which needs no documentation. Keep it that way: an AES or other cipher written in JavaScript, or bundled from a package, would require export compliance documentation, and Apple refuses builds without it.
+The app sets `ITSAppUsesNonExemptEncryption` to false (`usesNonExemptEncryption` in `app.json`): it needs no export compliance documentation, because its only encryption is Apple's own. The text encryption tool's AES-GCM comes from CryptoKit, through expo-crypto, and its AES-CBC from CommonCrypto, through the app's module in `modules/aes-cbc`. App Store Connect asks for documentation only for encryption that is proprietary, or standard encryption used instead of or in addition to Apple's; with the key set to true, it refuses any upload that lacks an approved compliance code (error 90592). Keep it that way: an AES or other cipher written in JavaScript, or bundled from a package, would need documentation, and the key would have to go back to true with that code.
 
 The app's own native module means the text encryption tool's OpenSSL format works only in a build of the app, such as a development build from `npx expo run:ios`, not in Expo Go; the tool says so if it is tried there.
 

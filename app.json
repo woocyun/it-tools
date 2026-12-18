@@ -13,7 +13,7 @@
       "supportsTablet": false,
       "icon": "./assets/expo.icon",
       "config": {
-        "usesNonExemptEncryption": true
+        "usesNonExemptEncryption": false
       }
     },
     "plugins": [
